@@ -121,7 +121,7 @@ def _make_single_llm(
             "or set NPC_LLM_PROVIDER=opencode to use `opencode run` without a key."
         )
 
-    model_name = model or os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model_name = model or os.environ.get("GEMINI_MODEL", "gemini-2.5-flash-lite")
     return ChatGoogleGenerativeAI(
         model=model_name,
         temperature=temperature,
@@ -148,11 +148,29 @@ def make_llm(
 
     if provider in {"auto", "chain"}:
         models: list[Any] = []
-        for candidate in ("google", "opencode"):
+        if model and model.startswith("opencode/"):
+            candidates = [("opencode", model)]
+        elif model:
+            candidates = [("google", model), ("opencode", None)]
+        else:
+            # Each Gemini model has its own free-tier daily quota. Rotating
+            # through them multiplies the number of LLM replies before a
+            # deterministic fallback is ever needed.
+            names = [
+                n.strip()
+                for n in os.environ.get(
+                    "NPC_GEMINI_MODELS",
+                    "gemini-2.5-flash-lite,gemini-3.5-flash-lite,"
+                    "gemini-3-flash-preview,gemini-3.8-flash,gemini-flash-lite-latest",
+                ).split(",")
+                if n.strip()
+            ]
+            candidates = [("google", n) for n in names] + [("opencode", None)]
+        for candidate, model_name in candidates:
             try:
                 models.append(
                     _make_single_llm(
-                        candidate, model=model, temperature=temperature, api_key=api_key
+                        candidate, model=model_name, temperature=temperature, api_key=api_key
                     )
                 )
             except Exception:
@@ -195,6 +213,50 @@ def strip_code_fences(text: str) -> str:
     return text.strip()
 
 
+def safe_float(value: Any, default: float | None = None) -> float | None:
+    """Coerce LLM output to float, accepting common qualitative words."""
+
+    if value is None or value == "":
+        return default
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        words = {
+            "low": 0.2, "baixo": 0.2, "medium": 0.5, "médio": 0.5, "medio": 0.5,
+            "high": 0.8, "alto": 0.8, "positive": 1.0, "positivo": 1.0,
+            "negative": 0.0, "negativo": 0.0,
+        }
+        return words.get(str(value).strip().lower(), default)
+
+
+def safe_int(value: Any, default: int | None = None) -> int | None:
+    """Coerce LLM output to int, accepting e.g. 'Positive'/'negative'."""
+
+    if value is None or value == "":
+        return default
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        text = str(value).strip().lower()
+        if text.startswith(("pos", "posit")):
+            return 1
+        if text.startswith(("neg", "negat")):
+            return -1
+        if text.startswith(("neu", "zero")):
+            return 0
+        return default
+
+
+def safe_str_list(value: Any) -> list[str]:
+    """Coerce LLM output to a list of strings (None -> [])."""
+
+    if not value:
+        return []
+    if isinstance(value, (list, tuple)):
+        return [str(x) for x in value]
+    return [str(value)]
+
+
 def parse_json_object(text: str) -> dict[str, Any] | None:
     """Best-effort JSON object extraction from LLM output."""
 
@@ -222,13 +284,25 @@ def _invoke(llm: Any, messages: list[Any]) -> str:
     return content_to_text(getattr(response, "content", response))
 
 
+_CLASSIFICATION_CACHE: dict[tuple[str, str | None], "ActionClassification"] = {}
+
+
 def classify_action_with_llm(
     llm: Any,
     player_text: str,
     *,
     fallback_action_key: str | None = None,
 ) -> ActionClassification:
-    """Use LLM to understand varied user responses; fallback to regex."""
+    """Use LLM to understand varied user responses; fallback to regex.
+
+    Identical inputs are cached in-process so repeated prompts do not spend
+    extra provider quota on an identical classification.
+    """
+
+    cache_key = (player_text, fallback_action_key)
+    cached = _CLASSIFICATION_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
 
     fallback = classify_action(player_text, fallback_action_key)
     if llm is None:
@@ -307,21 +381,24 @@ Do NOT invent new action_key values. If ambiguous, choose polite_talk.
             key = deterministic
 
         spec = ACTION_SPECS[key]
-        return ActionClassification(
+        result = ActionClassification(
             action_key=key,
-            paper_action=str(obj.get("paper_action", spec["paperAction"])),
-            cd_key=str(obj.get("cd_key", spec["cdKey"])),
-            cd_value=(float(obj["cd_value"]) if obj.get("cd_value") not in (None, "") else None),
-            proxemic_zone=str(obj.get("proxemic_zone", "")),
-            relevant_cultural_dimensions=[str(x) for x in obj.get("relevant_cultural_dimensions", [])],
-            relevant_ocean_traits=[str(x) for x in obj.get("relevant_ocean_traits", [])],
-            picked_emotion_hint=str(obj.get("picked_emotion_hint", "")),
-            mental_state_hint=str(obj.get("mental_state_hint", "")),
-            mental_factor_hint=(int(obj["mental_factor_hint"]) if obj.get("mental_factor_hint") not in (None, "") else None),
-            reason=str(obj.get("reason", "")),
-            confidence=float(obj.get("confidence") or 0.5),
-            extracted_intent=str(obj.get("extracted_intent", "")),
+            paper_action=str(obj.get("paper_action") or spec["paperAction"]),
+            cd_key=str(obj.get("cd_key") or spec["cdKey"]),
+            cd_value=safe_float(obj.get("cd_value")),
+            proxemic_zone=str(obj.get("proxemic_zone") or ""),
+            relevant_cultural_dimensions=safe_str_list(obj.get("relevant_cultural_dimensions")),
+            relevant_ocean_traits=safe_str_list(obj.get("relevant_ocean_traits")),
+            picked_emotion_hint=str(obj.get("picked_emotion_hint") or ""),
+            mental_state_hint=str(obj.get("mental_state_hint") or ""),
+            mental_factor_hint=safe_int(obj.get("mental_factor_hint")),
+            reason=str(obj.get("reason") or ""),
+            confidence=safe_float(obj.get("confidence"), 0.5) or 0.5,
+            extracted_intent=str(obj.get("extracted_intent") or ""),
         )
+        if result.error is None:
+            _CLASSIFICATION_CACHE[cache_key] = result
+        return result
     except Exception as exc:
         return ActionClassification(
             action_key=fallback,

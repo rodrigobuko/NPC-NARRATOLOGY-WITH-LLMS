@@ -31,7 +31,8 @@ key = subprocess.run(
 if key:
     os.environ.setdefault("GOOGLE_API_KEY", key)
 os.environ.setdefault("NPC_LLM_PROVIDER", "auto")
-os.environ.setdefault("GEMINI_MODEL", "gemini-2.5-flash")
+# flash-lite has its own free-tier daily quota and is cheaper/faster for a study.
+os.environ.setdefault("GEMINI_MODEL", "gemini-2.5-flash-lite")
 os.environ.setdefault("OPENCODE_MODEL", "opencode/seaglass-alpha-free")
 os.environ["OPENCODE_CWD"] = str(PROJECT_ROOT)
 
@@ -188,7 +189,7 @@ def write_report(records, report, health, jsonl):
         cell = lambda v: str(v or "").replace("|", "\\|").replace("\n", " ")[:150]
         lines.append(
             f"| {cell(r['npc'])} | {cell(r['player'])} | {cell(res.get('action_key'))} | "
-            f"{cell(res.get('paper_action'))} | {cell(res.get('picked_emotion'))} | "
+            f"{cell(res.get('paper_action') or (res.get('state') or {}).get('paper_action'))} | {cell(res.get('picked_emotion'))} | "
             f"{cell(res.get('dominant_emotion'))} | {cell(res.get('mental_state'))} | "
             f"{cell(res.get('mental_factor'))} | {float(res.get('cultural_factor') or 0):.3f} | "
             f"{float(res.get('new_tLvl') or 0):.2f} | {cell(res.get('dialogue_source'))} | "

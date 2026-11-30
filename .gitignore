@@ -3,6 +3,8 @@ __pycache__/
 .pytest_cache/
 *.pyc
 data/*.jsonl
+!data/conversation_study.jsonl
+!data/self_test_results.jsonl
 
 .env
 .env.*

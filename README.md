@@ -9,7 +9,7 @@ A ideia aqui é **pesquisa/teste**, não “colocar in game”. O núcleo determ
 3. gerar cenários variados para avaliar o framework;
 4. servir como judge opcional na avaliação.
 
-A LLM usa por padrão uma **cadeia de provedores** (`NPC_LLM_PROVIDER=auto`): tenta Gemini (`GEMINI_API_KEY` / `GOOGLE_API_KEY` do ambiente) e, se der rate-limit/quota, tenta o CLI gratuito do OpenCode (`opencode/seaglass-alpha-free`, sem chave nova). Se ambos falharem, o fallback determinístico ainda responde de forma específica para a ação e a cultura. **Não coloque chave real no código nem em `.env` versionado.**
+A LLM usa por padrão uma **cadeia de provedores** (`NPC_LLM_PROVIDER=auto`): tenta Gemini (`GEMINI_API_KEY` / `GOOGLE_API_KEY` do ambiente, modelo padrão `gemini-2.5-flash-lite`, que tem cota diária própria) e, se der rate-limit/quota, tenta o CLI gratuito do OpenCode (`opencode/seaglass-alpha-free`, sem chave nova). Se ambos falharem, o fallback determinístico ainda responde de forma específica para a ação e a cultura. **Não coloque chave real no código nem em `.env` versionado.**
 
 ## Estrutura
 

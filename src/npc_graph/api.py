@@ -59,14 +59,19 @@ def create_app(llm: Any | None = None, *, use_llm: bool | None = None) -> FastAP
             "llm_error": app.state.llm_error,
             "llm_provider": os.environ.get("NPC_LLM_PROVIDER", "auto"),
             "model": (
-                os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
-                + " -> "
-                + os.environ.get("OPENCODE_MODEL", "opencode/seaglass-alpha-free")
+                " -> ".join(
+                    [n.strip() for n in os.environ.get(
+                        "NPC_GEMINI_MODELS",
+                        "gemini-2.5-flash-lite,gemini-3.5-flash-lite,"
+                        "gemini-3-flash-preview,gemini-3.8-flash,gemini-flash-lite-latest",
+                    ).split(",") if n.strip()]
+                    + [os.environ.get("OPENCODE_MODEL", "opencode/seaglass-alpha-free")]
+                )
                 if os.environ.get("NPC_LLM_PROVIDER", "auto").strip().lower() in {"auto", "chain"}
                 else (
                     os.environ.get("OPENCODE_MODEL", "opencode/seaglass-alpha-free")
                     if os.environ.get("NPC_LLM_PROVIDER", "").lower() in {"opencode", "opencode-cli"}
-                    else os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+                    else os.environ.get("GEMINI_MODEL", "gemini-2.5-flash-lite")
                 )
             ),
         }
