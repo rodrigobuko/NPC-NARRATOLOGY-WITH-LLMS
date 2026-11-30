@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="neon_noir">
+  <title>Future Falls — Simulador Cultural de NPCs (SBGames 2020 &amp; LangGraph 2026)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100;200;300;400;500;600;700;800&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Neon Noir tokens */
+      --background: #0a0a12;
+      --surface-container-low: #111118;
+      --surface-container: #141422;
+      --surface-container-high: #1e1e30;
+
+      --on-surface: #e8e0f0;
+      --on-surface-variant: #a098b0;
+
+      --outline: #5a5068;
+      --outline-variant: #302840;
+
+      --primary: #ff2d78;
+      --on-primary: #1a0010;
+      --primary-container: #b3004e;
+      --on-primary-container: #ffe0ec;
+      --secondary: #00ffcc;
+      --tertiary: #ffe04a;
+      --error: #ff4444;
+      --on-error: #1a0000;
+
+      --data-1: #ff2d78;
+      --data-2: #00ffcc;
+      --data-3: #ffe04a;
+      --data-4: #b388ff;
+      --data-context: #6e6680;
+
+      --font-headline: 'Sora', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      --glow-text: 0 0 8px currentColor;
+      --glow-primary: 0 0 16px color-mix(in srgb, var(--primary) 40%, transparent);
+      --glow-secondary: 0 0 16px color-mix(in srgb, var(--secondary) 35%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 50%, transparent);
+      --neon-border-cyan: 1px solid color-mix(in srgb, var(--secondary) 35%, transparent);
+      --neon-inset: inset 0 0 12px color-mix(in srgb, var(--primary) 10%, transparent);
+      --neon-inset-cyan: inset 0 0 12px color-mix(in srgb, var(--secondary) 10%, transparent);
+      --glow-line: drop-shadow(0 0 4px currentColor);
+      --scanlines: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--on-surface) 3%, transparent) 3px 4px);
+
+      /* 3. Shared tokens */
+      --positive: #00ffcc;
+      --warning: #ffe04a;
+      --focus: #ff2d78;
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image: var(--scanlines);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+      overflow: hidden;
+    }
+
+    .app-shell * { min-width: 0; }
+
+    /* Top Header & Global Objective HUD */
+    .hud-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-lg);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .app-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .app-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    .global-hud-card {
+      background: var(--surface-container);
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .global-hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .global-trust-figure {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+    }
+
+    .global-trust-figure.is-goal-met {
+      color: var(--positive);
+    }
+
+    .global-meter-track {
+      position: relative;
+      height: 12px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .global-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .global-meter-fill.is-danger {
+      background: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .global-meter-target {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 80%;
+      width: 2px;
+      background: var(--tertiary);
+      z-index: 2;
+    }
+
+    .global-hud-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .goal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .goal-badge.is-won {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+    }
+
+    /* Main Playable Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(350px, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .neon-panel {
+      background: var(--surface-container);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .neon-panel.is-cyan {
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Canvas Stage */
+    .canvas-stage {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .canvas-frame {
+      position: relative;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      min-height: 300px;
+    }
+
+    #rpg-canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 760 / 460;
+      height: auto;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .canvas-telemetry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .proxemic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      padding: 2px var(--space-sm);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+    }
+
+    .proxemic-pill.zone-intimate {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .proxemic-pill.zone-personal {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .proxemic-pill.zone-social {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .proxemic-pill.zone-public {
+      border-color: var(--outline);
+      color: var(--on-surface-variant);
+    }
+
+    .canvas-controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .dpad-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .btn-neon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border: var(--neon-border-lit);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-neon:hover:not(:disabled) {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      background: var(--surface-container-high);
+    }
+
+    .btn-neon:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-neon:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-neon.is-cyan {
+      color: var(--secondary);
+      border-color: color-mix(in srgb, var(--secondary) 45%, transparent);
+    }
+
+    .btn-neon.is-cyan:hover:not(:disabled) {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .btn-neon.is-yellow {
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+    }
+
+    .btn-neon.is-yellow:hover:not(:disabled) {
+      border-color: var(--tertiary);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+
+    .btn-neon.is-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .toggle-group {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--secondary);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* NPC Roster Strip */
+    .npc-roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .npc-roster-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .npc-roster-card:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .npc-roster-card.is-selected {
+      background: var(--surface-container-high);
+      border-color: var(--secondary);
+      box-shadow: var(--neon-inset-cyan);
+    }
+
+    .roster-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .roster-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .roster-trust {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .roster-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .mini-bar {
+      height: 4px;
+      background: var(--background);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Right Column: Interaction & Live Math HUD */
+    .interaction-column {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .npc-identity-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      flex-wrap: wrap;
+    }
+
+    .npc-race-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+      padding: 2px var(--space-xs);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-xs);
+    }
+
+    .npc-trust-readout {
+      text-align: right;
+    }
+
+    .npc-trust-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+    }
+
+    .state-badges-row {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .state-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      padding: 3px var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .state-chip.is-positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .state-chip.is-negative {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* LangGraph Pipeline Trace */
+    .langgraph-trace {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .lg-node {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: 2px var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+    }
+
+    .lg-node.is-active {
+      color: var(--secondary);
+      border-color: color-mix(in srgb, var(--secondary) 40%, transparent);
+      background: var(--surface-container-high);
+    }
+
+    .lg-arrow {
+      color: var(--outline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    /* LLM Dialogue & Posture Log */
+    .dialogue-log {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      max-height: 210px;
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .dialogue-entry {
+      padding-left: var(--space-sm);
+      border-left: 2px solid var(--secondary);
+      display: grid;
+      gap: 2px;
+    }
+
+    .dialogue-entry.is-player {
+      border-left-color: var(--tertiary);
+    }
+
+    .dialogue-entry.is-negative {
+      border-left-color: var(--primary);
+    }
+
+    .dialogue-speaker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .dialogue-posture {
+      font-style: italic;
+      font-size: 0.875rem;
+      color: var(--secondary);
+    }
+
+    .dialogue-text {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    /* Quick Actions & Free Text Form */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .dialogue-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+    }
+
+    .text-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .form-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--error);
+      min-height: 1.1em;
+    }
+
+    /* Live Math HUD */
+    .math-hud-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .equation-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .equation-formula {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      overflow-x: auto;
+    }
+
+    .equation-result {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 4-Axis Emotion Bipolar Bars */
+    .axes-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .axis-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) 92px 48px;
+      gap: var(--space-xs);
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .axis-neg-label {
+      text-align: right;
+      color: var(--primary);
+    }
+
+    .axis-pos-label {
+      text-align: left;
+      color: var(--secondary);
+    }
+
+    .axis-val {
+      text-align: right;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bipolar-track {
+      position: relative;
+      height: 8px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .bipolar-center {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--outline);
+    }
+
+    .bipolar-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: var(--secondary);
+      transition: left var(--dur-short) var(--ease-out), width var(--dur-short) var(--ease-out);
+    }
+
+    .bipolar-fill.is-neg {
+      background: var(--primary);
+    }
+
+    /* Compact Traits Readout */
+    .traits-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .trait-mini-list {
+      display: grid;
+      gap: 4px;
+    }
+
+    .trait-mini-row {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr) 36px;
+      gap: var(--space-xs);
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .trait-mini-bar {
+      height: 5px;
+      background: var(--background);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .trait-mini-fill {
+      height: 100%;
+      background: var(--data-4);
+    }
+
+    .trait-mini-fill.is-culture {
+      background: var(--tertiary);
+    }
+
+    /* Custom NPC Creator Section */
+    .creator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .preset-buttons {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .slider-field {
+      display: grid;
+      gap: 4px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .slider-val {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .creator-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Reference Footer */
+    .reference-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1040px) {
+      .workspace-grid,
+      .creator-grid,
+      .hud-header {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .actions-grid,
+      .traits-columns,
+      .dialogue-form {
+        grid-template-columns: 1fr;
+      }
+      .axis-row {
+        grid-template-columns: 74px minmax(0, 1fr) 74px 42px;
+      }
+      #rpg-canvas {
+        aspect-ratio: 760 / 460;
+        height: auto;
+      }
+      .canvas-frame {
+        min-height: 240px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Command Bar & Global Objective HUD -->
+    <header class="hud-header">
+      <div>
+        <p class="kicker">Simulação Interativa · Future Falls RPG</p>
+        <h1 class="app-title">Modelo Cultural de Comportamento de NPCs</h1>
+        <p class="app-subtitle">
+          Explore as zonas proxêmicas de Hall, o cálculo do Fator Cultural, a Roda de Emoções de Plutchik (4 eixos), traços OCEAN e a síntese dialógica do pipeline LangGraph 2026.
+        </p>
+      </div>
+
+      <section class="global-hud-card" aria-label="Objetivo Global de Confiança">
+        <div class="global-hud-top">
+          <span class="mono-label">Confiança Média Global (Meta &ge; 80%)</span>
+          <span id="global-trust-value" class="global-trust-figure">45.5%</span>
+        </div>
+        <div class="global-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46" id="global-trust-bar-wrap">
+          <div id="global-trust-fill" class="global-meter-fill"></div>
+          <div class="global-meter-target" title="Meta de Paz: 80%"></div>
+        </div>
+        <div class="global-hud-meta">
+          <span id="global-npc-summary">4 NPCs ativos · 0 aliados (&ge;80%)</span>
+          <span id="global-goal-badge" class="goal-badge">Em negociação diplomática</span>
+          <button type="button" class="btn-neon is-compact" id="btn-reset-sim" onclick="resetSimulation(this)">Resetar Cenário</button>
+        </div>
+      </section>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Column: Playable 2D Canvas + Proximity Telemetry + Roster -->
+      <section class="neon-panel is-cyan canvas-stage" aria-label="Mapa 2D Interativo">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Mapa Tático 2D — Setor Novo Horizonte</h2>
+            <span class="mono-label">WASD / Setas ou Clique no mapa · 1 metro = 45 px</span>
+          </div>
+          <div class="toggle-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="toggle-rings" checked onchange="toggleCanvasOption()">
+              Anéis Proxêmicos
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="toggle-tether" checked onchange="toggleCanvasOption()">
+              Vetor de Distância
+            </label>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="rpg-canvas" aria-label="Mapa RPG 2D com jogador e NPCs"></canvas>
+        </div>
+
+        <div class="canvas-telemetry">
+          <div class="dpad-group" aria-label="Controles Direcionais">
+            <button type="button" class="btn-neon is-cyan is-compact" onclick="nudgePlayer(0, -28)" aria-label="Mover para cima">&uarr; W</button>
+            <button type="button" class="btn-neon is-cyan is-compact" onclick="nudgePlayer(-28, 0)" aria-label="Mover para esquerda">&larr; A</button>
+            <button type="button" class="btn-neon is-cyan is-compact" onclick="nudgePlayer(0, 28)" aria-label="Mover para baixo">&darr; S</button>
+            <button type="button" class="btn-neon is-cyan is-compact" onclick="nudgePlayer(28, 0)" aria-label="Mover para direita">&rarr; D</button>
+            <button type="button" class="btn-neon is-yellow is-compact" onclick="approachSelectedNpc()">Aproximar do NPC</button>
+          </div>
+          <div>
+            <span class="mono-label">Distância ao NPC ativo: </span>
+            <strong id="live-distance-readout" class="mono-label" style="color: var(--on-surface);">0.00 m</strong>
+            <span id="live-zone-badge" class="proxemic-pill zone-public">Pública (&gt; 3,6m)</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="mono-label" style="margin: 0 0 var(--space-xs) 0;">NPCs no Mapa (clique para selecionar ou interagir)</p>
+          <div id="npc-roster" class="npc-roster-grid"></div>
+        </div>
+      </section>
+
+      <!-- Right Column: Interaction Panel & Live Math HUD -->
+      <aside class="interaction-column" aria-label="Painel de Interação e Matemática ao Vivo">
+        <section class="neon-panel">
+          <div class="npc-identity-bar">
+            <div>
+              <span id="npc-race-badge" class="npc-race-tag">Humanos</span>
+              <h2 id="npc-name-heading" class="section-title">Kaelen Vance</h2>
+              <span id="npc-role-text" class="mono-label">Emissário Mercador</span>
+            </div>
+            <div class="npc-trust-readout">
+              <div class="mono-label">Confiança (tLvl)</div>
+              <div id="npc-trust-pct" class="npc-trust-value">55.0%</div>
+            </div>
+          </div>
+
+          <div class="state-badges-row" style="margin-top: var(--space-sm);">
+            <span id="npc-mental-badge" class="state-chip">Estado Mental: Neutral</span>
+            <span id="npc-emotion-badge" class="state-chip">Emoção: Neutra</span>
+            <span id="npc-anim-badge" class="state-chip">Animação 3D: Idle</span>
+          </div>
+
+          <!-- LangGraph 2026 Pipeline Trace -->
+          <div style="margin-top: var(--space-md);">
+            <span class="mono-label">Pipeline Agêntico LangGraph 2026</span>
+            <div id="langgraph-trace" class="langgraph-trace" style="margin-top: var(--space-xs);">
+              <span class="lg-node" data-node="proxemics">1. Proxêmica</span>
+              <span class="lg-arrow">&rarr;</span>
+              <span class="lg-node" data-node="cf">2. Fator Cultural</span>
+              <span class="lg-arrow">&rarr;</span>
+              <span class="lg-node" data-node="ocean">3. Filtro OCEAN</span>
+              <span class="lg-arrow">&rarr;</span>
+              <span class="lg-node" data-node="trust">4. Estado &amp; tLvl</span>
+              <span class="lg-arrow">&rarr;</span>
+              <span class="lg-node" data-node="llm">5. Diálogo LLM</span>
+            </div>
+          </div>
+
+          <!-- Dialogue Output & Posture -->
+          <div style="margin-top: var(--space-md);">
+            <span class="mono-label">Registro Dialógico &amp; Postura Física</span>
+            <div id="dialogue-log" class="dialogue-log" style="margin-top: var(--space-xs);"></div>
+          </div>
+
+          <!-- Player Quick Actions -->
+          <div style="margin-top: var(--space-md);">
+            <span class="mono-label">Ações Rápidas do Jogador</span>
+            <div class="actions-grid" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn-neon is-cyan" onclick="triggerPlayerAction('polite_talk')">Falar Polidamente</button>
+              <button type="button" class="btn-neon is-cyan" onclick="triggerPlayerAction('valuable_gift')">Dar Presente Valioso</button>
+              <button type="button" class="btn-neon is-yellow" onclick="triggerPlayerAction('useless_gift')">Dar Item Inútil</button>
+              <button type="button" class="btn-neon" onclick="triggerPlayerAction('proxemic_touch')">Invasão Proxêmica / Toque</button>
+              <button type="button" class="btn-neon" onclick="triggerPlayerAction('steal')">Roubar</button>
+              <button type="button" class="btn-neon" onclick="triggerPlayerAction('threaten')">Ameaçar</button>
+            </div>
+          </div>
+
+          <!-- Free-text Dialogue Input -->
+          <form class="dialogue-form" style="margin-top: var(--space-md);" onsubmit="handleFreeTextSubmit(event)">
+            <div class="field-group">
+              <label for="free-dialogue-input" class="field-label">Diálogo Livre (Classificador Cultural)</label>
+              <input type="text" id="free-dialogue-input" class="text-input" placeholder="Ex.: Por favor, quero negociar a paz com respeito…">
+            </div>
+            <button type="submit" class="btn-neon is-cyan">Enviar Fala</button>
+          </form>
+          <div id="dialogue-form-error" class="form-feedback" aria-live="polite"></div>
+        </section>
+
+        <!-- Live Math HUD -->
+        <section class="neon-panel is-cyan math-hud-grid" aria-label="HUD Matemático em Tempo Real">
+          <div class="section-header" style="margin-bottom: 0;">
+            <h2 class="section-title">HUD Matemático ao Vivo</h2>
+            <span id="last-action-tag" class="mono-label" style="color: var(--tertiary);">Aguardando ação</span>
+          </div>
+
+          <div class="equation-box">
+            <div class="equation-formula">Eq. (2) Fator Cultural: CF = &radic;(CD &times; (1 &minus; R))</div>
+            <div id="math-cf-detail" class="equation-result">Aproxime-se ou execute uma ação para calcular CF e selecionar a emoção da Tabela V.</div>
+          </div>
+
+          <div class="equation-box">
+            <div class="equation-formula">Eq. (1) Atualização de Confiança: tLvl<sub>t+1</sub> = tLvl<sub>t</sub> + pLvl &times; mentalFactor</div>
+            <div id="math-trust-detail" class="equation-result">tLvl inicial = 0.550 · pLvl (Preconceito) = 0.150</div>
+          </div>
+
+          <div>
+            <span class="mono-label">Eq. (3–4) Emoção Atual (CE) — 4 Eixos de Plutchik [-1, +1]</span>
+            <div id="emotion-axes-container" class="axes-list" style="margin-top: var(--space-xs);"></div>
+          </div>
+
+          <div class="traits-columns">
+            <div>
+              <span class="mono-label">6 Dimensões Culturais</span>
+              <div id="npc-culture-bars" class="trait-mini-list" style="margin-top: var(--space-xs);"></div>
+            </div>
+            <div>
+              <span class="mono-label">Personalidade OCEAN</span>
+              <div id="npc-ocean-bars" class="trait-mini-list" style="margin-top: var(--space-xs);"></div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Custom NPC Creator & Presets -->
+    <section class="neon-panel" aria-label="Criador de NPCs Personalizado">
+      <div class="section-header">
+        <div>
+          <p class="kicker" style="margin-bottom: 2px;">Laboratório de Modelagem Cultural</p>
+          <h2 class="section-title">Criador de NPCs &amp; Predefinições Raciais</h2>
+        </div>
+        <div class="preset-buttons">
+          <button type="button" class="btn-neon is-cyan is-compact" onclick="applyRacePreset('Humanos')">Predefinição: Humanos</button>
+          <button type="button" class="btn-neon is-compact" onclick="applyRacePreset('Roligats')">Predefinição: Roligats</button>
+          <button type="button" class="btn-neon is-yellow is-compact" onclick="applyRacePreset('Atropolitanos')">Predefinição: Atropolitanos</button>
+          <button type="button" class="btn-neon is-cyan is-compact" onclick="randomizeCustomOcean()">Randomizar OCEAN</button>
+        </div>
+      </div>
+
+      <div class="creator-grid">
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="field-group">
+            <label for="custom-npc-name" class="field-label">Nome do Novo NPC</label>
+            <input type="text" id="custom-npc-name" class="text-input" value="Thalassa Vorn">
+          </div>
+
+          <div class="field-group">
+            <label for="custom-npc-race" class="field-label">Raça / Cultura Base</label>
+            <select id="custom-npc-race" class="select-input" onchange="applyRacePreset(this.value)">
+              <option value="Humanos">Humanos (Polidos, baixa dignidade, emocionais)</option>
+              <option value="Roligats">Roligats (Impolidos, alta dignidade, alto preconceito)</option>
+              <option value="Atropolitanos">Atropolitanos (Coletivistas, adaptativos)</option>
+              <option value="Magmorfos">Magmorfos (Cultura randômica)</option>
+            </select>
+          </div>
+
+          <div class="sliders-grid">
+            <div class="slider-field">
+              <div class="slider-header">
+                <label for="slider-plvl" class="field-label">Preconceito (pLvl)</label>
+                <span id="val-plvl" class="slider-val">0.20</span>
+              </div>
+              <input type="range" id="slider-plvl" min="0.05" max="0.60" step="0.01" value="0.20" oninput="updateCreatorSlider('plvl', this.value)">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label for="slider-tlvl" class="field-label">Confiança Inicial (tLvl)</label>
+                <span id="val-tlvl" class="slider-val">0.50</span>
+              </div>
+              <input type="range" id="slider-tlvl" min="0.10" max="0.90" step="0.05" value="0.50" oninput="updateCreatorSlider('tlvl', this.value)">
+            </div>
+          </div>
+
+          <div class="equation-box">
+            <div class="mono-label">Prévia de Sensibilidade Cultural (CF Médio)</div>
+            <div id="creator-cf-preview" class="equation-result">Dignidade CF = 0.49 · Polidez CF = 0.62 · Riqueza CF = 0.56</div>
+          </div>
+        </div>
+
+        <div>
+          <span class="mono-label" style="display: block; margin-bottom: var(--space-sm);">6 Dimensões Culturais [0.00 – 1.00]</span>
+          <div class="sliders-grid">
+            <div class="slider-field">
+              <div class="slider-header">
+                <label for="slider-time" class="field-label">Tempo (Velocidade)</label>
+                <span id="val-time" class="slider-val">0.60</span>
+              </div>
+              <input type="range" id="slider-time" min="0" max="1" step="0.05" value="0.60" oninput="updateCreatorSlider('time', this.value)">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label for="slider-wealth" class="field-label">Riqueza (Wealth)</label>
+                <span id="val-wealth" class="slider-val">0.60</span>
+              </div>
+              <input type="range" id="slider-wealth" min="0" max="1" step="0.05" value="0.60" oninput="updateCreatorSlider('wealth', this.value)">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label for="slider-dignity" class="field-label">Dignidade (Proxêmica)</label>
+                <span id="val-dignity" class="slider-val">0.45</span>
+              </div>
+              <input type="range" id="slider-dignity" min="0" max="1" step="0.05" value="0.45" oninput="updateCreatorSlider('dignity', this.value)">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label for="slider-politeness" class="field-label">Polidez (Politeness)</label>
+                <span id="val-politeness" class="slider-val">0.75</span>
+              </div>
+              <input type="range" id="slider-politeness" min="0" max="1" step="0.05" value="0.75" oninput="updateCreatorSlider('politeness', this.value)">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label for="slider-collectivism" class="field-label">Coletivismo</label>
+                <span id="val-collectivism" class="slider-val">0.70</span>
+              </div>
+              <input type="range" id="slider-collectivism" min="0" max="1" step="0.05" value="0.70" oninput="updateCreatorSlider('collectivism', this.value)">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label for="slider-rationality" class="field-label">Racionalidade (R)</label>
+                <span id="val-rationality" class="slider-val">0.40</span>
+              </div>
+              <input type="range" id="slider-rationality" min="0" max="0.95" step="0.05" value="0.40" oninput="updateCreatorSlider('rationality', this.value)">
+            </div>
+          </div>
+
+          <div class="creator-footer">
+            <span id="creator-ocean-summary" class="mono-label">OCEAN: O=0.60 · C=0.55 · E=0.65 · A=0.70 · N=0.35</span>
+            <button type="button" class="btn-neon is-cyan" onclick="spawnCustomNpc()">Inserir NPC no Mapa 2D</button>
+          </div>
+          <div id="creator-feedback" class="form-feedback" style="color: var(--secondary);" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="reference-footer">
+      <span>Baseado em Bicalho, L. F., Feijó, B., &amp; Baffa, A. (2020), “A Culture Model for Non-Player Characters’ Behaviors in Role-Playing Games” (SBGames 2020) e extensão de agentes LangGraph (2026).</span>
+      <span>Proxêmica: Edward T. Hall · Emoções: Roda de Plutchik · Personalidade: Big Five (OCEAN) · Dimensões: Hofstede &amp; Bölöni et al.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       CONSTANTS & MODEL TABLES (Bicalho, Feijó & Baffa, SBGames 2020)
+       ========================================================================= */
+    const PIXELS_PER_METER = 45; // 0.45m = 20px, 1.2m = 54px, 3.6m = 162px
+    const WORLD_WIDTH = 760;
+    const WORLD_HEIGHT = 460;
+
+    // 4-Axis emotion vector indices:
+    // 0: Fear(+) / Anger(-), 1: Joy(+) / Sadness(-), 2: Surprise(+) / Anticipation(-), 3: Trust(+) / Disgust(-)
+    const EMOTION_VECTORS = {
+      // Primary & intensity levels (Tables I & II)
+      Serenity: [0, 0.2, 0, 0],
+      Joy: [0, 0.5, 0, 0],
+      Ecstasy: [0, 1.0, 0, 0],
+      Acceptance: [0, 0, 0, 0.2],
+      Trust: [0, 0, 0, 0.5],
+      Admiration: [0, 0, 0, 1.0],
+      Apprehension: [0.2, 0, 0, 0],
+      Fear: [0.5, 0, 0, 0],
+      Terror: [1.0, 0, 0, 0],
+      Distraction: [0, 0, 0.2, 0],
+      Surprise: [0, 0, 0.5, 0],
+      Amazement: [0, 0, 1.0, 0],
+      Pensiveness: [0, -0.2, 0, 0],
+      Sadness: [0, -0.5, 0, 0],
+      Grief: [0, -1.0, 0, 0],
+      Boredom: [0, 0, 0, -0.2],
+      Disgust: [0, 0, 0, -0.5],
+      Loathing: [0, 0, 0, -1.0],
+      Annoyance: [-0.2, 0, 0, 0],
+      Anger: [-0.5, 0, 0, 0],
+      Rage: [-1.0, 0, 0, 0],
+      Interest: [0, 0, -0.2, 0],
+      Anticipation: [0, 0, -0.5, 0],
+      Vigilance: [0, 0, -1.0, 0],
+
+      // Dyads from Table V & IX
+      Love: [0, 0.5, 0, 0.5],
+      Submission: [0.5, 0, 0, 0.5],
+      Awe: [0.5, 0, 0.5, 0],
+      Disapproval: [0, -0.5, 0.5, 0],
+      Remorse: [0, -0.5, 0, -0.5],
+      Contempt: [-0.5, 0, 0, -0.5],
+      Aggressiveness: [-0.5, 0, -0.5, 0],
+      Optimism: [0, 0.5, -0.5, 0],
+      Outrage: [-0.5, 0, 0.5, 0],
+      Despair: [0.5, -0.5, 0, 0],
+      Pessimism: [0, -0.5, -0.5, 0],
+      Unbelief: [0, 0, 0.5, -0.5],
+      Pride: [-0.5, 0.5, 0, 0],
+      Hope: [0, 0, -0.5, 0.5],
+      Shame: [0.5, 0, 0, -0.5],
+      Sentimentality: [0, -0.5, 0, 0.5],
+      Dominance: [-0.5, 0, 0, 0.5],
+      Anxiety: [0.5, 0, -0.5, 0],
+      Delight: [0, 0.5, 0.5, 0],
+      Cynicism: [0, 0, -0.5, -0.5],
+      Curiosity: [0, 0, 0.5, 0.5],
+      Envy: [-0.5, -0.5, 0, 0],
+      Guilt: [0.5, 0.5, 0, 0],
+      Morbidness: [0, 0.5, 0, -0.5]
+    };
+
+    // Table IX: Available Mental States & Related Emotions
+    const EMOTION_TO_MENTAL_STATE = {
+      Rage: `Anger`, Anger: `Anger`, Annoyance: `Anger`, Outrage: `Anger`, Envy: `Anger`, Aggressiveness: `Anger`, Dominance: `Anger`,
+      Apprehension: `Fear`, Fear: `Fear`, Terror: `Fear`, Guilt: `Fear`, Awe: `Fear`, Despair: `Fear`,
+      Acceptance: `Trust`, Trust: `Trust`, Admiration: `Trust`, Hope: `Trust`, Submission: `Trust`,
+      Loathing: `Disgust`, Disgust: `Disgust`, Boredom: `Disgust`, Unbelief: `Disgust`, Contempt: `Disgust`, Shame: `Disgust`,
+      Serenity: `Joy`, Joy: `Joy`, Ecstasy: `Joy`, Optimism: `Joy`, Love: `Joy`, Sentimentality: `Joy`, Morbidness: `Joy`, Pride: `Joy`,
+      Grief: `Sadness`, Sadness: `Sadness`, Pensiveness: `Sadness`, Disapproval: `Sadness`, Remorse: `Sadness`, Pessimism: `Sadness`,
+      Distraction: `Surprise`, Surprise: `Surprise`, Amazement: `Surprise`, Delight: `Surprise`, Curiosity: `Surprise`,
+      Vigilance: `Anticipation`, Anticipation: `Anticipation`, Interest: `Anticipation`, Anxiety: `Anticipation`, Cynicism: `Anticipation`
+    };
+
+    // Table X: Mental States & Trust Level Factors
+    const MENTAL_STATE_FACTOR = {
+      Anger: -1,
+      Fear: -1,
+      Trust: 1,
+      Disgust: -1,
+      Joy: 1,
+      Sadness: -1,
+      Surprise: 1,
+      Anticipation: -1,
+      Neutral: 0
+    };
+
+    // Table IV: Mental State & NPC Behavior (localized PT-BR)
+    const MENTAL_STATE_BEHAVIOR = {
+      Neutral: { label: `Neutro`, anim: `Ocioso (Idle)`, pt: `Neutro` },
+      Fear: { label: `Medo`, anim: `Fugir Apavorado`, pt: `Medo` },
+      Anger: { label: `Raiva`, anim: `Gritar / Hostil`, pt: `Raiva` },
+      Trust: { label: `Confiança`, anim: `Seguir / Agradecer`, pt: `Confiança` },
+      Disgust: { label: `Aversão`, anim: `Afastar-se com Repulsa`, pt: `Repulsa` },
+      Joy: { label: `Alegria`, anim: `Seguir Feliz`, pt: `Alegria` },
+      Sadness: { label: `Tristeza`, anim: `Ocioso Triste`, pt: `Tristeza` },
+      Surprise: { label: `Surpresa`, anim: `Reação Surpresa`, pt: `Surpresa` },
+      Anticipation: { label: `Antecipação`, anim: `Vigilante / Excitado`, pt: `Antecipação` }
+    };
+
+    const EMOTION_PT = {
+      Serenity: `Serenidade`, Joy: `Alegria`, Ecstasy: `Êxtase`,
+      Acceptance: `Aceitação`, Trust: `Confiança`, Admiration: `Admiração`,
+      Apprehension: `Apreensão`, Fear: `Medo`, Terror: `Terror`,
+      Distraction: `Distração`, Surprise: `Surpresa`, Amazement: `Espanto`,
+      Pensiveness: `Melancolia`, Sadness: `Tristeza`, Grief: `Luto`,
+      Boredom: `Tédio`, Disgust: `Repulsa`, Loathing: `Aversão Extrema`,
+      Annoyance: `Aborrecimento`, Anger: `Raiva`, Rage: `Fúria`,
+      Interest: `Interesse`, Anticipation: `Antecipação`, Vigilance: `Vigilância`,
+      Love: `Amor`, Submission: `Submissão`, Awe: `Temor Reverente`,
+      Disapproval: `Desaprovação`, Remorse: `Remorso`, Contempt: `Desprezo`,
+      Aggressiveness: `Agressividade`, Optimism: `Otimismo`, Outrage: `Indignação`,
+      Despair: `Desespero`, Pessimism: `Pessimismo`, Unbelief: `Descrença`,
+      Pride: `Orgulho`, Hope: `Esperança`, Shame: `Vergonha`,
+      Sentimentality: `Sentimentalidade`, Dominance: `Dominância`, Anxiety: `Ansiedade`,
+      Delight: `Deleite`, Cynicism: `Cinismo`, Curiosity: `Curiosidade`,
+      Envy: `Inveja`, Guilt: `Culpa`, Morbidness: `Morbidez`, Neutral: `Neutra`
+    };
+
+    // Tables VII & VIII: OCEAN factors [O, C, E, A, N]
+    // Positives: [Fear, Joy, Surprise, Trust] -> axis indices [0, 1, 2, 3]
+    const OCEAN_POS_FACTORS = [
+      [-1, 1, -1, 1],   // O
+      [0, 0, 0, 0],     // C
+      [0, 1, 1, 1],     // E
+      [0, 1, 1, 1],     // A
+      [1, -1, 1, -1]    // N
+    ];
+
+    // Negatives: [Anger, Sadness, Anticipation, Disgust] -> axis indices [0, 1, 2, 3]
+    const OCEAN_NEG_FACTORS = [
+      [0, -1, -1, -1],  // O
+      [-1, 1, 1, 0],    // C
+      [0, 1, -1, 0],    // E
+      [0, 0, -1, -1],   // A
+      [1, 1, 1, 1]      // N
+    ];
+
+    // Tables V & VI: Action -> Cultural Dimension & 4 CF-range emotions
+    const ACTION_SPECS = {
+      polite_talk: {
+        label: `Falar Polidamente`,
+        paperAction: `is talking politely`,
+        cdKey: `politeness`,
+        cdLabel: `Polidez`,
+        emotions: [`Boredom`, `Envy`, `Pride`, `Serenity`]
+      },
+      impolite_talk: {
+        label: `Falar Sem Polidez`,
+        paperAction: `is not talking politely`,
+        cdKey: `politeness`,
+        cdLabel: `Polidez`,
+        emotions: [`Pensiveness`, `Guilt`, `Morbidness`, `Acceptance`]
+      },
+      valuable_gift: {
+        label: `Dar Presente Valioso`,
+        paperAction: `is giving money / oferta valiosa`,
+        cdKey: `wealth`,
+        cdLabel: `Riqueza`,
+        emotions: [`Admiration`, `Love`, `Sentimentality`, `Ecstasy`]
+      },
+      useless_gift: {
+        label: `Dar Item Inútil`,
+        paperAction: `is giving item`,
+        cdKey: `wealth`,
+        cdLabel: `Riqueza`,
+        emotions: [`Joy`, `Optimism`, `Hope`, `Trust`],
+        wealthySnubEmotions: [`Boredom`, `Disapproval`, `Contempt`, `Disgust`]
+      },
+      proxemic_touch: {
+        label: `Invasão Proxêmica / Toque`,
+        paperAction: `is intimate`,
+        cdKey: `dignity`,
+        cdLabel: `Dignidade`,
+        emotions: [`Vigilance`, `Aggressiveness`, `Submission`, `Amazement`]
+      },
+      steal: {
+        label: `Roubar`,
+        paperAction: `is stealing item`,
+        cdKey: `wealth`,
+        cdLabel: `Riqueza`,
+        emotions: [`Sadness`, `Shame`, `Remorse`, `Disgust`]
+      },
+      threaten: {
+        label: `Ameaçar`,
+        paperAction: `is attacking`,
+        cdKey: `dignity`,
+        cdLabel: `Dignidade`,
+        emotions: [`Rage`, `Outrage`, `Despair`, `Terror`]
+      },
+      zone_social: {
+        label: `Entrada em Zona Social`,
+        paperAction: `is social`,
+        cdKey: `dignity`,
+        cdLabel: `Dignidade`,
+        emotions: [`Distraction`, `Anxiety`, `Delight`, `Interest`]
+      },
+      zone_personal: {
+        label: `Entrada em Zona Pessoal`,
+        paperAction: `is personal`,
+        cdKey: `dignity`,
+        cdLabel: `Dignidade`,
+        emotions: [`Anticipation`, `Cynicism`, `Curiosity`, `Surprise`]
+      },
+      zone_intimate: {
+        label: `Entrada em Zona Íntima`,
+        paperAction: `is intimate`,
+        cdKey: `dignity`,
+        cdLabel: `Dignidade`,
+        emotions: [`Vigilance`, `Aggressiveness`, `Submission`, `Amazement`]
+      }
+    };
+
+    const RACE_PRESETS = {
+      Humanos: {
+        culture: { time: 0.70, wealth: 0.75, dignity: 0.25, politeness: 0.80, collectivism: 0.65, rationality: 0.25 },
+        ocean: { O: 0.65, C: 0.60, E: 0.70, A: 0.75, N: 0.35 },
+        pLvl: 0.14,
+        tLvl: 0.55
+      },
+      Roligats: {
+        culture: { time: 0.85, wealth: 0.85, dignity: 0.85, politeness: 0.15, collectivism: 0.70, rationality: 0.25 },
+        ocean: { O: 0.35, C: 0.55, E: 0.50, A: 0.25, N: 0.85 },
+        pLvl: 0.24,
+        tLvl: 0.35
+      },
+      Atropolitanos: {
+        culture: { time: 0.45, wealth: 0.40, dignity: 0.50, politeness: 0.65, collectivism: 0.90, rationality: 0.60 },
+        ocean: { O: 0.75, C: 0.70, E: 0.55, A: 0.70, N: 0.30 },
+        pLvl: 0.18,
+        tLvl: 0.50
+      },
+      Magmorfos: {
+        culture: { time: 0.55, wealth: 0.50, dignity: 0.60, politeness: 0.50, collectivism: 0.50, rationality: 0.50 },
+        ocean: { O: 0.50, C: 0.50, E: 0.50, A: 0.50, N: 0.50 },
+        pLvl: 0.20,
+        tLvl: 0.45
+      }
+    };
+
+    /* =========================================================================
+       INITIAL STATE & PERSISTENCE
+       ========================================================================= */
+    function createInitialNpcs() {
+      return [
+        {
+          id: `npc-1`,
+          name: `Kaelen Vance`,
+          race: `Humanos`,
+          role: `Emissário Mercador`,
+          x: 205,
+          y: 165,
+          baseX: 205,
+          baseY: 165,
+          culture: { time: 0.70, wealth: 0.75, dignity: 0.25, politeness: 0.82, collectivism: 0.65, rationality: 0.25 },
+          ocean: { O: 0.68, C: 0.62, E: 0.74, A: 0.78, N: 0.32 },
+          pLvl: 0.15,
+          tLvl: 0.55,
+          ce: [0, 0, 0, 0],
+          dominantEmotion: `Neutral`,
+          mentalState: `Neutral`,
+          lastZone: `public`,
+          lastMath: null,
+          dialogue: [
+            {
+              speaker: `Kaelen Vance`,
+              posture: `Mantém postura aberta e acena com cordialidade comercial.`,
+              text: `Saudações, viajante. Os mercados de Novo Horizonte aguardam acordos justos e boas palavras.`,
+              isPlayer: false,
+              isNeg: false
+            }
+          ]
+        },
+        {
+          id: `npc-2`,
+          name: `Vorgath Krill`,
+          race: `Roligats`,
+          role: `Comandante de Guilda`,
+          x: 545,
+          y: 150,
+          baseX: 545,
+          baseY: 150,
+          culture: { time: 0.85, wealth: 0.85, dignity: 0.88, politeness: 0.15, collectivism: 0.70, rationality: 0.25 },
+          ocean: { O: 0.32, C: 0.58, E: 0.48, A: 0.22, N: 0.85 },
+          pLvl: 0.24,
+          tLvl: 0.35,
+          ce: [0, 0, 0, 0],
+          dominantEmotion: `Neutral`,
+          mentalState: `Neutral`,
+          lastZone: `public`,
+          lastMath: null,
+          dialogue: [
+            {
+              speaker: `Vorgath Krill`,
+              posture: `Cruza os braços diante do peito, medindo sua distância com desconfiança.`,
+              text: `Não desperdice meu tempo com cerimônias vazias, humano. Respeite meu espaço ou traga algo de valor real.`,
+              isPlayer: false,
+              isNeg: true
+            }
+          ]
+        },
+        {
+          id: `npc-3`,
+          name: `Lyra Solis`,
+          race: `Atropolitanos`,
+          role: `Arquivista Coletivista`,
+          x: 240,
+          y: 345,
+          baseX: 240,
+          baseY: 345,
+          culture: { time: 0.45, wealth: 0.38, dignity: 0.50, politeness: 0.68, collectivism: 0.92, rationality: 0.58 },
+          ocean: { O: 0.80, C: 0.72, E: 0.56, A: 0.74, N: 0.28 },
+          pLvl: 0.18,
+          tLvl: 0.50,
+          ce: [0, 0, 0, 0],
+          dominantEmotion: `Neutral`,
+          mentalState: `Neutral`,
+          lastZone: `public`,
+          lastMath: null,
+          dialogue: [
+            {
+              speaker: `Lyra Solis`,
+              posture: `Inclina a cabeça com serenidade analítica enquanto observa o entorno coletivo.`,
+              text: `Cada gesto aqui ecoa na comunidade inteira. Que propósito traz você à nossa praça?`,
+              isPlayer: false,
+              isNeg: false
+            }
+          ]
+        },
+        {
+          id: `npc-4`,
+          name: `Zephira Vex`,
+          race: `Roligats`,
+          role: `Sentinela de Fronteira`,
+          x: 560,
+          y: 340,
+          baseX: 560,
+          baseY: 340,
+          culture: { time: 0.80, wealth: 0.78, dignity: 0.82, politeness: 0.20, collectivism: 0.78, rationality: 0.30 },
+          ocean: { O: 0.40, C: 0.66, E: 0.45, A: 0.30, N: 0.76 },
+          pLvl: 0.22,
+          tLvl: 0.42,
+          ce: [0, 0, 0, 0],
+          dominantEmotion: `Neutral`,
+          mentalState: `Neutral`,
+          lastZone: `public`,
+          lastMath: null,
+          dialogue: [
+            {
+              speaker: `Zephira Vex`,
+              posture: `Mão apoiada próxima ao coldre; olhar atento aos limites pessoais.`,
+              text: `Mantenha uma distância civilizada. A paz em Future Falls exige prova prática, não promessas.`,
+              isPlayer: false,
+              isNeg: false
+            }
+          ]
+        }
+      ];
+    }
+
+    let appState = {
+      player: { x: 380, y: 245, targetX: null, targetY: null, speed: 185 },
+      selectedNpcId: `npc-1`,
+      showRings: true,
+      showTether: true,
+      npcs: createInitialNpcs(),
+      creatorOcean: { O: 0.60, C: 0.55, E: 0.65, A: 0.70, N: 0.35 },
+      lastPipelineActive: false
+    };
+
+    const keysDown = {};
+    let palette = {};
+    let animFrameId = null;
+    let lastTimestamp = 0;
+    let lastZoneTriggerTime = 0;
+
+    function readThemePalette() {
+      const s = getComputedStyle(document.documentElement);
+      palette = {
+        bg: s.getPropertyValue(`--background`).trim(),
+        low: s.getPropertyValue(`--surface-container-low`).trim(),
+        surface: s.getPropertyValue(`--surface-container`).trim(),
+        high: s.getPropertyValue(`--surface-container-high`).trim(),
+        text: s.getPropertyValue(`--on-surface`).trim(),
+        muted: s.getPropertyValue(`--on-surface-variant`).trim(),
+        outline: s.getPropertyValue(`--outline`).trim(),
+        outlineVar: s.getPropertyValue(`--outline-variant`).trim(),
+        primary: s.getPropertyValue(`--primary`).trim(),
+        secondary: s.getPropertyValue(`--secondary`).trim(),
+        tertiary: s.getPropertyValue(`--tertiary`).trim(),
+        violet: s.getPropertyValue(`--data-4`).trim()
+      };
+    }
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function getSelectedNpc() {
+      return appState.npcs.find((n) => n.id === appState.selectedNpcId) || appState.npcs[0] || null;
+    }
+
+    function getDistanceMeters(a, b) {
+      const dx = a.x - b.x;
+      const dy = a.y - b.y;
+      return Math.sqrt(dx * dx + dy * dy) / PIXELS_PER_METER;
+    }
+
+    function classifyProxemicZone(meters) {
+      if (meters < 0.45) return { key: `intimate`, label: `Íntima (< 0,45m)`, css: `zone-intimate` };
+      if (meters < 1.2) return { key: `personal`, label: `Pessoal (0,45m–1,2m)`, css: `zone-personal` };
+      if (meters <= 3.6) return { key: `social`, label: `Social (1,2m–3,6m)`, css: `zone-social` };
+      return { key: `public`, label: `Pública (> 3,6m)`, css: `zone-public` };
+    }
+
+    /* =========================================================================
+       SBGAMES 2020 MATHEMATICAL ENGINE + LANGGRAPH 2026 DIALOGUE SYNTHESIS
+       ========================================================================= */
+    function computeCulturalFactor(cdValue, rationality) {
+      return Math.sqrt(clamp(cdValue, 0, 1) * clamp(1 - rationality, 0, 1));
+    }
+
+    function pickEmotionByCF(cf, emotionsList) {
+      if (cf < 0.20) return { emotion: emotionsList[0], rangeLabel: `[0,00 – 0,20)` };
+      if (cf < 0.50) return { emotion: emotionsList[1], rangeLabel: `[0,20 – 0,50)` };
+      if (cf < 0.70) return { emotion: emotionsList[2], rangeLabel: `[0,50 – 0,70)` };
+      return { emotion: emotionsList[3], rangeLabel: `[0,70 – 1,00]` };
+    }
+
+    function applyOceanFilter(eeVector, ocean) {
+      const p = [ocean.O, ocean.C, ocean.E, ocean.A, ocean.N];
+      const ne = [0, 0, 0, 0];
+      for (let i = 0; i < 4; i++) {
+        if (eeVector[i] === 0) {
+          ne[i] = 0;
+          continue;
+        }
+        const table = eeVector[i] > 0 ? OCEAN_POS_FACTORS : OCEAN_NEG_FACTORS;
+        let sum = 0;
+        for (let j = 0; j < 5; j++) {
+          sum += eeVector[i] * p[j] * table[j][i];
+        }
+        ne[i] = sum / 5;
+      }
+      return ne;
+    }
+
+    function roundAxisMagnitude(absVal) {
+      if (absVal <= 0.1) return 0;
+      if (absVal <= 0.3) return 0.2;
+      if (absVal <= 0.5) return 0.5;
+      return 1.0;
+    }
+
+    function extractDominantEmotionAndState(ce, fallbackEmotion) {
+      let maxAbs = 0;
+      for (let i = 0; i < 4; i++) {
+        const a = Math.abs(ce[i]);
+        if (a > maxAbs) maxAbs = a;
+      }
+      if (maxAbs <= 0.1) {
+        return { emotionName: fallbackEmotion || `Neutral`, mentalState: EMOTION_TO_MENTAL_STATE[fallbackEmotion] || `Neutral` };
+      }
+
+      // Find top axis
+      let topIdx = 0;
+      for (let i = 1; i < 4; i++) {
+        if (Math.abs(ce[i]) > Math.abs(ce[topIdx])) topIdx = i;
+      }
+      const rounded = roundAxisMagnitude(Math.abs(ce[topIdx]));
+      const signed = ce[topIdx] >= 0 ? rounded : -rounded;
+
+      const axisNames = [
+        { 0.2: `Apprehension`, 0.5: `Fear`, 1: `Terror`, '-0.2': `Annoyance`, '-0.5': `Anger`, '-1': `Rage` },
+        { 0.2: `Serenity`, 0.5: `Joy`, 1: `Ecstasy`, '-0.2': `Pensiveness`, '-0.5': `Sadness`, '-1': `Grief` },
+        { 0.2: `Distraction`, 0.5: `Surprise`, 1: `Amazement`, '-0.2': `Interest`, '-0.5': `Anticipation`, '-1': `Vigilance` },
+        { 0.2: `Acceptance`, 0.5: `Trust`, 1: `Admiration`, '-0.2': `Boredom`, '-0.5': `Disgust`, '-1': `Loathing` }
+      ];
+
+      // If fallback emotion belongs to the same polarity, prefer rich dyad label when CE reflects it
+      const axisEmotion = axisNames[topIdx][String(signed)] || fallbackEmotion;
+      const mentalState = EMOTION_TO_MENTAL_STATE[axisEmotion] || EMOTION_TO_MENTAL_STATE[fallbackEmotion] || `Neutral`;
+      return { emotionName: axisEmotion, mentalState };
+    }
+
+    function generateLangGraphDialogue(npc, actionKey, actionLabel, mentalState, emotionName, playerText) {
+      const mPt = MENTAL_STATE_BEHAVIOR[mentalState] ? MENTAL_STATE_BEHAVIOR[mentalState].pt : `Neutro`;
+      const emoPt = EMOTION_PT[emotionName] || emotionName;
+      const tPct = Math.round(npc.tLvl * 100);
+
+      let posture = `Mantém postura equilibrada observando seus movimentos.`;
+      let line = `Compreendo sua abordagem.`;
+
+      if (mentalState === `Trust` || mentalState === `Joy`) {
+        posture = npc.race === `Roligats`
+          ? `Descruza os braços lentamente e inclina o torso em sinal de respeito calculado.`
+          : `Abre um sorriso sereno, reduzindo a guarda e dando um passo receptivo.`;
+        if (actionKey === `valuable_gift`) {
+          line = `Uma oferta digna de nota! Minha cultura valoriza quem reconhece o peso do mérito material (${emoPt}). Nossa aliança avança (${tPct}%).`;
+        } else if (actionKey === `polite_talk`) {
+          line = `Suas palavras polidas ressoam bem com nossos costumes (${emoPt}). É possível construir paz em Future Falls quando há respeito mútuo.`;
+        } else {
+          line = `Sinto ${emoPt.toLowerCase()} diante do seu gesto. Conte com minha disposição para dialogar (${tPct}%).`;
+        }
+      } else if (mentalState === `Surprise`) {
+        posture = `Ergue as sobrancelhas, ajustando a postura para avaliar sua intenção inesperada.`;
+        line = `Não esperava essa aproximação (${emoPt}). Como ${npc.race}, preciso observar melhor seus próximos passos.`;
+      } else if (mentalState === `Anger`) {
+        posture = `Tensiona os ombros, dá um passo defensivo e fecha os punhos em alerta.`;
+        if (actionKey === `threaten`) {
+          line = `Ameaçar um ${npc.race} é um erro grave! Meu senso de dignidade (${Math.round(npc.culture.dignity * 100)}%) não tolera intimidação (${emoPt}).`;
+        } else if (actionKey === `proxemic_touch` || actionKey === `zone_intimate`) {
+          line = `Afaste-se imediatamente! Invadir minha zona íntima sem consentimento desperta ${emoPt.toLowerCase()} na minha cultura.`;
+        } else if (actionKey === `polite_talk`) {
+          line = `Cortesia vazia sem substância só me irrita (${emoPt}). Em minha cultura, polidez não substitui ação direta.`;
+        } else {
+          line = `Sua conduta despertou ${emoPt.toLowerCase()}. Mantenha distância se quiser evitar hostilidade.`;
+        }
+      } else if (mentalState === `Fear`) {
+        posture = `Recua dois passos rapidamente, buscando rota de fuga no perímetro.`;
+        line = `Fique longe! Essa atitude provoca ${emoPt.toLowerCase()} — não confiarei em alguém que age assim (${tPct}%).`;
+      } else if (mentalState === `Disgust` || mentalState === `Sadness`) {
+        posture = `Desvia o olhar com expressão contida de decepção e recua meio passo.`;
+        if (actionKey === `steal`) {
+          line = `Roubar diante dos meus olhos? Esse ato fere nossos valores de riqueza e confiança (${emoPt}).`;
+        } else if (actionKey === `useless_gift`) {
+          line = `Um objeto sem valor algum? Para quem preza riqueza (${Math.round(npc.culture.wealth * 100)}%), isso soa como desdém (${emoPt}).`;
+        } else {
+          line = `Esse comportamento gera ${emoPt.toLowerCase()}. Precisará de gestos genuínos para recuperar minha confiança.`;
+        }
+      } else if (mentalState === `Anticipation`) {
+        posture = `Permanece em guarda, monitorando cada movimento seu com atenção redobrada.`;
+        line = `Estou atento às suas intenções (${emoPt}). Cada metro que você avança testa os limites de nossa cultura.`;
+      }
+
+      if (playerText && (playerText.toLowerCase().includes(`paz`) || playerText.toLowerCase().includes(`escrav`))) {
+        if (mentalState === `Trust` || mentalState === `Joy`) {
+          line += ` Acabar com a escravidão em Future Falls será possível se mantivermos essa cooperação.`;
+        } else {
+          line += ` Falar em paz exige coerência entre suas palavras e seus atos.`;
+        }
+      }
+
+      return { posture, line, mPt, emoPt };
+    }
+
+    function executeNpcInteraction(npc, actionKey, customPlayerText) {
+      const spec = ACTION_SPECS[actionKey];
+      if (!spec || !npc) return;
+
+      let cdValue = npc.culture[spec.cdKey] !== undefined ? npc.culture[spec.cdKey] : npc.tLvl;
+      let emotionsPool = spec.emotions;
+      let ruleNote = `${spec.cdLabel} = ${cdValue.toFixed(2)}`;
+
+      // Cultural nuance for useless gift when wealth is high (>= 0.65)
+      if (actionKey === `useless_gift` && npc.culture.wealth >= 0.65) {
+        emotionsPool = spec.wealthySnubEmotions;
+        ruleNote += ` (Alta riqueza rejeita item sem valor)`;
+      }
+
+      const cf = computeCulturalFactor(cdValue, npc.culture.rationality);
+      const picked = pickEmotionByCF(cf, emotionsPool);
+      const ee = EMOTION_VECTORS[picked.emotion] || [0, 0, 0, 0];
+      const ne = applyOceanFilter(ee, npc.ocean);
+
+      // Eq. 4: CE_{t+1} = Clamp(CE_t + Clamp(NE, -1, 1), -1, 1)
+      const nextCe = [0, 0, 0, 0];
+      for (let i = 0; i < 4; i++) {
+        nextCe[i] = clamp(npc.ce[i] + clamp(ne[i], -1, 1), -1, 1);
+      }
+      npc.ce = nextCe;
+
+      const resolved = extractDominantEmotionAndState(npc.ce, picked.emotion);
+      npc.dominantEmotion = resolved.emotionName;
+      npc.mentalState = resolved.mentalState;
+
+      // Eq. 1: tLvl_{t+1} = tLvl_t + pLvl * mentalFactor
+      const prevTrust = npc.tLvl;
+      const mentalFactor = MENTAL_STATE_FACTOR[npc.mentalState] !== undefined ? MENTAL_STATE_FACTOR[npc.mentalState] : 0;
+      const newTrust = clamp(prevTrust + npc.pLvl * mentalFactor, 0, 1);
+      npc.tLvl = newTrust;
+
+      // Small physical reaction on map (step back if Fear/Disgust, step closer if Joy/Trust)
+      const dx = npc.x - appState.player.x;
+      const dy = npc.y - appState.player.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      if (npc.mentalState === `Fear` || npc.mentalState === `Disgust`) {
+        npc.x = clamp(npc.x + (dx / dist) * 24 * npc.culture.time, 45, WORLD_WIDTH - 45);
+        npc.y = clamp(npc.y + (dy / dist) * 24 * npc.culture.time, 45, WORLD_HEIGHT - 45);
+      } else if (npc.mentalState === `Trust` || npc.mentalState === `Joy`) {
+        npc.x = clamp(npc.x - (dx / dist) * 10 * npc.culture.time, 45, WORLD_WIDTH - 45);
+        npc.y = clamp(npc.y - (dy / dist) * 10 * npc.culture.time, 45, WORLD_HEIGHT - 45);
+      }
+
+      npc.lastMath = {
+        actionLabel: spec.label,
+        paperAction: spec.paperAction,
+        cdKey: spec.cdLabel,
+        cdValue,
+        rationality: npc.culture.rationality,
+        cf,
+        rangeLabel: picked.rangeLabel,
+        pickedEmotion: picked.emotion,
+        ee,
+        ne,
+        prevTrust,
+        pLvl: npc.pLvl,
+        mentalFactor,
+        newTrust,
+        ruleNote
+      };
+
+      const synth = generateLangGraphDialogue(npc, actionKey, spec.label, npc.mentalState, npc.dominantEmotion, customPlayerText);
+
+      if (customPlayerText) {
+        npc.dialogue.push({
+          speaker: `Você (Emissário)`,
+          posture: `Ação interpretada: ${spec.label}`,
+          text: customPlayerText,
+          isPlayer: true,
+          isNeg: false
+        });
+      } else {
+        npc.dialogue.push({
+          speaker: `Você (Emissário)`,
+          posture: `Executou ação: ${spec.label}`,
+          text: `[${spec.paperAction}]`,
+          isPlayer: true,
+          isNeg: mentalFactor < 0
+        });
+      }
+
+      npc.dialogue.push({
+        speaker: npc.name,
+        posture: synth.posture,
+        text: synth.line,
+        isPlayer: false,
+        isNeg: mentalFactor < 0
+      });
+
+      if (npc.dialogue.length > 24) {
+        npc.dialogue = npc.dialogue.slice(-24);
+      }
+
+      appState.lastPipelineActive = true;
+      renderAllUI();
+      persistState();
+    }
+
+    /* =========================================================================
+       PLAYER ACTIONS & FREE-TEXT CLASSIFIER
+       ========================================================================= */
+    function triggerPlayerAction(actionKey) {
+      const npc = getSelectedNpc();
+      if (!npc) return;
+      executeNpcInteraction(npc, actionKey, null);
+    }
+
+    function handleFreeTextSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById(`free-dialogue-input`);
+      const errEl = document.getElementById(`dialogue-form-error`);
+      if (!input) return;
+
+      const text = input.value.trim();
+      if (text.length < 2) {
+        if (errEl) errEl.textContent = `Digite pelo menos 2 caracteres para enviar uma fala ao NPC.`;
+        return;
+      }
+      if (errEl) errEl.textContent = ``;
+
+      const lower = text.toLowerCase();
+      let mappedAction = `polite_talk`;
+      if (/(mata|destru|amea|ataca|arma|morre|luta|esmag)/.test(lower)) {
+        mappedAction = `threaten`;
+      } else if (/(roub|furt|pega|saque|dinheiro meu)/.test(lower)) {
+        mappedAction = `steal`;
+      } else if (/(idiota|inútil|lixo|cala|imbecil|odeio|estúpid|escrav)/.test(lower) && !/(acabar|fim|libert|paz)/.test(lower)) {
+        mappedAction = `impolite_talk`;
+      } else if (/(presente|ouro|moeda|riqueza|oferta|tesouro|pago)/.test(lower)) {
+        mappedAction = `valuable_gift`;
+      } else if (/(por favor|olá|sauda|respeit|paz|ajuda|obrigad|amig|acordo|liberdade)/.test(lower)) {
+        mappedAction = `polite_talk`;
+      } else if (lower.endsWith(`!`) && lower.length < 18) {
+        mappedAction = `impolite_talk`;
+      }
+
+      const npc = getSelectedNpc();
+      if (npc) {
+        executeNpcInteraction(npc, mappedAction, text);
+      }
+      input.value = ``;
+    }
+
+    /* =========================================================================
+       CANVAS 2D WORLD, PROXEMICS & GAME LOOP
+       ========================================================================= */
+    const LANDMARKS = [
+      { x: 110, y: 105, w: 120, h: 65, label: `MERCADO CENTRAL` },
+      { x: 525, y: 80, w: 155, h: 55, label: `GUILDA ROLIGAT` },
+      { x: 140, y: 390, w: 150, h: 48, label: `ARQUIVO COLETIVO` },
+      { x: 515, y: 390, w: 165, h: 48, label: `POSTO DA FRONTEIRA` }
+    ];
+
+    function setupCanvas() {
+      const canvas = document.getElementById(`rpg-canvas`);
+      if (!canvas) return;
+
+      canvas.addEventListener(`pointerdown`, (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = WORLD_WIDTH / rect.width;
+        const scaleY = WORLD_HEIGHT / rect.height;
+        const cx = (e.clientX - rect.left) * scaleX;
+        const cy = (e.clientY - rect.top) * scaleY;
+
+        // Check if clicked on an NPC
+        const clickedNpc = appState.npcs.find((n) => Math.hypot(n.x - cx, n.y - cy) <= 22);
+        if (clickedNpc) {
+          selectNpc(clickedNpc.id);
+          // Also move player smoothly just outside social/personal boundary if far
+          appState.player.targetX = clamp(clickedNpc.x - 42, 24, WORLD_WIDTH - 24);
+          appState.player.targetY = clamp(clickedNpc.y + 12, 24, WORLD_HEIGHT - 24);
+          return;
+        }
+
+        appState.player.targetX = clamp(cx, 20, WORLD_WIDTH - 20);
+        appState.player.targetY = clamp(cy, 20, WORLD_HEIGHT - 20);
+      });
+
+      window.addEventListener(`keydown`, (e) => {
+        const activeTag = document.activeElement ? document.activeElement.tagName : ``;
+        if (activeTag === `INPUT` || activeTag === `TEXTAREA` || activeTag === `SELECT`) return;
+        const k = e.key.toLowerCase();
+        if ([`w`, `a`, `s`, `d`, `arrowup`, `arrowdown`, `arrowleft`, `arrowright`].includes(k)) {
+          keysDown[k] = true;
+          appState.player.targetX = null;
+          appState.player.targetY = null;
+          e.preventDefault();
+        }
+      });
+
+      window.addEventListener(`keyup`, (e) => {
+        const k = e.key.toLowerCase();
+        delete keysDown[k];
+      });
+    }
+
+    function nudgePlayer(dx, dy) {
+      appState.player.targetX = null;
+      appState.player.targetY = null;
+      appState.player.x = clamp(appState.player.x + dx, 20, WORLD_WIDTH - 20);
+      appState.player.y = clamp(appState.player.y + dy, 20, WORLD_HEIGHT - 20);
+      checkLiveProximityEvents();
+      persistState();
+    }
+
+    function approachSelectedNpc() {
+      const npc = getSelectedNpc();
+      if (!npc) return;
+      appState.player.targetX = clamp(npc.x - 40, 20, WORLD_WIDTH - 20);
+      appState.player.targetY = clamp(npc.y, 20, WORLD_HEIGHT - 20);
+    }
+
+    function toggleCanvasOption() {
+      const r = document.getElementById(`toggle-rings`);
+      const t = document.getElementById(`toggle-tether`);
+      appState.showRings = r ? r.checked : true;
+      appState.showTether = t ? t.checked : true;
+      persistState();
+    }
+
+    function checkLiveProximityEvents() {
+      const selected = getSelectedNpc();
+      if (!selected) return;
+
+      // Auto-focus closest NPC if very close (< 1.2m) and user hasn't just interacted
+      let nearest = selected;
+      let nearestDist = getDistanceMeters(appState.player, selected);
+      for (const npc of appState.npcs) {
+        const d = getDistanceMeters(appState.player, npc);
+        if (d < nearestDist) {
+          nearest = npc;
+          nearestDist = d;
+        }
+      }
+
+      if (nearest.id !== appState.selectedNpcId && nearestDist <= 1.2) {
+        appState.selectedNpcId = nearest.id;
+        renderAllUI();
+      }
+
+      const active = getSelectedNpc();
+      if (!active) return;
+      const distMeters = getDistanceMeters(appState.player, active);
+      const zone = classifyProxemicZone(distMeters);
+
+      const distEl = document.getElementById(`live-distance-readout`);
+      const zoneEl = document.getElementById(`live-zone-badge`);
+      if (distEl) distEl.textContent = `${distMeters.toFixed(2).replace(`.`, `,`)} m`;
+      if (zoneEl) {
+        zoneEl.textContent = zone.label;
+        zoneEl.className = `proxemic-pill ${zone.css}`;
+      }
+
+      // Trigger proxemic reaction once when crossing into a closer zone
+      const now = performance.now();
+      const order = { public: 0, social: 1, personal: 2, intimate: 3 };
+      if (order[zone.key] > order[active.lastZone] && now - lastZoneTriggerTime > 1200) {
+        lastZoneTriggerTime = now;
+        active.lastZone = zone.key;
+        if (zone.key === `social`) executeNpcInteraction(active, `zone_social`, null);
+        else if (zone.key === `personal`) executeNpcInteraction(active, `zone_personal`, null);
+        else if (zone.key === `intimate`) executeNpcInteraction(active, `zone_intimate`, null);
+      } else if (order[zone.key] < order[active.lastZone]) {
+        active.lastZone = zone.key;
+      }
+    }
+
+    function updateSimulationStep(dt) {
+      let vx = 0;
+      let vy = 0;
+      if (keysDown[`w`] || keysDown[`arrowup`]) vy -= 1;
+      if (keysDown[`s`] || keysDown[`arrowdown`]) vy += 1;
+      if (keysDown[`a`] || keysDown[`arrowleft`]) vx -= 1;
+      if (keysDown[`d`] || keysDown[`arrowright`]) vx += 1;
+
+      if (vx !== 0 || vy !== 0) {
+        const len = Math.hypot(vx, vy);
+        appState.player.x = clamp(appState.player.x + (vx / len) * appState.player.speed * dt, 20, WORLD_WIDTH - 20);
+        appState.player.y = clamp(appState.player.y + (vy / len) * appState.player.speed * dt, 20, WORLD_HEIGHT - 20);
+        checkLiveProximityEvents();
+      } else if (appState.player.targetX !== null && appState.player.targetY !== null) {
+        const dx = appState.player.targetX - appState.player.x;
+        const dy = appState.player.targetY - appState.player.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist <= 4) {
+          appState.player.x = appState.player.targetX;
+          appState.player.y = appState.player.targetY;
+          appState.player.targetX = null;
+          appState.player.targetY = null;
+          checkLiveProximityEvents();
+          persistState();
+        } else {
+          appState.player.x += (dx / dist) * appState.player.speed * dt;
+          appState.player.y += (dy / dist) * appState.player.speed * dt;
+          checkLiveProximityEvents();
+        }
+      }
+    }
+
+    function drawCanvasFrame(timestamp) {
+      const canvas = document.getElementById(`rpg-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const targetW = Math.round(WORLD_WIDTH * dpr);
+      const targetH = Math.round(WORLD_HEIGHT * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+
+      const dt = lastTimestamp ? Math.min(0.05, (timestamp - lastTimestamp) / 1000) : 0.016;
+      lastTimestamp = timestamp;
+      updateSimulationStep(dt);
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      // Background & Tactical Grid
+      ctx.fillStyle = palette.low;
+      ctx.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+
+      ctx.strokeStyle = palette.outlineVar;
+      ctx.lineWidth = 1;
+      const gridStep = PIXELS_PER_METER; // 1 meter tactical grid
+      for (let gx = gridStep; gx < WORLD_WIDTH; gx += gridStep) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, WORLD_HEIGHT);
+        ctx.stroke();
+      }
+      for (let gy = gridStep; gy < WORLD_HEIGHT; gy += gridStep) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(WORLD_WIDTH, gy);
+        ctx.stroke();
+      }
+
+      // Landmarks (RPG Architecture)
+      for (const lm of LANDMARKS) {
+        ctx.fillStyle = palette.surface;
+        ctx.strokeStyle = palette.outline;
+        ctx.lineWidth = 1;
+        ctx.fillRect(lm.x, lm.y, lm.w, lm.h);
+        ctx.strokeRect(lm.x, lm.y, lm.w, lm.h);
+        ctx.fillStyle = palette.muted;
+        ctx.font = `700 10px "Space Mono", monospace`;
+        ctx.textAlign = `center`;
+        ctx.fillText(lm.label, lm.x + lm.w / 2, lm.y + lm.h / 2 + 3);
+      }
+
+      // Click target indicator
+      if (appState.player.targetX !== null && appState.player.targetY !== null) {
+        ctx.strokeStyle = palette.secondary;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.arc(appState.player.targetX, appState.player.targetY, 9, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      const selectedNpc = getSelectedNpc();
+
+      // Hall's Proxemic Rings around NPCs
+      if (appState.showRings) {
+        for (const npc of appState.npcs) {
+          const isSel = selectedNpc && npc.id === selectedNpc.id;
+          const alphaScale = isSel ? 1 : 0.35;
+
+          const rings = [
+            { r: 3.6 * PIXELS_PER_METER, color: palette.outline, label: `3,6m Social` },
+            { r: 1.2 * PIXELS_PER_METER, color: palette.tertiary, label: `1,2m Pessoal` },
+            { r: 0.45 * PIXELS_PER_METER, color: palette.primary, label: `0,45m Íntima` }
+          ];
+
+          for (const ring of rings) {
+            ctx.save();
+            ctx.globalAlpha = alphaScale;
+            ctx.strokeStyle = ring.color;
+            ctx.lineWidth = isSel ? 1.4 : 1;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.arc(npc.x, npc.y, ring.r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            if (isSel) {
+              ctx.fillStyle = ring.color;
+              ctx.font = `400 10px "Space Mono", monospace`;
+              ctx.textAlign = `left`;
+              ctx.fillText(ring.label, npc.x + ring.r * 0.68, npc.y - ring.r * 0.68);
+            }
+            ctx.restore();
+          }
+        }
+      }
+
+      // Distance Tether to selected NPC
+      if (appState.showTether && selectedNpc) {
+        const distM = getDistanceMeters(appState.player, selectedNpc);
+        const zone = classifyProxemicZone(distM);
+        ctx.save();
+        ctx.strokeStyle = zone.key === `intimate` ? palette.primary : zone.key === `personal` ? palette.tertiary : palette.secondary;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(appState.player.x, appState.player.y);
+        ctx.lineTo(selectedNpc.x, selectedNpc.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const midX = (appState.player.x + selectedNpc.x) / 2;
+        const midY = (appState.player.y + selectedNpc.y) / 2 - 8;
+        ctx.fillStyle = palette.bg;
+        ctx.fillRect(midX - 28, midY - 10, 56, 15);
+        ctx.fillStyle = palette.text;
+        ctx.font = `700 10px "Space Mono", monospace`;
+        ctx.textAlign = `center`;
+        ctx.fillText(`${distM.toFixed(2)}m`, midX, midY + 1);
+        ctx.restore();
+      }
+
+      // Draw NPCs
+      for (const npc of appState.npcs) {
+        const isSel = selectedNpc && npc.id === selectedNpc.id;
+        const mFactor = MENTAL_STATE_FACTOR[npc.mentalState] || 0;
+        const npcColor = npc.race === `Roligats` ? palette.primary : npc.race === `Atropolitanos` ? palette.violet : palette.secondary;
+
+        // Selection ring
+        if (isSel) {
+          ctx.strokeStyle = palette.tertiary;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(npc.x, npc.y, 19, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Token body
+        ctx.fillStyle = palette.high;
+        ctx.strokeStyle = npcColor;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(npc.x, npc.y, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Race glyph
+        ctx.fillStyle = npcColor;
+        ctx.font = `700 11px "Space Mono", monospace`;
+        ctx.textAlign = `center`;
+        ctx.fillText(npc.race.charAt(0), npc.x, npc.y + 4);
+
+        // Name & Trust badge above
+        ctx.fillStyle = palette.text;
+        ctx.font = `600 11px "Inter", sans-serif`;
+        ctx.fillText(`${npc.name} (${Math.round(npc.tLvl * 100)}%)`, npc.x, npc.y - 22);
+
+        // Mental State pill below
+        const mLabel = MENTAL_STATE_BEHAVIOR[npc.mentalState] ? MENTAL_STATE_BEHAVIOR[npc.mentalState].pt : `Neutro`;
+        ctx.fillStyle = mFactor > 0 ? palette.secondary : mFactor < 0 ? palette.primary : palette.muted;
+        ctx.font = `400 10px "Space Mono", monospace`;
+        ctx.fillText(`[${mLabel}]`, npc.x, npc.y + 26);
+      }
+
+      // Draw Player Avatar
+      ctx.fillStyle = palette.tertiary;
+      ctx.strokeStyle = palette.bg;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(appState.player.x, appState.player.y, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = palette.bg;
+      ctx.font = `700 10px "Space Mono", monospace`;
+      ctx.textAlign = `center`;
+      ctx.fillText(`J`, appState.player.x, appState.player.y + 3.5);
+
+      ctx.fillStyle = palette.tertiary;
+      ctx.font = `700 10px "Space Mono", monospace`;
+      ctx.fillText(`VOCÊ (HUMANO)`, appState.player.x, appState.player.y - 17);
+
+      ctx.restore();
+      animFrameId = requestAnimationFrame(drawCanvasFrame);
+    }
+
+    /* =========================================================================
+       UI RENDERING FUNCTIONS
+       ========================================================================= */
+    function selectNpc(npcId) {
+      appState.selectedNpcId = npcId;
+      renderAllUI();
+      checkLiveProximityEvents();
+      persistState();
+    }
+
+    function renderGlobalHud() {
+      const total = appState.npcs.length || 1;
+      const sumTrust = appState.npcs.reduce((acc, n) => acc + n.tLvl, 0);
+      const avgPct = (sumTrust / total) * 100;
+      const allies = appState.npcs.filter((n) => n.tLvl >= 0.80).length;
+
+      const valEl = document.getElementById(`global-trust-value`);
+      const fillEl = document.getElementById(`global-trust-fill`);
+      const wrapEl = document.getElementById(`global-trust-bar-wrap`);
+      const sumEl = document.getElementById(`global-npc-summary`);
+      const badgeEl = document.getElementById(`global-goal-badge`);
+
+      if (valEl) {
+        valEl.textContent = `${avgPct.toFixed(1)}%`;
+        valEl.className = avgPct >= 80 ? `global-trust-figure is-goal-met` : `global-trust-figure`;
+      }
+      if (fillEl) {
+        fillEl.style.width = `${clamp(avgPct, 0, 100)}%`;
+        fillEl.className = avgPct < 40 ? `global-meter-fill is-danger` : `global-meter-fill`;
+      }
+      if (wrapEl) wrapEl.setAttribute(`aria-valuenow`, String(Math.round(avgPct)));
+      if (sumEl) sumEl.textContent = `${total} NPCs ativos · ${allies} aliados (≥80%)`;
+      if (badgeEl) {
+        if (avgPct >= 80) {
+          badgeEl.textContent = `Vitória: Paz Alcançada (≥ 80%)`;
+          badgeEl.className = `goal-badge is-won`;
+        } else {
+          badgeEl.textContent = `Em negociação diplomática`;
+          badgeEl.className = `goal-badge`;
+        }
+      }
+    }
+
+    function renderNpcRoster() {
+      const container = document.getElementById(`npc-roster`);
+      if (!container) return;
+
+      container.innerHTML = appState.npcs.map((npc) => {
+        const isSel = npc.id === appState.selectedNpcId;
+        const pct = Math.round(npc.tLvl * 100);
+        const mInfo = MENTAL_STATE_BEHAVIOR[npc.mentalState] || MENTAL_STATE_BEHAVIOR.Neutral;
+        return `
+          <button type="button" class="npc-roster-card ${isSel ? `is-selected` : ``}" onclick="selectNpc('${npc.id}')">
+            <div class="roster-card-top">
+              <span class="roster-name">${npc.name}</span>
+              <span class="roster-trust">${pct}%</span>
+            </div>
+            <div class="roster-meta">
+              <span>${npc.race}</span>
+              <span>${mInfo.pt}</span>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-fill" style="width: ${pct}%;"></div>
+            </div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderInteractionPanel() {
+      const npc = getSelectedNpc();
+      if (!npc) return;
+
+      const raceEl = document.getElementById(`npc-race-badge`);
+      const nameEl = document.getElementById(`npc-name-heading`);
+      const roleEl = document.getElementById(`npc-role-text`);
+      const trustEl = document.getElementById(`npc-trust-pct`);
+      const mentalEl = document.getElementById(`npc-mental-badge`);
+      const emoEl = document.getElementById(`npc-emotion-badge`);
+      const animEl = document.getElementById(`npc-anim-badge`);
+
+      const mInfo = MENTAL_STATE_BEHAVIOR[npc.mentalState] || MENTAL_STATE_BEHAVIOR.Neutral;
+      const mFactor = MENTAL_STATE_FACTOR[npc.mentalState] || 0;
+      const emoPt = EMOTION_PT[npc.dominantEmotion] || npc.dominantEmotion;
+
+      if (raceEl) raceEl.textContent = npc.race;
+      if (nameEl) nameEl.textContent = npc.name;
+      if (roleEl) roleEl.textContent = `${npc.role} · Preconceito pLvl = ${npc.pLvl.toFixed(2)}`;
+      if (trustEl) trustEl.textContent = `${(npc.tLvl * 100).toFixed(1)}%`;
+
+      if (mentalEl) {
+        mentalEl.textContent = `Estado Mental: ${mInfo.pt}`;
+        mentalEl.className = `state-chip ${mFactor > 0 ? `is-positive` : mFactor < 0 ? `is-negative` : ``}`;
+      }
+      if (emoEl) {
+        emoEl.textContent = `Emoção: ${emoPt}`;
+        emoEl.className = `state-chip ${mFactor > 0 ? `is-positive` : mFactor < 0 ? `is-negative` : ``}`;
+      }
+      if (animEl) animEl.textContent = `Animação 3D: ${mInfo.anim}`;
+
+      // Highlight LangGraph nodes
+      const nodes = document.querySelectorAll(`#langgraph-trace .lg-node`);
+      nodes.forEach((node) => {
+        if (appState.lastPipelineActive) node.classList.add(`is-active`);
+        else node.classList.remove(`is-active`);
+      });
+
+      // Dialogue log
+      const logEl = document.getElementById(`dialogue-log`);
+      if (logEl) {
+        logEl.innerHTML = npc.dialogue.map((d) => `
+          <div class="dialogue-entry ${d.isPlayer ? `is-player` : ``} ${d.isNeg ? `is-negative` : ``}">
+            <span class="dialogue-speaker">${d.speaker}</span>
+            <span class="dialogue-posture">${d.posture}</span>
+            <p class="dialogue-text">${d.text}</p>
+          </div>
+        `).join(``);
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+    }
+
+    function renderLiveMathHud() {
+      const npc = getSelectedNpc();
+      if (!npc) return;
+
+      const tagEl = document.getElementById(`last-action-tag`);
+      const cfEl = document.getElementById(`math-cf-detail`);
+      const trustEl = document.getElementById(`math-trust-detail`);
+      const axesEl = document.getElementById(`emotion-axes-container`);
+      const cultEl = document.getElementById(`npc-culture-bars`);
+      const oceanEl = document.getElementById(`npc-ocean-bars`);
+
+      if (npc.lastMath) {
+        const m = npc.lastMath;
+        if (tagEl) tagEl.textContent = `${m.actionLabel} (${m.paperAction})`;
+        if (cfEl) {
+          cfEl.textContent = `CF = √(${m.cdValue.toFixed(2)} × (1 − ${m.rationality.toFixed(2)})) = ${m.cf.toFixed(3)} · Faixa ${m.rangeLabel} → ${EMOTION_PT[m.pickedEmotion] || m.pickedEmotion} [${m.ruleNote}]`;
+        }
+        if (trustEl) {
+          const sign = m.mentalFactor >= 0 ? `+${m.mentalFactor}` : String(m.mentalFactor);
+          trustEl.textContent = `tLvl = ${m.prevTrust.toFixed(3)} + (${m.pLvl.toFixed(2)} × ${sign}) = ${m.newTrust.toFixed(3)} (${(m.newTrust * 100).toFixed(1)}%)`;
+        }
+      } else {
+        if (tagEl) tagEl.textContent = `Aguardando ação`;
+        if (cfEl) cfEl.textContent = `Aproxime-se ou selecione uma ação para calcular CF = √(CD × (1 − R)).`;
+        if (trustEl) trustEl.textContent = `tLvl atual = ${npc.tLvl.toFixed(3)} · pLvl (Preconceito) = ${npc.pLvl.toFixed(2)}`;
+      }
+
+      if (axesEl) {
+        const axisMeta = [
+          { neg: `Raiva`, pos: `Medo`, val: npc.ce[0] },
+          { neg: `Tristeza`, pos: `Alegria`, val: npc.ce[1] },
+          { neg: `Antecip.`, pos: `Surpresa`, val: npc.ce[2] },
+          { neg: `Repulsa`, pos: `Confiança`, val: npc.ce[3] }
+        ];
+        axesEl.innerHTML = axisMeta.map((ax) => {
+          const pctWidth = Math.abs(ax.val) * 50;
+          const leftPct = ax.val >= 0 ? 50 : 50 - pctWidth;
+          return `
+            <div class="axis-row">
+              <span class="axis-neg-label">${ax.neg}</span>
+              <div class="bipolar-track">
+                <div class="bipolar-center"></div>
+                <div class="bipolar-fill ${ax.val < 0 ? `is-neg` : ``}" style="left: ${leftPct}%; width: ${pctWidth}%;"></div>
+              </div>
+              <span class="axis-pos-label">${ax.pos}</span>
+              <span class="axis-val">${ax.val >= 0 ? `+` : ``}${ax.val.toFixed(2)}</span>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      if (cultEl) {
+        const cultRows = [
+          { label: `Tempo`, v: npc.culture.time },
+          { label: `Riqueza`, v: npc.culture.wealth },
+          { label: `Dignidade`, v: npc.culture.dignity },
+          { label: `Polidez`, v: npc.culture.politeness },
+          { label: `Coletivismo`, v: npc.culture.collectivism },
+          { label: `Racionalid.`, v: npc.culture.rationality }
+        ];
+        cultEl.innerHTML = cultRows.map((r) => `
+          <div class="trait-mini-row">
+            <span>${r.label}</span>
+            <div class="trait-mini-bar"><div class="trait-mini-fill is-culture" style="width: ${Math.round(r.v * 100)}%;"></div></div>
+            <span>${r.v.toFixed(2)}</span>
+          </div>
+        `).join(``);
+      }
+
+      if (oceanEl) {
+        const oceanRows = [
+          { label: `Abertura (O)`, v: npc.ocean.O },
+          { label: `Consciên. (C)`, v: npc.ocean.C },
+          { label: `Extrovers. (E)`, v: npc.ocean.E },
+          { label: `Amabilid. (A)`, v: npc.ocean.A },
+          { label: `Neurotic. (N)`, v: npc.ocean.N }
+        ];
+        oceanEl.innerHTML = oceanRows.map((r) => `
+          <div class="trait-mini-row">
+            <span>${r.label}</span>
+            <div class="trait-mini-bar"><div class="trait-mini-fill" style="width: ${Math.round(r.v * 100)}%;"></div></div>
+            <span>${r.v.toFixed(2)}</span>
+          </div>
+        `).join(``);
+      }
+    }
+
+    function renderAllUI() {
+      renderGlobalHud();
+      renderNpcRoster();
+      renderInteractionPanel();
+      renderLiveMathHud();
+    }
+
+    /* =========================================================================
+       CUSTOM NPC CREATOR & PRESETS
+       ========================================================================= */
+    function updateCreatorSlider(key, val) {
+      const span = document.getElementById(`val-${key}`);
+      if (span) span.textContent = Number(val).toFixed(2);
+      updateCreatorPreview();
+    }
+
+    function updateCreatorPreview() {
+      const d = Number(document.getElementById(`slider-dignity`)?.value || 0.45);
+      const p = Number(document.getElementById(`slider-politeness`)?.value || 0.75);
+      const w = Number(document.getElementById(`slider-wealth`)?.value || 0.60);
+      const r = Number(document.getElementById(`slider-rationality`)?.value || 0.40);
+      const cfD = computeCulturalFactor(d, r);
+      const cfP = computeCulturalFactor(p, r);
+      const cfW = computeCulturalFactor(w, r);
+      const prevEl = document.getElementById(`creator-cf-preview`);
+      if (prevEl) {
+        prevEl.textContent = `Dignidade CF = ${cfD.toFixed(2)} · Polidez CF = ${cfP.toFixed(2)} · Riqueza CF = ${cfW.toFixed(2)}`;
+      }
+    }
+
+    function applyRacePreset(raceKey) {
+      const preset = RACE_PRESETS[raceKey];
+      if (!preset) return;
+
+      const raceSelect = document.getElementById(`custom-npc-race`);
+      if (raceSelect) raceSelect.value = raceKey;
+
+      const pairs = [
+        [`time`, preset.culture.time],
+        [`wealth`, preset.culture.wealth],
+        [`dignity`, preset.culture.dignity],
+        [`politeness`, preset.culture.politeness],
+        [`collectivism`, preset.culture.collectivism],
+        [`rationality`, preset.culture.rationality],
+        [`plvl`, preset.pLvl],
+        [`tlvl`, preset.tLvl]
+      ];
+
+      for (const [k, v] of pairs) {
+        const sl = document.getElementById(`slider-${k}`);
+        if (sl) sl.value = String(v);
+        const out = document.getElementById(`val-${k}`);
+        if (out) out.textContent = Number(v).toFixed(2);
+      }
+
+      appState.creatorOcean = { ...preset.ocean };
+      renderCreatorOceanSummary();
+      updateCreatorPreview();
+    }
+
+    function randomizeCustomOcean() {
+      const rnd = () => Number((0.15 + Math.random() * 0.75).toFixed(2));
+      appState.creatorOcean = { O: rnd(), C: rnd(), E: rnd(), A: rnd(), N: rnd() };
+      renderCreatorOceanSummary();
+    }
+
+    function renderCreatorOceanSummary() {
+      const o = appState.creatorOcean;
+      const el = document.getElementById(`creator-ocean-summary`);
+      if (el) {
+        el.textContent = `OCEAN: O=${o.O.toFixed(2)} · C=${o.C.toFixed(2)} · E=${o.E.toFixed(2)} · A=${o.A.toFixed(2)} · N=${o.N.toFixed(2)}`;
+      }
+    }
+
+    function spawnCustomNpc() {
+      const nameInput = document.getElementById(`custom-npc-name`);
+      const raceInput = document.getElementById(`custom-npc-race`);
+      const fb = document.getElementById(`creator-feedback`);
+
+      const name = (nameInput ? nameInput.value.trim() : ``) || `Viajante ${appState.npcs.length + 1}`;
+      const race = raceInput ? raceInput.value : `Humanos`;
+
+      const getVal = (id, def) => {
+        const el = document.getElementById(id);
+        return el ? Number(el.value) : def;
+      };
+
+      const culture = {
+        time: getVal(`slider-time`, 0.6),
+        wealth: getVal(`slider-wealth`, 0.6),
+        dignity: getVal(`slider-dignity`, 0.45),
+        politeness: getVal(`slider-politeness`, 0.75),
+        collectivism: getVal(`slider-collectivism`, 0.7),
+        rationality: getVal(`slider-rationality`, 0.4)
+      };
+
+      const pLvl = getVal(`slider-plvl`, 0.2);
+      const tLvl = getVal(`slider-tlvl`, 0.5);
+
+      const angle = (appState.npcs.length * 1.45) % (Math.PI * 2);
+      const spawnX = clamp(380 + Math.cos(angle) * 165, 70, WORLD_WIDTH - 70);
+      const spawnY = clamp(235 + Math.sin(angle) * 115, 70, WORLD_HEIGHT - 70);
+
+      const newNpc = {
+        id: `npc-${Date.now()}`,
+        name,
+        race,
+        role: `NPC Customizado`,
+        x: spawnX,
+        y: spawnY,
+        baseX: spawnX,
+        baseY: spawnY,
+        culture,
+        ocean: { ...appState.creatorOcean },
+        pLvl,
+        tLvl,
+        ce: [0, 0, 0, 0],
+        dominantEmotion: `Neutral`,
+        mentalState: `Neutral`,
+        lastZone: `public`,
+        lastMath: null,
+        dialogue: [
+          {
+            speaker: name,
+            posture: `Chega ao setor avaliando o ambiente segundo os costumes ${race}.`,
+            text: `Sou ${name}, representante ${race}. Aproxime-se para iniciar o diálogo.`,
+            isPlayer: false,
+            isNeg: false
+          }
+        ]
+      };
+
+      appState.npcs.push(newNpc);
+      appState.selectedNpcId = newNpc.id;
+      if (fb) fb.textContent = `${name} (${race}) inserido no mapa 2D!`;
+
+      renderAllUI();
+      checkLiveProximityEvents();
+      persistState();
+    }
+
+    function resetSimulation(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar Reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Resetar Cenário`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Resetar Cenário`;
+      }
+      appState.player = { x: 380, y: 245, targetX: null, targetY: null, speed: 185 };
+      appState.npcs = createInitialNpcs();
+      appState.selectedNpcId = `npc-1`;
+      appState.lastPipelineActive = false;
+      renderAllUI();
+      checkLiveProximityEvents();
+      persistState();
+    }
+
+    /* =========================================================================
+       STATE PERSISTENCE (notebookAppApi) & INIT
+       ========================================================================= */
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            player: appState.player,
+            selectedNpcId: appState.selectedNpcId,
+            showRings: appState.showRings,
+            showTether: appState.showTether,
+            npcs: appState.npcs,
+            creatorOcean: appState.creatorOcean
+          });
+        } catch (err) {
+          /* ignore transient persistence error */
+        }
+      }
+    }
+
+    async function initApp() {
+      readThemePalette();
+      setupCanvas();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && Array.isArray(saved.npcs) && saved.npcs.length > 0) {
+            appState.player = saved.player || appState.player;
+            appState.npcs = saved.npcs;
+            appState.selectedNpcId = saved.selectedNpcId || saved.npcs[0].id;
+            appState.showRings = saved.showRings !== undefined ? saved.showRings : true;
+            appState.showTether = saved.showTether !== undefined ? saved.showTether : true;
+            appState.creatorOcean = saved.creatorOcean || appState.creatorOcean;
+
+            const rEl = document.getElementById(`toggle-rings`);
+            const tEl = document.getElementById(`toggle-tether`);
+            if (rEl) rEl.checked = appState.showRings;
+            if (tEl) tEl.checked = appState.showTether;
+          }
+        } catch (err) {
+          /* fallback to defaults */
+        }
+      }
+
+      renderCreatorOceanSummary();
+      updateCreatorPreview();
+      renderAllUI();
+      checkLiveProximityEvents();
+
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      animFrameId = requestAnimationFrame(drawCanvasFrame);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+  <script src="npc_backend.js"></script>
+</body>
+</html>

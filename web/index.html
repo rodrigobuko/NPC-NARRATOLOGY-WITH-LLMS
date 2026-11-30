@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cultural NPC Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Cultural NPC Lab</h1>
+        <p>Jogo simples + configuração. Fale normalmente; o NPC responde usando o modelo do paper + LangGraph.</p>
+      </div>
+      <div class="backend-status" id="backend-status">backend: checking…</div>
+    </header>
+
+    <nav class="tabs" aria-label="Seções">
+      <button class="tab is-active" data-tab="game" type="button">Jogo</button>
+      <button class="tab" data-tab="settings" type="button">Configurações</button>
+    </nav>
+
+    <!-- ABA DO JOGO -->
+    <main id="tab-game" class="tab-panel" aria-label="Aba do jogo">
+      <div class="game-grid">
+        <section class="game-panel">
+          <div class="game-toolbar">
+            <span class="label">Mover: WASD / setas · clique no canvas ou NPC</span>
+            <button type="button" id="reset-game">Resetar</button>
+          </div>
+          <canvas id="game-canvas" width="760" height="460" aria-label="Jogo 2D com NPC"></canvas>
+          <div class="move-pad" aria-label="Movimento">
+            <button type="button" data-move="up">↑</button>
+            <button type="button" data-move="left">←</button>
+            <button type="button" data-move="down">↓</button>
+            <button type="button" data-move="right">→</button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <section class="card">
+            <h2 id="npc-title">NPC</h2>
+            <div class="badge-row">
+              <span id="zone-badge" class="badge">Zona: social</span>
+              <span id="mental-badge" class="badge">Estado: Neutral</span>
+              <span id="emotion-badge" class="badge">Emoção: Neutral</span>
+            </div>
+            <div class="trust-row">
+              <span>Confiança tLvl</span>
+              <strong id="tlvl-value">50.0%</strong>
+            </div>
+            <div class="bar"><div id="tlvl-bar" style="width:50%"></div></div>
+            <div class="math-grid">
+              <div><span>CF</span><strong id="cf-value">0.000</strong></div>
+              <div><span>CD</span><strong id="cd-value">0.000</strong></div>
+              <div><span>pLvl</span><strong id="plvl-value">0.100</strong></div>
+              <div><span>factor</span><strong id="factor-value">0</strong></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Resposta do NPC</h2>
+            <div id="dialogue-log" class="dialogue-log" aria-live="polite"></div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="card chat-card">
+        <h2>Conversar com o NPC</h2>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" type="text" autocomplete="off"
+                 placeholder="Ex.: eu quero te roubar · por favor, quero paz · você é um idiota…" />
+          <button type="submit">Enviar</button>
+        </form>
+        <div class="quick-actions" aria-label="Ações rápidas do paper (não passam pela LLM classificadora)">
+          <button type="button" data-action="polite_talk">Falar polido</button>
+          <button type="button" data-action="impolite_talk">Falar sem polidez</button>
+          <button type="button" data-action="give_item">Dar item</button>
+          <button type="button" data-action="useless_gift">Dar item inútil</button>
+          <button type="button" data-action="give_money">Dar dinheiro/presente valioso</button>
+          <button type="button" data-action="steal_item">Roubar item</button>
+          <button type="button" data-action="steal_money">Roubar dinheiro</button>
+          <button type="button" data-action="threaten">Ameaçar/atacar</button>
+          <button type="button" data-action="shoot">Atirar</button>
+          <button type="button" data-action="harm">Ferir</button>
+          <button type="button" data-action="injured">NPC ferido</button>
+          <button type="button" data-action="proxemic_touch">Invasão proxêmica</button>
+        </div>
+        <p id="chat-status" class="status" aria-live="polite"></p>
+        <pre id="last-payload" class="debug"></pre>
+      </section>
+    </main>
+
+    <section class="card activity-log-card" aria-label="Logs e depuração">
+      <div class="log-header">
+        <h2>Logs / o que está acontecendo</h2>
+        <button type="button" id="clear-logs">Limpar logs</button>
+      </div>
+      <p class="hint">Etapas LangGraph, payload, resposta, `dialogue_source`, `dialogue_error`, `classifier_error`, `/health`, fallback e erros.</p>
+      <pre id="activity-log" class="activity-log" aria-live="polite"></pre>
+      <details>
+        <summary>Último payload JSON completo</summary>
+        <pre id="last-payload" class="debug"></pre>
+      </details>
+    </section>
+
+    <!-- ABA DAS CONFIGURAÇÕES -->
+    <section id="tab-settings" class="tab-panel" hidden aria-label="Aba das configurações">
+      <div class="settings-grid">
+        <section class="card">
+          <h2>Backend</h2>
+          <label>URL <input id="backend-url" type="text" /></label>
+          <div class="row">
+            <button type="button" id="check-backend">Verificar /health</button>
+            <button type="button" id="reset-state">Resetar estado</button>
+          </div>
+          <label class="check"><input id="use-llm-classifier" type="checkbox" checked /> LLM classifica texto variado</label>
+          <label class="check"><input id="use-llm-dialogue" type="checkbox" checked /> LLM gera resposta do NPC</label>
+          <label>Idioma <input id="language" type="text" value="pt-BR" /></label>
+        </section>
+
+        <section class="card">
+          <h2>NPC</h2>
+          <label>Nome <input id="npc-name" type="text" /></label>
+          <label>Cultura <input id="culture-name" type="text" /></label>
+          <label>Confiança inicial tLvl <input id="tlvl" type="range" min="0" max="1" step="0.01" /></label>
+          <label>Preconceito pLvl <input id="plvl" type="range" min="0" max="1" step="0.01" /></label>
+        </section>
+
+        <section class="card">
+          <h2>6 dimensões culturais [0..1]</h2>
+          <div id="culture-sliders"></div>
+        </section>
+
+        <section class="card">
+          <h2>OCEAN [0..1]</h2>
+          <div id="ocean-sliders"></div>
+        </section>
+
+        <section class="card">
+          <h2>Adicionar NPC depois</h2>
+          <p class="hint">Ações rápidas são procedurais do paper (`action_key` explícito, sem LLM classificadora); só teste livre usa LLM classificadora; a resposta do NPC ainda pode voltar pela LLM. Hoje começa com 1 NPC. Para adicionar mais, clone o NPC e edite nome/cultura; no backend basta enviar outro <code>npc_id</code>/<code>thread_id</code>.</p>
+          <div class="row">
+            <button type="button" id="add-npc">Adicionar NPC</button>
+            <button type="button" id="remove-npc">Remover selecionado</button>
+          </div>
+          <div id="npc-list" class="npc-list"></div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
