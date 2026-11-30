@@ -9,7 +9,7 @@ A ideia aqui é **pesquisa/teste**, não “colocar in game”. O núcleo determ
 3. gerar cenários variados para avaliar o framework;
 4. servir como judge opcional na avaliação.
 
-A chave Google/Gemini é lida do ambiente: `GEMINI_API_KEY` ou `GOOGLE_API_KEY`. **Não coloque chave real no código nem em `.env` versionado.**
+A LLM usa por padrão uma **cadeia de provedores** (`NPC_LLM_PROVIDER=auto`): tenta Gemini (`GEMINI_API_KEY` / `GOOGLE_API_KEY` do ambiente) e, se der rate-limit/quota, tenta o CLI gratuito do OpenCode (`opencode/seaglass-alpha-free`, sem chave nova). Se ambos falharem, o fallback determinístico ainda responde de forma específica para a ação e a cultura. **Não coloque chave real no código nem em `.env` versionado.**
 
 ## Estrutura
 
@@ -18,20 +18,22 @@ src/npc_graph/
   math_engine.py       # CF, OCEAN, emoção, confiança, classificador determinístico
   tables.py            # tabelas do paper (Plutchik, OCEAN, Table V/IX/X, presets)
   graph.py             # LangGraph StateGraph
-  llm.py               # LangChain ChatGoogleGenerativeAI + fallbacks
+  llm.py               # LangChain Gemini + cadeia Gemini->OpenCode + fallbacks
+  opencode_chat.py     # chat model LangChain via `opencode run` (sem chave)
   api.py               # FastAPI local + CORS + web estático
   scenario_generator.py# geração e execução de cenários
   evaluation.py        # avaliação determinística + LLM-as-judge opcional
   __main__.py          # CLI
 web/
-  index.html           # HTML original copiado + integração local
-  npc_backend.js       # chama POST /interact
+  index.html           # UI simplificada: abas Jogo e Configurações
+  app.js               # chat, ações rápidas, logs e POST /interact
+  original_AGENTS_AND_NARRATOLOGY.html # cópia intacta do HTML original
 tests/                 # pytest
 docs/future_paper.md   # notas para o paper futuro
 data/                  # saídas JSONL
 ```
 
-O arquivo original `C:\Users\Rodrigo\Downloads\AGENTS_AND_NARRATOLOGY.html` não é alterado; uma cópia está em `web/index.html` com `npc_backend.js`.
+O arquivo original `C:\Users\Rodrigo\Downloads\AGENTS_AND_NARRATOLOGY.html` não é alterado; uma cópia está em `web/original_AGENTS_AND_NARRATOLOGY.html`.
 
 ## Rodar localmente (Windows PowerShell)
 
@@ -63,6 +65,18 @@ uv run pytest
 ```
 
 Os testes de matemática não precisam de rede. Os testes de grafo usam `llm=None` ou um `FakeLLM`. Nenhum teste imprime a chave.
+
+### Estudos com LLM real (geram relatórios)
+
+```bash
+# 110 interações, 4 culturas + conversas multi-turn
+uv run python scripts/self_test.py
+
+# estudo curado: bom / ruim / assustador, com transcrições completas
+uv run python scripts/conversation_study.py
+```
+
+Saídas: `docs/self_evaluation.md`, `docs/conversation_study.md` e os JSONL em `data/`. O estudo curado faz throttle (`STUDY_THROTTLE`, padrão 7s) para respeitar o limite de requisições do tier gratuito. **`dialogue_source=llm` é a única prova de que a LLM respondeu**; `llm_enabled=true` sozinho não basta.
 
 ## CLI
 

@@ -59,20 +59,43 @@ class NPCDialogue(BaseModel):
     error: str | None = None
 
 
-def make_llm(
-    *,
-    model: str | None = None,
-    temperature: float = 0.7,
-    api_key: str | None = None,
-) -> Any:
-    """Create a LangChain ChatGoogleGenerativeAI using Gemini API key.
+class _SimpleResponse:
+    """Minimal LangChain-like response used by `LLMFallback`."""
 
-    `GEMINI_API_KEY` is what the user has exported. `GOOGLE_API_KEY` is what
-    `langchain-google-genai` reads natively; we accept either and pass it
-    explicitly as `google_api_key`.
+    def __init__(self, content: str) -> None:
+        self.content = content
+
+
+class LLMFallback:
+    """Try each provider in order; use the next one on any provider error.
+
+    This prevents a single quota/rate-limit error from dropping every turn to
+    the deterministic fallback. It exposes the same `.invoke(messages)` shape
+    as a LangChain chat model, so the graph needs no special handling.
     """
 
-    provider = os.environ.get("NPC_LLM_PROVIDER", "google").strip().lower()
+    def __init__(self, models: list[Any]) -> None:
+        self.models = [m for m in models if m is not None]
+
+    def invoke(self, messages: list[Any]) -> _SimpleResponse:
+        errors: list[str] = []
+        for m in self.models:
+            try:
+                resp = m.invoke(messages)
+                return _SimpleResponse(content_to_text(getattr(resp, "content", resp)))
+            except Exception as exc:  # try next provider
+                errors.append(f"{type(m).__name__}: {type(exc).__name__}: {exc}")
+        raise RuntimeError("all LLM providers failed: " + " | ".join(errors))
+
+
+def _make_single_llm(
+    provider: str,
+    *,
+    model: str | None,
+    temperature: float,
+    api_key: str | None,
+) -> Any:
+    """Build one concrete provider (google or opencode)."""
 
     # No-key route: use OpenCode's own provider/auth and free opencode/*-free models.
     if provider in {"opencode", "opencode-cli"} or model == "opencode/seaglass-alpha-free":
@@ -104,8 +127,44 @@ def make_llm(
         temperature=temperature,
         google_api_key=key,
         timeout=30,
-        max_retries=1,
+        max_retries=2,
     )
+
+
+def make_llm(
+    *,
+    model: str | None = None,
+    temperature: float = 0.7,
+    api_key: str | None = None,
+) -> Any:
+    """Create an LLM (or a Gemini -> OpenCode fallback chain).
+
+    `NPC_LLM_PROVIDER=auto` (default) builds a chain: try the keyed Gemini
+    provider first, then OpenCode's free CLI. If one provider is rate-limited
+    or out of quota, the other takes over instead of failing the turn.
+    """
+
+    provider = os.environ.get("NPC_LLM_PROVIDER", "auto").strip().lower()
+
+    if provider in {"auto", "chain"}:
+        models: list[Any] = []
+        for candidate in ("google", "opencode"):
+            try:
+                models.append(
+                    _make_single_llm(
+                        candidate, model=model, temperature=temperature, api_key=api_key
+                    )
+                )
+            except Exception:
+                continue
+        if not models:
+            raise RuntimeError(
+                "No LLM provider available. Set GEMINI_API_KEY or use "
+                "NPC_LLM_PROVIDER=opencode with the OpenCode CLI installed."
+            )
+        return models[0] if len(models) == 1 else LLMFallback(models)
+
+    return _make_single_llm(provider, model=model, temperature=temperature, api_key=api_key)
 
 
 def content_to_text(content: Any) -> str:
@@ -352,75 +411,174 @@ def generate_dialogue(llm: Any, state: dict[str, Any], player_text: str) -> NPCD
     return fallback_dialogue(state, player_text)
 
 
+_PT_EMOTIONS = {
+    "Anger": "raiva", "Rage": "fúria", "Outrage": "indignação", "Fear": "medo",
+    "Terror": "terror", "Disgust": "repulsa", "Loathing": "aversão",
+    "Sadness": "tristeza", "Grief": "luto", "Shame": "vergonha",
+    "Joy": "alegria", "Trust": "confiança", "Surprise": "surpresa",
+    "Anticipation": "antecipação", "Distraction": "distração",
+    "Serenity": "serenidade", "Pride": "orgulho", "Disapproval": "desaprovação",
+}
+
+
+def _pt_emotion(emotion: str) -> str:
+    return _PT_EMOTIONS.get(emotion, emotion.lower() if emotion else "desconfiança")
+
+
+def _fallback_tone(state: dict[str, Any]) -> str:
+    """Short cultural/OCEAN flavor phrase used by personalized fallbacks."""
+
+    dims = state.get("cultural_dimensions", {}) or {}
+    ocean = state.get("ocean_personality", {}) or {}
+    bits: list[str] = []
+    pol = float(dims.get("politeness", 0.5))
+    dig = float(dims.get("dignity", 0.5))
+    col = float(dims.get("collectivism", 0.5))
+    rat = float(dims.get("rationality", 0.5))
+    agree = float(ocean.get("A", 0.5))
+    neuro = float(ocean.get("N", 0.5))
+    if pol >= 0.65:
+        bits.append("valorizo a cortesia")
+    elif pol <= 0.3:
+        bits.append("prefiro franqueza sem rodeios")
+    if dig >= 0.65:
+        bits.append("não abro mão da minha honra")
+    if col >= 0.7:
+        bits.append("penso primeiro no meu povo")
+    if rat >= 0.7:
+        bits.append("peso cada palavra")
+    if neuro >= 0.7:
+        bits.append("desconfio por instinto")
+    elif agree >= 0.7:
+        bits.append("tendo ao diálogo")
+    return ", ".join(bits[:2]) if bits else "observo cada gesto seu"
+
+
 def fallback_dialogue(state: dict[str, Any], player_text: str) -> NPCDialogue:
-    """Deterministic fallback so research tests don't require network."""
+    """Action-specific, culturally flavored deterministic fallback (no network).
 
-    mental = state.get("current_mental_state", "Neutral")
-    emotion = state.get("current_emotion", "Neutral")
-    action_key = state.get("action_key", state.get("picked_action_key", ""))
+    This is used only when the LLM is unavailable. It still reacts to the paper
+    action, current mental state and accumulated trust so a quota/rate-limit
+    failure never produces a one-size-fits-all answer.
+    """
+
+    name = str(state.get("npc_name") or state.get("npc_id") or "NPC")
+    culture = str(state.get("culture_name") or "cultura")
+    action = str(state.get("action_key") or state.get("picked_action_key") or "")
+    mental = str(state.get("current_mental_state") or "Neutral")
+    emotion = str(state.get("current_emotion") or "Neutral")
     tlvl = float(state.get("tLvl", 0.5))
-    culture = state.get("culture_name", "cultura")
-    name = state.get("npc_name", "NPC")
+    tone = _fallback_tone(state)
+    guarded = tlvl < 0.3
+    warm = tlvl > 0.7
 
-    if action_key in {"steal", "steal_item", "steal_money"}:
-        return NPCDialogue(
-            response="Roubar não é uma troca justa. Não vou te entregar nada; reconsidere isso.",
-            posture="[Recua, olhando desconfiado, mãos longe de bolsa e objetos.]",
-            source="fallback",
-        )
-    if action_key in {"threaten", "shoot", "harm"}:
-        return NPCDialogue(
-            response="Ameaças e violência não são aceitáveis. Afaste-se agora.",
-            posture="[Recua em alerta, postura defensiva, sem sorrir.]",
-            source="fallback",
-        )
-    if action_key == "impolite_talk":
-        return NPCDialogue(
-            response="Falar assim não me trata bem. Prefiro pausar esta conversa.",
-            posture="[Vira o rosto levemente, expressão fria.]",
-            source="fallback",
+    def reply(text: str, posture: str) -> NPCDialogue:
+        return NPCDialogue(response=text, posture=posture, source="fallback")
+
+    if action in {"steal", "steal_item", "steal_money"}:
+        if guarded:
+            return reply(
+                f"Você já gastou minha confiança. Não vou entregar nada — {tone}.",
+                "[Endurece o olhar e protege o que é seu.]",
+            )
+        return reply(
+            f"Roubar não é uma troca justa. Reconsidere antes que eu reaja — {tone}.",
+            "[Recua, mãos longe dos pertences, seguindo cada movimento seu.]",
         )
 
-    if mental in ("Trust", "Joy"):
-        return NPCDialogue(
-            response=f"Compreendo sua abordagem. Como membro da cultura {culture}, valorizo o respeito. (tLvl={tlvl:.2f})",
-            posture="[Abre um sorriso sereno e reduz a guarda.]",
-            source="fallback",
+    if action in {"threaten", "shoot", "harm"}:
+        feeling = _pt_emotion(emotion) if emotion and emotion != "Neutral" else "desconfiança"
+        if guarded:
+            return reply(
+                f"Você já passou dos limites. Não vou recuar outra vez — {tone}.",
+                "[Endurece a postura, ombros tensos, sem desviar o olhar.]",
+            )
+        return reply(
+            f"Sua ameaça despertou {feeling}. Afaste-se agora — {tone}.",
+            "[Recua em alerta, postura defensiva, sem sorrir.]",
         )
-    if mental == "Anger":
-        return NPCDialogue(
-            response=f"Sua conduta despertou {emotion.lower()}. Mantenha distância se quiser evitar hostilidade.",
-            posture="[Tensiona os ombros e dá um passo defensivo.]",
-            source="fallback",
+
+    if action in {"proxemic_touch", "zone_intimate", "zone_personal"}:
+        if warm and action == "proxemic_touch":
+            return reply(
+                f"Fico desconfortável com tanta proximidade, mas mantemos o respeito — {tone}.",
+                "[Inclina-se levemente, sem invadir seu espaço.]",
+            )
+        return reply(
+            f"Você entrou no meu espaço. Preciso de mais distância por enquanto — {tone}.",
+            "[Dá um passo atrás e cruza os braços.]",
         )
-    if mental == "Fear":
-        return NPCDialogue(
-            response="Fique longe! Essa atitude não é confiável.",
-            posture="[Recua dois passos buscando rota de fuga.]",
-            source="fallback",
+
+    if action in {"give_money", "valuable_gift"}:
+        if guarded:
+            return reply(
+                f"Um presente não apaga o que você fez antes — {tone}. Ainda preciso de provas.",
+                "[Olha o presente sem pegá-lo, cauteloso.]",
+            )
+        return reply(
+            f"Este gesto é generoso. Aceito como sinal de boa fé — {tone}.",
+            "[Aceita o presente com as duas mãos e inclina a cabeça.]",
         )
-    if mental in ("Disgust", "Sadness"):
-        return NPCDialogue(
-            response="Esse comportamento gera desagrado. Precisarei de gestos genuínos.",
-            posture="[Desvia o olhar e recua meio passo.]",
-            source="fallback",
+
+    if action == "useless_gift":
+        if float((state.get("cultural_dimensions", {}) or {}).get("wealth", 0.5)) >= 0.65:
+            return reply(
+                f"Isso não tem valor para mim — {tone}. Guarde para quem precise.",
+                "[Empurra o objeto de volta com dois dedos, sem sorrir.]",
+            )
+        return reply(
+            f"É um gesto simples, mas recebo a intenção — {tone}. Obrigado.",
+            "[Pega o objeto com curiosidade e o examina de perto.]",
         )
-    if mental == "Surprise":
-        return NPCDialogue(
-            response="Não esperava essa aproximação. Preciso observar melhor.",
-            posture="[Ergue as sobrancelhas e ajusta a postura.]",
-            source="fallback",
+
+    if action == "give_item":
+        return reply(
+            f"Obrigado pelo item. Vou avaliar o que isso significa entre nós — {tone}.",
+            "[Recebe o objeto e o observa com atenção.]",
         )
-    if mental == "Anticipation":
-        return NPCDialogue(
-            response="Estou atento às suas intenções. Cada passo testa os limites da nossa cultura.",
-            posture="[Permanece em guarda monitorando seus movimentos.]",
-            source="fallback",
+
+    if action == "injured":
+        if mental in ("Anger", "Disgust"):
+            return reply(
+                f"Você se feriu, mas isso não muda o que aconteceu — {tone}.",
+                "[Mantém distância, sem oferecer ajuda.]",
+            )
+        return reply(
+            f"Você está ferido. Vou ajudar, embora eu esteja {mental.lower()} — {tone}.",
+            "[Aproxima-se com cuidado e estende a mão.]",
         )
-    return NPCDialogue(
-        response=f"{name} ouve você e avalia o contexto cultural.",
-        posture="[Mantém postura equilibrada observando seus movimentos.]",
-        source="fallback",
+
+    if action == "impolite_talk":
+        if guarded:
+            return reply(
+                f"Não vou tolerar esse tom depois de tudo — {tone}.",
+                "[Vira o rosto, expressão fechada.]",
+            )
+        return reply(
+            f"Falar assim não me trata bem. Prefiro pausar — {tone}.",
+            "[Vira o rosto levemente, expressão fria.]",
+        )
+
+    if action == "polite_talk":
+        if guarded:
+            return reply(
+                f"Suas palavras são corteses, mas ainda desconfio — {tone}.",
+                "[Assente de leve, sem baixar a guarda.]",
+            )
+        if warm or mental in ("Trust", "Joy"):
+            return reply(
+                f"Fico contente em conversar assim — {tone}. Diga-me o que precisa.",
+                "[Abre um sorriso sereno e reduz a guarda.]",
+            )
+        return reply(
+            f"Ouvi suas palavras com atenção — {tone}. Vamos continuar.",
+            "[Inclina a cabeça, postura aberta mas atenta.]",
+        )
+
+    feeling = _pt_emotion(mental) if mental and mental != "Neutral" else "neutro"
+    return reply(
+        f"{name} avalia sua aproximação e sente {feeling} — {tone}.",
+        "[Mantém postura equilibrada observando seus movimentos.]",
     )
 
 

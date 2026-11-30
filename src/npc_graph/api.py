@@ -30,9 +30,9 @@ def create_app(llm: Any | None = None, *, use_llm: bool | None = None) -> FastAP
     )
 
     if llm is None:
-        provider = os.environ.get("NPC_LLM_PROVIDER", "google").strip().lower()
+        provider = os.environ.get("NPC_LLM_PROVIDER", "auto").strip().lower()
         want_llm = (
-            provider in {"opencode", "opencode-cli"}
+            provider in {"opencode", "opencode-cli", "auto", "chain"}
             or bool(os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY"))
             if use_llm is None
             else use_llm
@@ -57,8 +57,18 @@ def create_app(llm: Any | None = None, *, use_llm: bool | None = None) -> FastAP
             "ok": True,
             "llm_enabled": app.state.npc_graph.llm is not None,
             "llm_error": app.state.llm_error,
-            "llm_provider": os.environ.get("NPC_LLM_PROVIDER", "google"),
-            "model": os.environ.get("OPENCODE_MODEL", "opencode/seaglass-alpha-free") if os.environ.get("NPC_LLM_PROVIDER", "").lower() in {"opencode", "opencode-cli"} else os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"),
+            "llm_provider": os.environ.get("NPC_LLM_PROVIDER", "auto"),
+            "model": (
+                os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+                + " -> "
+                + os.environ.get("OPENCODE_MODEL", "opencode/seaglass-alpha-free")
+                if os.environ.get("NPC_LLM_PROVIDER", "auto").strip().lower() in {"auto", "chain"}
+                else (
+                    os.environ.get("OPENCODE_MODEL", "opencode/seaglass-alpha-free")
+                    if os.environ.get("NPC_LLM_PROVIDER", "").lower() in {"opencode", "opencode-cli"}
+                    else os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+                )
+            ),
         }
 
     @app.post("/interact", response_model=InteractionResponse)
