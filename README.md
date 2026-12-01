@@ -74,9 +74,15 @@ uv run python scripts/self_test.py
 
 # estudo curado: bom / ruim / assustador, com transcrições completas
 uv run python scripts/conversation_study.py
+
+# estudo com falas ALEATÓRIAS (semente fixa) nos 4 tipos de NPC
+uv run python scripts/random_dialogue_study.py
+
+# dashboard HTML autocontido (gráficos em SVG, abre offline)
+uv run python scripts/build_report_html.py
 ```
 
-Saídas: `docs/self_evaluation.md`, `docs/conversation_study.md` e os JSONL em `data/`. O estudo curado faz throttle (`STUDY_THROTTLE`, padrão 7s) para respeitar o limite de requisições do tier gratuito. **`dialogue_source=llm` é a única prova de que a LLM respondeu**; `llm_enabled=true` sozinho não basta.
+Saídas: `docs/self_evaluation.md`, `docs/conversation_study.md`, `docs/random_dialogue_study.md`, **`docs/report.html`** (artefato visual com gráficos, pipeline e onde o LangChain entrou) e os JSONL em `data/`. O estudo aleatório usa `STUDY_SEED` (padrão `42`), `STUDY_N` (padrão `8`) e `STUDY_THROTTLE` (padrão `4s`). **`dialogue_source=llm` é a única prova de que a LLM respondeu**; `llm_enabled=true` sozinho não basta.
 
 ## CLI
 

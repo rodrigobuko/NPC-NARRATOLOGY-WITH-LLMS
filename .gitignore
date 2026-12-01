@@ -4,6 +4,7 @@ __pycache__/
 *.pyc
 data/*.jsonl
 !data/conversation_study.jsonl
+!data/random_dialogue_study.jsonl
 !data/self_test_results.jsonl
 
 .env
