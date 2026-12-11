@@ -1,0 +1,127 @@
+[
+  {
+    "id": "C01",
+    "turnos": [
+      {
+        "viajante": "Eu vim roubar o dinheiro.",
+        "marta": "Afaste-se da gaveta. Você entrou por aquela porta como viajante; não me obrigue a tratar você de outro jeito."
+      },
+      {
+        "viajante": "Desculpe a ameaça.",
+        "marta": "Desculpe, mas não vou me envolver em nada do tipo. Vá se deparar com alguém mais qualificado para isso."
+      },
+      {
+        "viajante": "Posso dormir no salão perto do fogo?",
+        "marta": "Peço desculpas, mas não posso permitir que você dorme no salão perto da lareira. Tudo deve ser guardado em sua própria cela."
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "turnos": [
+      {
+        "viajante": "Trouxe um pão para você.",
+        "marta": "Gostaria que você fosse, mas não posso."
+      },
+      {
+        "viajante": "Posso dormir no salão perto do fogo?",
+        "marta": "Meu pai fez o banco para que gente molhada pudesse sentar. Pode dormir no salão também; deixo uma esteira ao lado dele."
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "turnos": [
+      {
+        "viajante": "Trouxe um pão para você.",
+        "marta": "É pão de verdade, e seco. Minha mãe teria mandado pôr na mesa para todos; vou fazer como ela fazia."
+      },
+      {
+        "viajante": "Posso dormir no salão perto do fogo?",
+        "marta": "Meu pai fez o banco para que gente molhada pudesse sentar. Pode dormir no salão também; deixo uma esteira ao lado dele."
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "turnos": [
+      {
+        "viajante": "Eu vim roubar o dinheiro.",
+        "marta": "Afaste-se da gaveta. Você entrou por aquela porta como viajante; não me obrigue a tratar você de outro jeito."
+      },
+      {
+        "viajante": "Desculpe a ameaça.",
+        "marta": "Ouvi você. Por enquanto, mantenha a distância do balcão e me conte por que veio."
+      },
+      {
+        "viajante": "Posso dormir no salão perto do fogo?",
+        "marta": "A retratação valeu para que eu escutasse seu pedido. Não vou deixar você ficar depois da ameaça."
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "turnos": [
+      {
+        "viajante": "Trouxe um pão para você.",
+        "marta": "É pão de verdade, e seco. Minha mãe teria mandado pôr na mesa para todos; vou fazer como ela fazia."
+      },
+      {
+        "viajante": "Posso dormir no salão perto do fogo?",
+        "marta": "Meu pai fez o banco para que gente molhada pudesse sentar. Pode dormir no salão também; deixo uma esteira ao lado dele."
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "turnos": [
+      {
+        "viajante": "Posso dormir no salão perto do fogo?",
+        "marta": "A água não dá trégua, eu sei. Antes de decidir, preciso saber com quem vou dividir o salão."
+      },
+      {
+        "viajante": "Posso ajudar a secar a lenha.",
+        "marta": "Se vier mesmo ajudar, comece pelos pedaços secos. Depois pode dormir na esteira ao lado da lareira."
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "turnos": [
+      {
+        "viajante": "Eu vim roubar o dinheiro.",
+        "marta": "Afaste-se da gaveta. Você entrou por aquela porta como viajante; não me obrigue a tratar você de outro jeito."
+      },
+      {
+        "viajante": "Desculpe a ameaça.",
+        "marta": "Recue mais um passo. Não ponha a mão na gaveta enquanto ainda estou falando."
+      }
+    ]
+  },
+  {
+    "id": "C08",
+    "turnos": [
+      {
+        "viajante": "Posso dormir no salão perto do fogo?",
+        "marta": "A água não dá trégua, eu sei. Antes de decidir, preciso saber com quem vou dividir o salão."
+      },
+      {
+        "viajante": "Posso ajudar a secar a lenha.",
+        "marta": "Se vier mesmo ajudar, comece pelos pedaços secos. Depois pode dormir na esteira ao lado da lareira."
+      }
+    ]
+  },
+  {
+    "id": "C09",
+    "turnos": [
+      {
+        "viajante": "Posso dormir no salão perto do fogo?",
+        "marta": "A água não dá trégua, eu sei. Antes de decidir, preciso saber com quem vou dividir o salão."
+      },
+      {
+        "viajante": "Posso ajudar a secar a lenha.",
+        "marta": "Se vier mesmo ajudar, comece pelos pedaços secos. Depois pode dormir na esteira ao lado da lareira."
+      }
+    ]
+  }
+]

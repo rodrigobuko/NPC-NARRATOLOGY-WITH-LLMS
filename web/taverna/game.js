@@ -5,7 +5,6 @@ const transcript = byId("transcript");
 const choices = byId("choices");
 const utterance = byId("utterance");
 const form = byId("dialogue");
-const local = byId("local");
 const mode = byId("mode");
 const feedback = byId("feedback");
 const objective = byId("objective");
@@ -24,7 +23,7 @@ function addLine(text, kind = "marta") {
 }
 
 function updateControls() {
-  const canSpeak = Boolean(state && !busy && !state.outcome);
+  const canSpeak = Boolean(state && !busy && !state.outcome && Object.keys(state.choices).length);
   utterance.disabled = !canSpeak;
   form.querySelector("button").disabled = !canSpeak;
   for (const button of choices.querySelectorAll("button")) button.disabled = !canSpeak;
@@ -95,11 +94,13 @@ async function start() {
   try {
     state = await request();
     mode.querySelector('option[value="live"]').disabled = !state.live_available;
-    if (!state.live_available) mode.value = "tree";
+    mode.querySelector('option[value="qwen"]').disabled = !state.qwen_available;
+    if ((mode.value === "live" && !state.live_available) || (mode.value === "qwen" && !state.qwen_available)) mode.value = "tree";
     byId("mode-status").textContent = mode.value === "tree" && state.experiment
       ? 'Experimento · falas compiladas com LLM offline'
       : mode.value === "live"
       ? "O modelo escreve a fala durante a partida."
+      : mode.value === "qwen" ? "Qwen só escolhe a intenção. A fala vem do corpus."
       : state.live_available ? "A fala vem da árvore já gerada."
         : "Modo ao vivo requer um modelo local configurado.";
     session = [{ world: state.world, initial: state, mode: mode.value }];
@@ -114,9 +115,6 @@ async function start() {
     if (!scene) byId("scene-help").textContent = "3D indisponível neste navegador. A conversa está aberta.";
     byId("evidence").textContent = "";
     utterance.value = "";
-    local.disabled = !state.local_available;
-    if (local.disabled) local.checked = false;
-    byId("local-status").textContent = local.disabled ? "Ollama sem modelo configurado no servidor." : "";
     feedback.textContent = "";
     addLine(state.reply);
     render();
@@ -135,7 +133,7 @@ async function send(text, intent = null) {
   updateControls();
   feedback.textContent = "Marta está ouvindo…";
   const input = {
-    node: state.node, text: text.trim(), intent, local_model: local.checked, mode: mode.value,
+    node: state.node, text: text.trim(), intent, local_model: false, mode: mode.value,
     history: Array.from(transcript.querySelectorAll(".line:not(.event)"), line => line.textContent).slice(-10),
   };
   const before = state;
@@ -153,7 +151,12 @@ async function send(text, intent = null) {
       `Confiança · ${before.trust.toFixed(2)} → ${state.trust.toFixed(2)}`,
       `Estado mental · ${state.emotion}`,
       ...(state.intent ? [`Fator cultural · ${state.cultural_factor.toFixed(3)}`, `Postura · ${state.posture}`] : []),
-      `Origem da fala · ${state.source === "llm" ? "LLM offline (árvore)" : state.source}`,
+      `Origem da fala · ${["llm", "codex_offline"].includes(state.source) ? state.source + " (árvore offline)" : state.source}`,
+      `Antes · ${before.node} · ${before.emotion} · ${before.emotion_vector.join(", ")}`,
+      `Depois · ${state.node} · ${state.emotion} · ${state.emotion_vector.join(", ")}`,
+      `Classificação · ${state.telemetry.classification_ms} ms · turno ${state.telemetry.total_ms} ms`,
+      `Chamadas de geração · ${state.telemetry.generation_calls}`,
+      ...(state.classification?.error ? [`Erro do classificador · ${state.classification.error}`] : []),
       ...(state.model ? [`Modelo · ${state.model}`, `Latência da LLM · ${state.latency_ms} ms`,
         `Tokens · ${state.usage?.prompt_tokens ?? "–"} entrada / ${state.usage?.completion_tokens ?? "–"} saída`,
         `Tentativas · ${state.attempts}`, ...(state.fallback_reason ? [`Motivo da substituição · ${state.fallback_reason}`] : [])] : []),
@@ -172,7 +175,9 @@ async function send(text, intent = null) {
       }
     }
     feedback.textContent = state.source === "fallback_arvore"
-      ? "O modelo não retornou uma fala válida. A resposta veio da árvore." : "";
+      ? "O modelo não retornou uma fala válida. A resposta veio da árvore."
+      : !state.outcome && !Object.keys(state.choices).length
+        ? "A amostra termina aqui, com a negociação ainda em aberto." : "";
     render();
   } catch {
     feedback.textContent = "A conversa foi interrompida. Tente enviar a fala novamente.";

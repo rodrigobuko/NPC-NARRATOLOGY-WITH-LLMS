@@ -12,6 +12,7 @@ import httpx
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from .semantic_router import classify_qwen
 from .tavern import LORE_TOPICS, PENDING_STAY, QUEST_VERSION, TREE_PATH, compile_tree, route, tavern_reply, words
 
 
@@ -20,7 +21,7 @@ class TavernTurn(BaseModel):
     text: str = Field(min_length=1, max_length=240)
     intent: str | None = Field(default=None, max_length=24)
     local_model: bool = False
-    mode: Literal["tree", "live"] = "tree"
+    mode: Literal["tree", "qwen", "live"] = "tree"
     history: list[str] = Field(default_factory=list, max_length=10)
 
 
@@ -167,6 +168,8 @@ def mount_tavern(app: FastAPI, project_root: Path) -> None:
     model = os.environ.get("NPC_TAVERN_OLLAMA_MODEL", "").strip()
     live_model = os.environ.get("NPC_TAVERN_LIVE_MODEL", model).strip()
     live_url = os.environ.get("NPC_TAVERN_LIVE_URL", "").rstrip("/")
+    qwen_model = os.environ.get("NPC_TAVERN_QWEN_MODEL", "").strip()
+    qwen_url = os.environ.get("NPC_TAVERN_QWEN_URL", "http://127.0.0.1:8115")
     path = Path(os.environ.get("NPC_TAVERN_TREE", str(project_root / TREE_PATH)))
     lock = Lock()
     tree = None
@@ -199,27 +202,58 @@ def mount_tavern(app: FastAPI, project_root: Path) -> None:
         return {
             **describe(tree["root"]), "world": tree["world"], "reply": tree["intro"],
             "local_available": bool(model), "live_available": bool(live_model),
-            "experiment": tree.get("experiment"),
+            "experiment": tree.get("experiment"), "qwen_available": bool(qwen_model),
         }
+
+    @app.get("/api/taverna/arvore")
+    def inspect_tree():
+        return corpus()
 
     @app.post("/api/taverna")
     def play_tavern(turn: TavernTurn):
+        started = perf_counter()
+        routing = None
+        if turn.mode == "qwen" and not qwen_model:
+            raise HTTPException(503, "Configure o Qwen classificador.")
         if turn.mode == "live" and not live_model:
             raise HTTPException(503, "Configure um modelo local para a LLM ao vivo.")
         current = describe(turn.node)
         edges = corpus()["nodes"][turn.node]["edges"]
         if not edges:
             raise HTTPException(409, "Conversa encerrada.")
+        classify_started = perf_counter()
         if turn.intent is not None:
             if turn.intent not in edges or turn.text != edges[turn.intent]["examples"][0]:
                 raise HTTPException(422, "Escolha indisponível.")
             intent, router = turn.intent, "escolha"
+        elif turn.mode == "qwen":
+            routing = classify_qwen(turn.text, {k: e["examples"][:2] for k, e in edges.items()},
+                                    url=qwen_url, model=qwen_model, context=turn.history)
+            intent, router = routing["intent"], "qwen"
         else:
             intent, router = route(turn.text, edges, model if turn.local_model else "")
             topic, reply = tavern_reply(turn.text, turn.history, current["trust"], current["emotion"])
             if topic in LORE_TOPICS and intent != "ameaca":
                 intent, router = None, "biografia"
+        classification_ms = (perf_counter() - classify_started) * 1000
+
+        def finish(result):
+            generated = result.get("attempts", 0) if turn.mode == "live" else 0
+            telemetry = {"classification_ms": round(classification_ms, 3),
+                         "generation_ms": result.get("latency_ms", 0) if generated else 0,
+                         "total_ms": round((perf_counter() - started) * 1000, 3),
+                         "classification_calls": int(routing is not None),
+                         "generation_calls": generated,
+                         "classification_usage": routing["usage"] if routing else {},
+                         "generation_usage": result.get("usage", {}) if generated else {}}
+            return {**result, "previous": current, "telemetry": telemetry, "classification": routing}
+
         if intent is None:
+            if turn.mode == "qwen":
+                topic = "esclarecimento"
+                reply = ("Quero entender direito. Você quer pedir pouso, oferecer algo ou falar de outro assunto?"
+                         if len(edges) == 6 else
+                         "Diga o que pretende fazer agora. Você pode escolher uma das ações disponíveis.")
             result = {**current, "router": router, "intent": None, "mode": turn.mode,
                       "reply": reply, "topic": topic, "source": "arvore_contextual"}
             if turn.mode == "live":
@@ -228,7 +262,7 @@ def mount_tavern(app: FastAPI, project_root: Path) -> None:
                     {"narrative": PENDING_STAY},
                     corpus()["world"],
                 ))
-            return result
+            return finish(result)
         edge = edges[intent]
         target = describe(edge["next"])
         result = {
@@ -238,4 +272,4 @@ def mount_tavern(app: FastAPI, project_root: Path) -> None:
         if turn.mode == "live":
             result.update(live_dialogue(live_model, live_url, turn.history, turn.text, intent,
                                         target, edge, corpus()["world"]))
-        return result
+        return finish(result)

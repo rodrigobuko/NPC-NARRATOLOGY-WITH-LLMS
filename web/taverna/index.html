@@ -37,7 +37,8 @@
     </header>
     <label class="mode">Modo de diálogo
       <select id="mode">
-        <option value="tree">Árvore pré-compilada</option>
+        <option value="tree">Árvore · rota lexical</option>
+        <option value="qwen">Árvore · intenção com Qwen</option>
         <option value="live">LLM ao vivo</option>
       </select>
       <small id="mode-status"></small>
@@ -58,8 +59,7 @@
       <p id="feedback" role="status"></p>
       <details>
         <summary>Dados da interação</summary>
-        <label><input id="local" type="checkbox" disabled> Classificar com Ollama</label>
-        <div id="local-status"></div>
+        <a href="./arvore.html">Inspecionar árvore</a>
         <pre id="evidence"></pre>
         <button type="button" id="download" disabled>Exportar partida</button>
       </details>

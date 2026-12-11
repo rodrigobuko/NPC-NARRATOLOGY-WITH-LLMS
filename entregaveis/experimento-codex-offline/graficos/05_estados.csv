@@ -1,0 +1,15 @@
+condicao,estado,valor
+controle,Joy,1
+controle,Trust,1
+cultura,Disgust,1
+cultura,Trust,1
+expansao,Anger,3
+expansao,Disgust,2
+expansao,Joy,11
+expansao,Trust,3
+ocean,Joy,1
+ocean,Sadness,1
+pareado-50,Anger,4
+pareado-50,Joy,8
+pareado-80,Anger,3
+pareado-80,Joy,6

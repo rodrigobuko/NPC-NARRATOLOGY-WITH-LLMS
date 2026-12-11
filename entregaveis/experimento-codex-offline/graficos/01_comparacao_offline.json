@@ -1,0 +1,14 @@
+[
+  {
+    "condicao": "Qwen 1,5B histórico",
+    "valor": 4,
+    "n": 21,
+    "rotulo": "4/21"
+  },
+  {
+    "condicao": "Codex na sessão",
+    "valor": 20,
+    "n": 21,
+    "rotulo": "20/21"
+  }
+]

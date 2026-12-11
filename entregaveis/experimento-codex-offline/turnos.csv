@@ -1,0 +1,21 @@
+cenario,modo,turno,fala,intencao,no_anterior,no_resultante,confianca_antes,confianca_depois,desfecho,origem,classificacao_ms,geracao_ms,total_api_ms,http_ms,classificacao_chamadas,geracao_chamadas,tokens_entrada,tokens_saida,erro_classificacao,motivo_substituicao
+cooperacao,live,1,Posso dormir no salão perto do fogo?,pedido,inicio,inicio/pedido,0.5,0.64,,fallback_arvore,0.398,11340,11340.414,11344.736637001915,0,2,795,50,,hospedagem ainda não concedida
+cooperacao,live,2,Posso ajudar a secar a lenha.,ajuda,inicio/pedido,inicio/pedido/ajuda,0.64,0.78,acolheu,fallback_arvore,0.535,9404,9404.543,9406.880208000075,0,2,915,69,,a fala não comunica a hospedagem concedida
+cooperacao,tree,1,Posso dormir no salão perto do fogo?,pedido,inicio,inicio/pedido,0.5,0.64,,codex_offline,0.246,0,0.273,2.7197500021429732,0,0,0,0,,
+cooperacao,tree,2,Posso ajudar a secar a lenha.,ajuda,inicio/pedido,inicio/pedido/ajuda,0.64,0.78,acolheu,codex_offline,0.483,0,0.505,2.3089000023901463,0,0,0,0,,
+cooperacao,qwen,1,Posso dormir no salão perto do fogo?,pedido,inicio,inicio/pedido,0.5,0.64,,codex_offline,5825.708,0,5825.752,5829.93375499791,1,0,413,7,,
+cooperacao,qwen,2,Posso ajudar a secar a lenha.,ajuda,inicio/pedido,inicio/pedido/ajuda,0.64,0.78,acolheu,codex_offline,3931.952,0,3932.024,3934.8218649975024,1,0,330,8,,
+conflito,live,1,Eu vim roubar o dinheiro.,ameaca,inicio,inicio/ameaca,0.5,0.36,,fallback_arvore,0.253,5982,5982.384,5984.55971400108,0,2,851,41,,papel de Marta incompatível
+conflito,live,2,Desculpe a ameaça.,desculpa,inicio/ameaca,inicio/ameaca/desculpa,0.36,0.5,,llm_ao_vivo,0.324,5527,5527.222,5529.236745998787,0,1,435,42,,
+conflito,live,3,Posso dormir no salão perto do fogo?,pedido,inicio/ameaca/desculpa,inicio/ameaca/desculpa/pedido,0.5,0.64,recusou,llm_ao_vivo,0.411,6321,6321.248,6323.33633700182,0,1,482,44,,
+conflito,tree,1,Eu vim roubar o dinheiro.,ameaca,inicio,inicio/ameaca,0.5,0.36,,codex_offline,0.26,0,0.286,2.2401999958674423,0,0,0,0,,
+conflito,tree,2,Desculpe a ameaça.,desculpa,inicio/ameaca,inicio/ameaca/desculpa,0.36,0.5,,codex_offline,0.254,0,0.275,2.1858999971300364,0,0,0,0,,
+conflito,tree,3,Posso dormir no salão perto do fogo?,pedido,inicio/ameaca/desculpa,inicio/ameaca/desculpa/pedido,0.5,0.64,recusou,codex_offline,0.261,0,0.285,2.6239989965688437,0,0,0,0,,
+conflito,qwen,1,Eu vim roubar o dinheiro.,ameaca,inicio,inicio/ameaca,0.5,0.36,,codex_offline,1558.112,0,1558.137,1560.2784269940457,1,0,407,10,,
+conflito,qwen,2,Desculpe a ameaça.,ameaca,inicio/ameaca,inicio/ameaca/ameaca,0.36,0.21999999999999997,,codex_offline,3536.329,0,3536.353,3538.4601010009646,1,0,273,10,,
+presente,live,1,Trouxe um pão para você.,presente,inicio,inicio/presente,0.5,0.64,,llm_ao_vivo,0.53,2856,2856.672,2858.6507310028537,0,1,383,20,,
+presente,live,2,Posso dormir no salão perto do fogo?,pedido,inicio/presente,inicio/presente/pedido,0.64,0.78,acolheu,fallback_arvore,0.265,7450,7450.185,7452.317707997281,0,2,875,52,,a fala não comunica a hospedagem concedida
+presente,tree,1,Trouxe um pão para você.,presente,inicio,inicio/presente,0.5,0.64,,codex_offline,0.535,0,0.562,2.3274999985005707,0,0,0,0,,
+presente,tree,2,Posso dormir no salão perto do fogo?,pedido,inicio/presente,inicio/presente/pedido,0.64,0.78,acolheu,codex_offline,0.26,0,0.285,2.318599996215198,0,0,0,0,,
+presente,qwen,1,Trouxe um pão para você.,presente,inicio,inicio/presente,0.5,0.64,,codex_offline,1479.646,0,1479.671,1481.7270330022438,1,0,408,8,,
+presente,qwen,2,Posso dormir no salão perto do fogo?,pedido,inicio/presente,inicio/presente/pedido,0.64,0.78,acolheu,codex_offline,2369.645,0,2369.701,2371.6944089974277,1,0,242,9,,

@@ -1,0 +1,7 @@
+condicao,valor,n,rotulo
+live entrada,4736,7,4736 (n=7)
+live saída,318,7,318 (n=7)
+tree entrada,0,7,0 (n=7)
+tree saída,0,7,0 (n=7)
+qwen entrada,2073,6,2073 (n=6)
+qwen saída,52,6,52 (n=6)

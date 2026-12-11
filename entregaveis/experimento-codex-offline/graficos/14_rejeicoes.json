@@ -1,0 +1,14 @@
+[
+  {
+    "condicao": "Qwen: paráfrase ausente, repetida ou fora da intenção",
+    "valor": 21,
+    "n": 21,
+    "rotulo": "21"
+  },
+  {
+    "condicao": "Codex: a fala não comunica a recusa",
+    "valor": 1,
+    "n": 46,
+    "rotulo": "1"
+  }
+]

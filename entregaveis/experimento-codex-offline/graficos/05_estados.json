@@ -1,0 +1,72 @@
+[
+  {
+    "condicao": "controle",
+    "estado": "Joy",
+    "valor": 1
+  },
+  {
+    "condicao": "controle",
+    "estado": "Trust",
+    "valor": 1
+  },
+  {
+    "condicao": "cultura",
+    "estado": "Disgust",
+    "valor": 1
+  },
+  {
+    "condicao": "cultura",
+    "estado": "Trust",
+    "valor": 1
+  },
+  {
+    "condicao": "expansao",
+    "estado": "Anger",
+    "valor": 3
+  },
+  {
+    "condicao": "expansao",
+    "estado": "Disgust",
+    "valor": 2
+  },
+  {
+    "condicao": "expansao",
+    "estado": "Joy",
+    "valor": 11
+  },
+  {
+    "condicao": "expansao",
+    "estado": "Trust",
+    "valor": 3
+  },
+  {
+    "condicao": "ocean",
+    "estado": "Joy",
+    "valor": 1
+  },
+  {
+    "condicao": "ocean",
+    "estado": "Sadness",
+    "valor": 1
+  },
+  {
+    "condicao": "pareado-50",
+    "estado": "Anger",
+    "valor": 4
+  },
+  {
+    "condicao": "pareado-50",
+    "estado": "Joy",
+    "valor": 8
+  },
+  {
+    "condicao": "pareado-80",
+    "estado": "Anger",
+    "valor": 3
+  },
+  {
+    "condicao": "pareado-80",
+    "estado": "Joy",
+    "valor": 6
+  }
+]

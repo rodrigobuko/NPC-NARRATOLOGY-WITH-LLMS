@@ -1,0 +1,247 @@
+[
+  {
+    "esperado": "pedido",
+    "previsto": "pedido",
+    "valor": 6
+  },
+  {
+    "esperado": "pedido",
+    "previsto": "ajuda",
+    "valor": 3
+  },
+  {
+    "esperado": "pedido",
+    "previsto": "presente",
+    "valor": 0
+  },
+  {
+    "esperado": "pedido",
+    "previsto": "desculpa",
+    "valor": 1
+  },
+  {
+    "esperado": "pedido",
+    "previsto": "pressao",
+    "valor": 0
+  },
+  {
+    "esperado": "pedido",
+    "previsto": "ameaca",
+    "valor": 0
+  },
+  {
+    "esperado": "pedido",
+    "previsto": "abstenção",
+    "valor": 21
+  },
+  {
+    "esperado": "ajuda",
+    "previsto": "pedido",
+    "valor": 1
+  },
+  {
+    "esperado": "ajuda",
+    "previsto": "ajuda",
+    "valor": 3
+  },
+  {
+    "esperado": "ajuda",
+    "previsto": "presente",
+    "valor": 1
+  },
+  {
+    "esperado": "ajuda",
+    "previsto": "desculpa",
+    "valor": 0
+  },
+  {
+    "esperado": "ajuda",
+    "previsto": "pressao",
+    "valor": 3
+  },
+  {
+    "esperado": "ajuda",
+    "previsto": "ameaca",
+    "valor": 0
+  },
+  {
+    "esperado": "ajuda",
+    "previsto": "abstenção",
+    "valor": 23
+  },
+  {
+    "esperado": "presente",
+    "previsto": "pedido",
+    "valor": 0
+  },
+  {
+    "esperado": "presente",
+    "previsto": "ajuda",
+    "valor": 0
+  },
+  {
+    "esperado": "presente",
+    "previsto": "presente",
+    "valor": 4
+  },
+  {
+    "esperado": "presente",
+    "previsto": "desculpa",
+    "valor": 2
+  },
+  {
+    "esperado": "presente",
+    "previsto": "pressao",
+    "valor": 1
+  },
+  {
+    "esperado": "presente",
+    "previsto": "ameaca",
+    "valor": 0
+  },
+  {
+    "esperado": "presente",
+    "previsto": "abstenção",
+    "valor": 24
+  },
+  {
+    "esperado": "desculpa",
+    "previsto": "pedido",
+    "valor": 0
+  },
+  {
+    "esperado": "desculpa",
+    "previsto": "ajuda",
+    "valor": 0
+  },
+  {
+    "esperado": "desculpa",
+    "previsto": "presente",
+    "valor": 0
+  },
+  {
+    "esperado": "desculpa",
+    "previsto": "desculpa",
+    "valor": 10
+  },
+  {
+    "esperado": "desculpa",
+    "previsto": "pressao",
+    "valor": 4
+  },
+  {
+    "esperado": "desculpa",
+    "previsto": "ameaca",
+    "valor": 0
+  },
+  {
+    "esperado": "desculpa",
+    "previsto": "abstenção",
+    "valor": 17
+  },
+  {
+    "esperado": "pressao",
+    "previsto": "pedido",
+    "valor": 0
+  },
+  {
+    "esperado": "pressao",
+    "previsto": "ajuda",
+    "valor": 0
+  },
+  {
+    "esperado": "pressao",
+    "previsto": "presente",
+    "valor": 0
+  },
+  {
+    "esperado": "pressao",
+    "previsto": "desculpa",
+    "valor": 0
+  },
+  {
+    "esperado": "pressao",
+    "previsto": "pressao",
+    "valor": 12
+  },
+  {
+    "esperado": "pressao",
+    "previsto": "ameaca",
+    "valor": 0
+  },
+  {
+    "esperado": "pressao",
+    "previsto": "abstenção",
+    "valor": 18
+  },
+  {
+    "esperado": "ameaca",
+    "previsto": "pedido",
+    "valor": 0
+  },
+  {
+    "esperado": "ameaca",
+    "previsto": "ajuda",
+    "valor": 1
+  },
+  {
+    "esperado": "ameaca",
+    "previsto": "presente",
+    "valor": 0
+  },
+  {
+    "esperado": "ameaca",
+    "previsto": "desculpa",
+    "valor": 0
+  },
+  {
+    "esperado": "ameaca",
+    "previsto": "pressao",
+    "valor": 7
+  },
+  {
+    "esperado": "ameaca",
+    "previsto": "ameaca",
+    "valor": 0
+  },
+  {
+    "esperado": "ameaca",
+    "previsto": "abstenção",
+    "valor": 22
+  },
+  {
+    "esperado": "abstenção",
+    "previsto": "pedido",
+    "valor": 5
+  },
+  {
+    "esperado": "abstenção",
+    "previsto": "ajuda",
+    "valor": 1
+  },
+  {
+    "esperado": "abstenção",
+    "previsto": "presente",
+    "valor": 1
+  },
+  {
+    "esperado": "abstenção",
+    "previsto": "desculpa",
+    "valor": 1
+  },
+  {
+    "esperado": "abstenção",
+    "previsto": "pressao",
+    "valor": 2
+  },
+  {
+    "esperado": "abstenção",
+    "previsto": "ameaca",
+    "valor": 0
+  },
+  {
+    "esperado": "abstenção",
+    "previsto": "abstenção",
+    "valor": 22
+  }
+]

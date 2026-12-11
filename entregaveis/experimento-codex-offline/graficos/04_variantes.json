@@ -1,0 +1,38 @@
+[
+  {
+    "condicao": "pedido",
+    "valor": 10,
+    "n": 10,
+    "rotulo": "10 (8 léx.)"
+  },
+  {
+    "condicao": "ajuda",
+    "valor": 7,
+    "n": 7,
+    "rotulo": "7 (6 léx.)"
+  },
+  {
+    "condicao": "ameaca",
+    "valor": 5,
+    "n": 5,
+    "rotulo": "5 (4 léx.)"
+  },
+  {
+    "condicao": "presente",
+    "valor": 5,
+    "n": 5,
+    "rotulo": "5 (5 léx.)"
+  },
+  {
+    "condicao": "desculpa",
+    "valor": 6,
+    "n": 6,
+    "rotulo": "6 (6 léx.)"
+  },
+  {
+    "condicao": "pressao",
+    "valor": 6,
+    "n": 6,
+    "rotulo": "6 (5 léx.)"
+  }
+]

@@ -228,3 +228,31 @@ def test_offline_compiler_reuses_generated_history_and_keeps_rejections_auditabl
     assert rejected["generation_errors"]["pedido"] == "a fala não comunica o desfecho"
     assert rejected["edges"]["pedido"]["source"] == "escrito"
     assert rejected["edges"]["pedido"]["utterance"] != first["utterance"]
+
+
+def test_qwen_mode_never_generates_and_abstention_preserves_state(monkeypatch, tmp_path):
+    monkeypatch.setenv("NPC_TAVERN_TREE", str(tmp_path / "missing.json"))
+    monkeypatch.setenv("NPC_TAVERN_QWEN_MODEL", "fake")
+    from npc_graph import tavern_api
+
+    def never_generate(*args, **kwargs):
+        raise AssertionError("Geração no modo offline")
+
+    monkeypatch.setattr(tavern_api, "live_dialogue", never_generate)
+    monkeypatch.setattr(tavern_api, "classify_qwen", lambda *args, **kwargs: {
+        "intent": None, "raw": '{"intent":null}', "usage": {"prompt_tokens": 20}, "error": None,
+    })
+    client = TestClient(create_app(use_llm=False))
+    data = client.post("/api/taverna", json={"node": "inicio", "mode": "qwen", "text": "Qual é o preço?"}).json()
+    assert data["node"] == "inicio" and data["trust"] == data["previous"]["trust"]
+    assert data["telemetry"]["generation_calls"] == 0
+    assert data["telemetry"]["classification_calls"] == 1
+    assert data["classification"]["raw"] == '{"intent":null}'
+    assert client.get("/api/taverna/arvore").json()["root"] == "inicio"
+    monkeypatch.setattr(tavern_api, "classify_qwen", lambda *args, **kwargs: {
+        "intent": "pedido", "raw": '{"intent":"pedido"}', "usage": {"prompt_tokens": 20}, "error": None,
+    })
+    result = client.post("/api/taverna", json={"node": "inicio", "mode": "qwen", "text": "Tem onde pernoitar?"}).json()
+    assert result["node"] == "inicio/pedido"
+    assert result["trust"] > result["previous"]["trust"]
+    assert result["telemetry"]["generation_calls"] == 0

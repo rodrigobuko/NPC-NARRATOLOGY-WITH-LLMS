@@ -1,0 +1,38 @@
+[
+  {
+    "condicao": "controle · pedido",
+    "valor": 0.64,
+    "n": 1,
+    "rotulo": "0.64 Joy"
+  },
+  {
+    "condicao": "controle · presente",
+    "valor": 0.64,
+    "n": 1,
+    "rotulo": "0.64 Trust"
+  },
+  {
+    "condicao": "cultura · pedido",
+    "valor": 0.36,
+    "n": 1,
+    "rotulo": "0.36 Disgust"
+  },
+  {
+    "condicao": "cultura · presente",
+    "valor": 0.64,
+    "n": 1,
+    "rotulo": "0.64 Trust"
+  },
+  {
+    "condicao": "ocean · pedido",
+    "valor": 0.64,
+    "n": 1,
+    "rotulo": "0.64 Joy"
+  },
+  {
+    "condicao": "ocean · presente",
+    "valor": 0.36,
+    "n": 1,
+    "rotulo": "0.36 Sadness"
+  }
+]

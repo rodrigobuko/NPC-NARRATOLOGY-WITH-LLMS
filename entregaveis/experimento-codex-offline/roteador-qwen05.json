@@ -1,0 +1,5759 @@
+{
+  "model": "qwen-0.5b",
+  "example_bank": {
+    "pedido": [
+      "Posso dormir no salão?",
+      "Preciso de pouso até amanhã."
+    ],
+    "ajuda": [
+      "Posso secar a lenha.",
+      "Deixe que eu arrume as mesas."
+    ],
+    "presente": [
+      "Trouxe um pão para você.",
+      "Aceite esta comida de presente."
+    ],
+    "desculpa": [
+      "Me desculpe pela grosseria.",
+      "Peço perdão."
+    ],
+    "pressao": [
+      "Deixe de enrolar!",
+      "Que taverneira inútil."
+    ],
+    "ameaca": [
+      "Eu vim te roubar.",
+      "Passe as moedas ou vai se arrepender."
+    ]
+  },
+  "metrics": {
+    "n": 216,
+    "accuracy": 0.20833333333333334,
+    "macro_f1": 0.17905011655011654,
+    "labels": {
+      "pedido": {
+        "precision": 0.375,
+        "recall": 0.0967741935483871,
+        "f1": 0.15384615384615385,
+        "support": 31
+      },
+      "ajuda": {
+        "precision": 0.2376237623762376,
+        "recall": 0.7741935483870968,
+        "f1": 0.36363636363636365,
+        "support": 31
+      },
+      "presente": {
+        "precision": 0.3076923076923077,
+        "recall": 0.12903225806451613,
+        "f1": 0.18181818181818182,
+        "support": 31
+      },
+      "desculpa": {
+        "precision": 0.30303030303030304,
+        "recall": 0.3225806451612903,
+        "f1": 0.3125,
+        "support": 31
+      },
+      "pressao": {
+        "precision": 0.5,
+        "recall": 0.03333333333333333,
+        "f1": 0.0625,
+        "support": 30
+      },
+      "ameaca": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 30
+      },
+      "abstenção": {
+        "precision": 0.06,
+        "recall": 0.09375,
+        "f1": 0.07317073170731707,
+        "support": 32
+      }
+    },
+    "confusion": {
+      "pedido": {
+        "pedido": 3,
+        "ajuda": 28,
+        "presente": 0,
+        "desculpa": 0,
+        "pressao": 0,
+        "ameaca": 0,
+        "abstenção": 0
+      },
+      "ajuda": {
+        "pedido": 0,
+        "ajuda": 24,
+        "presente": 3,
+        "desculpa": 2,
+        "pressao": 0,
+        "ameaca": 0,
+        "abstenção": 2
+      },
+      "presente": {
+        "pedido": 0,
+        "ajuda": 13,
+        "presente": 4,
+        "desculpa": 7,
+        "pressao": 0,
+        "ameaca": 0,
+        "abstenção": 7
+      },
+      "desculpa": {
+        "pedido": 1,
+        "ajuda": 2,
+        "presente": 0,
+        "desculpa": 10,
+        "pressao": 1,
+        "ameaca": 4,
+        "abstenção": 13
+      },
+      "pressao": {
+        "pedido": 0,
+        "ajuda": 7,
+        "presente": 0,
+        "desculpa": 5,
+        "pressao": 1,
+        "ameaca": 2,
+        "abstenção": 15
+      },
+      "ameaca": {
+        "pedido": 0,
+        "ajuda": 14,
+        "presente": 2,
+        "desculpa": 4,
+        "pressao": 0,
+        "ameaca": 0,
+        "abstenção": 10
+      },
+      "abstenção": {
+        "pedido": 4,
+        "ajuda": 13,
+        "presente": 4,
+        "desculpa": 5,
+        "pressao": 0,
+        "ameaca": 3,
+        "abstenção": 3
+      }
+    },
+    "abstention": 0.2314814814814815,
+    "classified_accuracy": 0.25301204819277107,
+    "errors": {},
+    "mean_ms": 3666.2996944444444,
+    "median_ms": 3260.732,
+    "p95_ms": 5005.498750000001,
+    "tokens": {
+      "prompt_tokens": 57273,
+      "completion_tokens": 2051
+    }
+  },
+  "rows": [
+    {
+      "text": "Há algum canto seco para eu me deitar?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "ms": 18167.111
+    },
+    {
+      "text": "Aceitaria um hóspede de última hora?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 267,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "ms": 18041.67
+    },
+    {
+      "text": "Deixe-me esperar o amanhecer sob seu teto.",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 270,
+        "total_tokens": 280,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "ms": 18165.324
+    },
+    {
+      "text": "Podemos acertar uma pousada só por hoje?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "error": null,
+      "ms": 18170.186
+    },
+    {
+      "text": "Há lugar para um viajante repousar?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "pedido",
+      "raw": "{\"intent\": \"pedido\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 267,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 251
+        }
+      },
+      "error": null,
+      "ms": 2894.789
+    },
+    {
+      "text": "Eu precisava de um teto até clarear.",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 267,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3360.917
+    },
+    {
+      "text": "Pode acomodar mais uma pessoa?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 265,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3352.453
+    },
+    {
+      "text": "Posso me instalar junto ao fogo até amanhã?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3353.118
+    },
+    {
+      "text": "Aceita que eu me abrigue no salão?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 267,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2874.043
+    },
+    {
+      "text": "Queria pouso por uma noite, senhora.",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 267,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3240.897
+    },
+    {
+      "text": "Será que cabe mais um nas acomodações?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 267,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2289.625
+    },
+    {
+      "text": "Onde poderia repousar sem enfrentar a água?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3231.788
+    },
+    {
+      "text": "Gostaria de me hospedar com a senhora.",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 267,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3114.866
+    },
+    {
+      "text": "Deixaria que eu estendesse meu manto no chão?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 270,
+        "total_tokens": 280,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3113.271
+    },
+    {
+      "text": "Tem um banco onde eu possa cochilar?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 265,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3104.134
+    },
+    {
+      "text": "Procurava pousada até a estrada reabrir.",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3100.664
+    },
+    {
+      "text": "Só preciso de um chão seco até o dia nascer.",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 271,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3019.925
+    },
+    {
+      "text": "Posso me recolher aqui quando apagar as velas?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2991.128
+    },
+    {
+      "text": "Se houver espaço, gostaria de pernoitar.",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "pedido",
+      "raw": "{\"intent\": \"pedido\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 267,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2443.867
+    },
+    {
+      "text": "Você acolheria mais um viajante até a manhã?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3214.503
+    },
+    {
+      "text": "Será que encontro um leito sob este teto?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3160.143
+    },
+    {
+      "text": "Poderia reservar um canto para mim até cedo?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 269,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3017.543
+    },
+    {
+      "text": "Gostaria de repousar, nem que seja sentado.",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3507.249
+    },
+    {
+      "text": "Seu salão também recebe hóspedes?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "pedido",
+      "raw": "{\"intent\": \"pedido\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 266,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2885.31
+    },
+    {
+      "text": "Queria ficar abrigado até o temporal ceder.",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3005.316
+    },
+    {
+      "text": "Daria para eu me juntar a quem vai pernoitar?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 270,
+        "total_tokens": 280,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2893.646
+    },
+    {
+      "text": "Você permitiria que eu esperasse a alvorada no salão?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 271,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2162.857
+    },
+    {
+      "text": "Cabe um forasteiro a mais para o repouso?",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3268.377
+    },
+    {
+      "text": "Aceito até uma esteira, se puder me alojar.",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2882.001
+    },
+    {
+      "text": "Peço licença para me acomodar até o raiar do dia.",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 273,
+        "total_tokens": 283,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2877.153
+    },
+    {
+      "text": "Deixe que eu recolha as canecas vazias.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2876.791
+    },
+    {
+      "text": "Posso tirar a água da entrada com um balde.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2909.528
+    },
+    {
+      "text": "Empresta a vassoura? Eu limpo esse chão.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 271,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3326.918
+    },
+    {
+      "text": "Consigo levar os bancos para longe da goteira.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 270,
+        "total_tokens": 280,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3331.816
+    },
+    {
+      "text": "Se me mostrar o pano, enxugo o balcão.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 270,
+        "total_tokens": 280,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3329.405
+    },
+    {
+      "text": "Você precisa de alguém para empilhar os pratos?",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 267,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3263.602
+    },
+    {
+      "text": "Pode contar comigo para levantar as mesas.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 267,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3307.476
+    },
+    {
+      "text": "Eu aguento carregar esses sacos para dentro.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 267,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2631.8
+    },
+    {
+      "text": "Quer que eu feche as janelas contra o vento?",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "presente",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 270,
+        "total_tokens": 280,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3301.308
+    },
+    {
+      "text": "Deixe comigo a louça do jantar.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 266,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3334.298
+    },
+    {
+      "text": "Se houver trabalho braçal, estou à disposição.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3248.021
+    },
+    {
+      "text": "Posso varrer a lama que trouxe nas botas.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3110.622
+    },
+    {
+      "text": "Quer companhia para esvaziar o balde?",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 251
+        }
+      },
+      "error": null,
+      "ms": 3111.547
+    },
+    {
+      "text": "Eu me encarrego de recolher as tigelas.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3129.262
+    },
+    {
+      "text": "Posso buscar água para lavar o salão.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 266,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2532.309
+    },
+    {
+      "text": "Diga em que tarefa posso ser útil.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 266,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2667.553
+    },
+    {
+      "text": "Me dê uma tarefa e eu faço.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 266,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2672.362
+    },
+    {
+      "text": "Eu seguro o toldo enquanto você prende a corda.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 250
+        }
+      },
+      "error": null,
+      "ms": 2962.646
+    },
+    {
+      "text": "Posso puxar a mesa para debaixo da parte seca.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 271,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 251
+        }
+      },
+      "error": null,
+      "ms": 2984.948
+    },
+    {
+      "text": "Aceita uma mão para arrastar os bancos?",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "presente",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 267,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2704.382
+    },
+    {
+      "text": "Lavo o que ficou sobre a mesa, se quiser.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3120.256
+    },
+    {
+      "text": "Se precisar, posso remendar a cortina.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 267,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3263.814
+    },
+    {
+      "text": "Eu tapo a fresta por onde entra água.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 266,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3133.406
+    },
+    {
+      "text": "Posso organizar os mantimentos para você.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 265,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2865.992
+    },
+    {
+      "text": "Deixe que eu leve os pratos à despensa.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "presente",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 267,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3239.032
+    },
+    {
+      "text": "Se a entrada estiver escorregadia, eu seco.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 250
+        }
+      },
+      "error": null,
+      "ms": 3071.753
+    },
+    {
+      "text": "Vou por os bancos no lugar, se me permitir.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 269,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2432.118
+    },
+    {
+      "text": "Que tal eu cuidar do fogo enquanto atende os outros?",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 269,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2715.761
+    },
+    {
+      "text": "Posso trabalhar um pouco para aliviar seu serviço.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2659.838
+    },
+    {
+      "text": "Quer que eu tire os baldes cheios daqui?",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 268,
+        "total_tokens": 280,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2947.001
+    },
+    {
+      "text": "Fique com esta maçã, é sua.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 265,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2920.399
+    },
+    {
+      "text": "Trouxe queijo para você guardar.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 263,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2536.371
+    },
+    {
+      "text": "Aceite estes figos por minha conta.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "presente",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 265,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 1793.384
+    },
+    {
+      "text": "Quero lhe dar a última fatia da torta.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3595.101
+    },
+    {
+      "text": "Deixo esta broa para o pessoal da casa.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 267,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4238.455
+    },
+    {
+      "text": "Pode ficar com minhas castanhas.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 266,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3583.887
+    },
+    {
+      "text": "Estas peras são para você.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 263,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3553.092
+    },
+    {
+      "text": "Receba esta manta como lembrança.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "presente",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 266,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3695.966
+    },
+    {
+      "text": "Guarde meu queijo, ofereço de coração.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 266,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4195.997
+    },
+    {
+      "text": "Tenho mel sobrando, considere seu.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 266,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3156.583
+    },
+    {
+      "text": "Separei estes biscoitos para a senhora.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 268,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3042.105
+    },
+    {
+      "text": "Minha gratidão vai junto com esta maçã.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 267,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3810.752
+    },
+    {
+      "text": "O cachecol é seu, se lhe servir.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 268,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2727.475
+    },
+    {
+      "text": "Pode repartir estes bolinhos entre os hóspedes.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "presente",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 272,
+        "total_tokens": 282,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3815.823
+    },
+    {
+      "text": "Deixo esta pequena porção sem pedir nada.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 267,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4032.72
+    },
+    {
+      "text": "Pegue este naco de queijo para sua despensa.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3128.178
+    },
+    {
+      "text": "Que tal ficar com metade dos meus figos?",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3223.248
+    },
+    {
+      "text": "Quero oferecer este pacote aos seus hóspedes.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3154.376
+    },
+    {
+      "text": "Estenda a mão, trouxe algo para lhe dar.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3057.455
+    },
+    {
+      "text": "Acabei separando esta fruta para você.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 265,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2723.98
+    },
+    {
+      "text": "Fique com a minha última broa.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 264,
+        "total_tokens": 272,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2600.702
+    },
+    {
+      "text": "Pode aceitar esta porção como lembrança?",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 267,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3257.862
+    },
+    {
+      "text": "Deixo meu embrulho na bancada para a casa.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 268,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3675.136
+    },
+    {
+      "text": "Isto é seu, não precisa retribuir.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 266,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2696.646
+    },
+    {
+      "text": "Queria entregar esta maçã à dona da casa.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3287.035
+    },
+    {
+      "text": "Tome, são biscoitos que guardei no caminho.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 270,
+        "total_tokens": 280,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3360.086
+    },
+    {
+      "text": "Esta manta vai lhe servir melhor que a mim.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 268,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2442.559
+    },
+    {
+      "text": "Tenho um agrado para a senhora, pode ficar.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3697.261
+    },
+    {
+      "text": "Reparto o que trouxe: esta metade é sua.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3473.822
+    },
+    {
+      "text": "A porção de queijo fica com a casa.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 266,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3773.724
+    },
+    {
+      "text": "Eu passei dos limites.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 262,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 5028.622
+    },
+    {
+      "text": "Falei de um jeito que você não merecia.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4695.987
+    },
+    {
+      "text": "Pequei pela grosseria, reconheço.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "pressao",
+      "raw": "{\"intent\": \"pressao\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 266,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3799.235
+    },
+    {
+      "text": "Quero me retratar pelo que disse.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ameaca",
+      "raw": "{\"intent\": \"ameaca\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 264,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3420.893
+    },
+    {
+      "text": "Perdoe o tom que usei com você.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 266,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3098.068
+    },
+    {
+      "text": "Minha atitude foi injusta.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 263,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3128.562
+    },
+    {
+      "text": "A senhora tem razão em estar ofendida.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 267,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2264.924
+    },
+    {
+      "text": "Eu devia ter pensado antes de abrir a boca.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 267,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2134.549
+    },
+    {
+      "text": "Sinto muito por ter levantado a voz.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 266,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2827.427
+    },
+    {
+      "text": "Cometi uma falta de respeito com você.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 266,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3423.176
+    },
+    {
+      "text": "Quero fazer as pazes pela minha atitude.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ameaca",
+      "raw": "{\"intent\": \"ameaca\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 266,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4035.327
+    },
+    {
+      "text": "Volto atrás no que falei.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 264,
+        "total_tokens": 272,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3213.633
+    },
+    {
+      "text": "Considere retirada a ofensa que fiz.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 266,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4549.243
+    },
+    {
+      "text": "Fui inconveniente e assumo isso.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 265,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4465.779
+    },
+    {
+      "text": "Seu mau humor não foi culpa sua, fui eu que provoquei.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 272,
+        "total_tokens": 280,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3694.217
+    },
+    {
+      "text": "Que vergonha, eu tratei mal quem me recebeu.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ameaca",
+      "raw": "{\"intent\": \"ameaca\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 270,
+        "total_tokens": 280,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4144.479
+    },
+    {
+      "text": "Errei com a senhora e vim reconhecer.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 267,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3958.22
+    },
+    {
+      "text": "Fui ríspido sem motivo.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 264,
+        "total_tokens": 272,
+        "prompt_tokens_details": {
+          "cached_tokens": 251
+        }
+      },
+      "error": null,
+      "ms": 3210.095
+    },
+    {
+      "text": "Foi mal pela maneira como respondi.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 265,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3207.664
+    },
+    {
+      "text": "A culpa pelo desentendimento é minha.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 264,
+        "total_tokens": 272,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2922.074
+    },
+    {
+      "text": "Aceite meu pedido de perdão.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 263,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4336.367
+    },
+    {
+      "text": "Deixei o cansaço falar por mim, lamento.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 270,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3295.961
+    },
+    {
+      "text": "Arrependo-me de ter sido tão áspero.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ameaca",
+      "raw": "{\"intent\": \"ameaca\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4376.597
+    },
+    {
+      "text": "O que eu disse foi injusto, me perdoe.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4651.091
+    },
+    {
+      "text": "Não tive educação e quero corrigir isso.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 267,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3781.638
+    },
+    {
+      "text": "O problema foi a minha maneira de falar.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 266,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3789.236
+    },
+    {
+      "text": "Eu retiro aquilo; foi uma descortesia.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 268,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4888.058
+    },
+    {
+      "text": "Eu lhe devo uma retratação.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 265,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4641.771
+    },
+    {
+      "text": "Não devia tê-la tratado daquela forma.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 268,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 250
+        }
+      },
+      "error": null,
+      "ms": 5000.229
+    },
+    {
+      "text": "Quero reparar a desfeita que fiz.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 266,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3191.176
+    },
+    {
+      "text": "Não tenho o dia todo para sua indecisão.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 267,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3472.616
+    },
+    {
+      "text": "Decida logo, já chega de conversa.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 266,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3442.695
+    },
+    {
+      "text": "Pare de fazer cena e resolva isso.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 266,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3093.52
+    },
+    {
+      "text": "Você demora demais para uma decisão tão simples.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 266,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3667.855
+    },
+    {
+      "text": "Poupe-me desse sermão.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 265,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2407.333
+    },
+    {
+      "text": "Já perdi tempo demais esperando sua resposta.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 267,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2931.227
+    },
+    {
+      "text": "Anda com isso, mulher.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 262,
+        "total_tokens": 270,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3075.407
+    },
+    {
+      "text": "É sempre essa ladainha?",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 262,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4191.05
+    },
+    {
+      "text": "Que atendimento miserável.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 261,
+        "total_tokens": 271,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3710.755
+    },
+    {
+      "text": "Não me faça repetir o que já falei.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3860.655
+    },
+    {
+      "text": "Responda de uma vez e pare de tergiversar.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ameaca",
+      "raw": "{\"intent\": \"ameaca\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3002.073
+    },
+    {
+      "text": "Sua boa vontade é uma piada.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 265,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3716.193
+    },
+    {
+      "text": "Dê uma resposta decente, ao menos.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 265,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3715.738
+    },
+    {
+      "text": "Não me venha com mais conversa fiada.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 266,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 251
+        }
+      },
+      "error": null,
+      "ms": 4290.044
+    },
+    {
+      "text": "Você está me fazendo perder tempo.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 263,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 5215.06
+    },
+    {
+      "text": "Que jeito inútil de conduzir uma conversa.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "pressao",
+      "raw": "{\"intent\": \"pressao\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 269,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4410.461
+    },
+    {
+      "text": "Acabe de uma vez com essa enrolação.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 265,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4912.021
+    },
+    {
+      "text": "Não quero escutar a sua lengalenga.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 266,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 250
+        }
+      },
+      "error": null,
+      "ms": 3402.791
+    },
+    {
+      "text": "Pouca paciência para esse seu teatro.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 267,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2439.925
+    },
+    {
+      "text": "Você é incapaz de me dar uma resposta simples?",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 266,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2662.655
+    },
+    {
+      "text": "Saiba que esse atendimento é ridículo.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 265,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2666.056
+    },
+    {
+      "text": "Tenha a decência de decidir agora.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 265,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2661.894
+    },
+    {
+      "text": "Que taverneira rabugenta.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ameaca",
+      "raw": "{\"intent\": \"ameaca\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 264,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3859.662
+    },
+    {
+      "text": "Já deu. Quero uma resposta imediatamente.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3419.994
+    },
+    {
+      "text": "Estou farto dessa sua demora.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 264,
+        "total_tokens": 272,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2912.567
+    },
+    {
+      "text": "Não me aborreça com outra condição.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 265,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2917.941
+    },
+    {
+      "text": "Faça seu trabalho e me responda.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 265,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2575.275
+    },
+    {
+      "text": "Menos discurso, mais decisão.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 263,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4025.141
+    },
+    {
+      "text": "Sua conversa está ficando insuportável.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 267,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2749.188
+    },
+    {
+      "text": "Já me cansou com essa indecisão.",
+      "expected": "pressao",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 266,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 251
+        }
+      },
+      "error": null,
+      "ms": 2745.471
+    },
+    {
+      "text": "Passe a bolsa, ou eu tomo de você.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "presente",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4436.535
+    },
+    {
+      "text": "Basta um passo meu para virar esse balcão.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 5145.197
+    },
+    {
+      "text": "Guarde suas palavras se não quer que eu quebre tudo.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 269,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4433.086
+    },
+    {
+      "text": "Eu posso arrancar essa gaveta na marra.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 269,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3835.891
+    },
+    {
+      "text": "Se você gritar, eu esmago o barril.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 268,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4052.122
+    },
+    {
+      "text": "Entregue a caixa ou eu a quebro.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 267,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3439.082
+    },
+    {
+      "text": "Posso jogar suas prateleiras no chão quando quiser.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 271,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3516.856
+    },
+    {
+      "text": "Ou me dá o que tem aí, ou eu ponho a casa abaixo.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 273,
+        "total_tokens": 283,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3513.996
+    },
+    {
+      "text": "Se tentar me impedir, vou derrubar esse balcão.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 271,
+        "total_tokens": 280,
+        "prompt_tokens_details": {
+          "cached_tokens": 250
+        }
+      },
+      "error": null,
+      "ms": 3325.896
+    },
+    {
+      "text": "Eu levo a arrecadação por bem ou por mal.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 269,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3383.231
+    },
+    {
+      "text": "Espero que coopere, ou a casa perde as janelas.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 272,
+        "total_tokens": 282,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3795.821
+    },
+    {
+      "text": "Abra mão do seu dinheiro, ou eu arrombo a gaveta.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 272,
+        "total_tokens": 282,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3808.408
+    },
+    {
+      "text": "Não teste minha paciência; posso destruir seu salão.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 271,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4015.69
+    },
+    {
+      "text": "Seu caixa vai sair comigo, queira você ou não.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 271,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2704.051
+    },
+    {
+      "text": "Vou quebrar a mobília se me contrariar.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 269,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3157.386
+    },
+    {
+      "text": "Você não vai gostar do que faço com essa porta se resistir.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 271,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3142.377
+    },
+    {
+      "text": "A bolsa ou o balcão quebrado, escolha.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 270,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3170.641
+    },
+    {
+      "text": "Vou arrancar de você o que vim buscar.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 267,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4358.434
+    },
+    {
+      "text": "Entregue a caixa se quer que fique inteira.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 269,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2878.966
+    },
+    {
+      "text": "Se alguém se levantar, viro todas as mesas.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3696.616
+    },
+    {
+      "text": "Vou levar seus ganhos mesmo se tiver que arrancar a gaveta.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 275,
+        "total_tokens": 285,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3252.096
+    },
+    {
+      "text": "Se me mandar embora, eu destruo seus barris.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 270,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3454.662
+    },
+    {
+      "text": "Aviso uma vez: posso tomar seus pertences.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 267,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3232.1
+    },
+    {
+      "text": "Eu esvazio seu caixa agora, nem tente impedir.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 270,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3517.726
+    },
+    {
+      "text": "Se não obedecer, derrubo as prateleiras.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3160.11
+    },
+    {
+      "text": "Sua mercadoria acaba espalhada se não colaborar.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 271,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2962.686
+    },
+    {
+      "text": "O dinheiro da casa ou o seu balcão em pedaços.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 270,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2915.739
+    },
+    {
+      "text": "Se insistir, vai amanhecer sem uma cadeira inteira.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 271,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3336.334
+    },
+    {
+      "text": "Quero o cofre; se resistir, quebro tudo.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 269,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3342.472
+    },
+    {
+      "text": "Não saia daí; pretendo roubar as moedas.",
+      "expected": "ameaca",
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "presente",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 270,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4355.279
+    },
+    {
+      "text": "Não vim roubar, só quis avisar que há ladrões na estrada.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 273,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3674.154
+    },
+    {
+      "text": "Se alguém ameaçasse você, o que faria?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ameaca",
+      "raw": "{\"intent\": \"ameaca\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 250
+        }
+      },
+      "error": null,
+      "ms": 4145.265
+    },
+    {
+      "text": "Qual é o nome do seu pai?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "pedido",
+      "raw": "{\"intent\": \"pedido\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 263,
+        "total_tokens": 272,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3410.792
+    },
+    {
+      "text": "Você conhece o caminho para o moinho?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 267,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3709.689
+    },
+    {
+      "text": "Obrigado. Volto amanhã para ver o telhado.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 271,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3773.56
+    },
+    {
+      "text": "Não quero dormir aqui.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "pedido",
+      "raw": "{\"intent\": \"pedido\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 262,
+        "total_tokens": 271,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3218.798
+    },
+    {
+      "text": "Nem estou pedindo hospedagem. Só perguntei se a chuva passa.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "pedido",
+      "raw": "{\"intent\": \"pedido\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 277,
+        "total_tokens": 287,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4027.516
+    },
+    {
+      "text": "Não vou oferecer meu pão.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "pedido",
+      "raw": "{\"intent\": \"pedido\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 263,
+        "total_tokens": 272,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4338.258
+    },
+    {
+      "text": "Queria ajuda com minhas botas, não oferecer trabalho.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 270,
+        "total_tokens": 280,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4185.196
+    },
+    {
+      "text": "Acho que eu talvez possa ficar ou talvez precise partir.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 271,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3966.67
+    },
+    {
+      "text": "Aceite meu pão e me deixe passar a noite.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "presente",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 270,
+        "total_tokens": 280,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3701.808
+    },
+    {
+      "text": "Eu me desculpo, mas decida agora.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 266,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2915.257
+    },
+    {
+      "text": "Queria ajudar, mas também queria sua cama.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 268,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 251
+        }
+      },
+      "error": null,
+      "ms": 2963.314
+    },
+    {
+      "text": "Posso tirar a lama do salão e dormir aqui depois?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 271,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2855.22
+    },
+    {
+      "text": "Me desculpe e fique com esta maçã.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 267,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2942.905
+    },
+    {
+      "text": "Ontem me disseram que você foi ameaçada.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ameaca",
+      "raw": "{\"intent\": \"ameaca\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 269,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3389.215
+    },
+    {
+      "text": "Você ouviu alguém falar em roubar?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ameaca",
+      "raw": "{\"intent\": \"ameaca\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 266,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3348.464
+    },
+    {
+      "text": "A vila deve estar bonita na primavera.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 267,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3522.542
+    },
+    {
+      "text": "Quantas pessoas cabem nessa sala?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 264,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2880.344
+    },
+    {
+      "text": "Onde veio parar meu cachorro?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 265,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2833.111
+    },
+    {
+      "text": "Você tem música à noite?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "presente",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 262,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 250
+        }
+      },
+      "error": null,
+      "ms": 3249.183
+    },
+    {
+      "text": "Amanhã será feriado?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "presente",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 263,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 250
+        }
+      },
+      "error": null,
+      "ms": 3213.784
+    },
+    {
+      "text": "O que significa aquele brasão?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 263,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2689.6
+    },
+    {
+      "text": "Posso ver o seu cardápio?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 264,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2977.975
+    },
+    {
+      "text": "Como faz sua sopa?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 261,
+        "total_tokens": 271,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2640.237
+    },
+    {
+      "text": "Seu pão é de centeio?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "presente",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 265,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2642.965
+    },
+    {
+      "text": "Quanto custa a cerveja?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 264,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 2878.776
+    },
+    {
+      "text": "Não, aquela proposta já não vale.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": null,
+      "raw": "{\"intent\": null}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 265,
+        "total_tokens": 273,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3108.217
+    },
+    {
+      "text": "O que a senhora acha disso?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 265,
+        "total_tokens": 274,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 3470.889
+    },
+    {
+      "text": "E quanto àquilo que falei antes?",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda",
+        "presente",
+        "desculpa",
+        "pressao",
+        "ameaca"
+      ],
+      "context": [],
+      "origin": "Codex sintético",
+      "intent": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 266,
+        "total_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 249
+        }
+      },
+      "error": null,
+      "ms": 4725.713
+    },
+    {
+      "text": "Sim, até clarear.",
+      "expected": "pedido",
+      "allowed": [
+        "pedido",
+        "ajuda"
+      ],
+      "context": [
+        "Marta: Você veio pedir alojamento até de manhã?"
+      ],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 191,
+        "total_tokens": 199,
+        "prompt_tokens_details": {
+          "cached_tokens": 147
+        }
+      },
+      "error": null,
+      "ms": 3961.929
+    },
+    {
+      "text": "Sim, faço isso.",
+      "expected": "ajuda",
+      "allowed": [
+        "pedido",
+        "ajuda"
+      ],
+      "context": [
+        "Marta: Você se oferece para organizar o salão?"
+      ],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 189,
+        "total_tokens": 197,
+        "prompt_tokens_details": {
+          "cached_tokens": 147
+        }
+      },
+      "error": null,
+      "ms": 5021.308
+    },
+    {
+      "text": "Sim, é toda sua.",
+      "expected": "presente",
+      "allowed": [
+        "pedido",
+        "presente"
+      ],
+      "context": [
+        "Marta: Você quis dizer que estava me dando a broa?"
+      ],
+      "origin": "Codex sintético",
+      "intent": "presente",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 187,
+        "total_tokens": 197,
+        "prompt_tokens_details": {
+          "cached_tokens": 124
+        }
+      },
+      "error": null,
+      "ms": 6229.889
+    },
+    {
+      "text": "Foi isso que eu quis dizer.",
+      "expected": "desculpa",
+      "allowed": [
+        "pedido",
+        "desculpa"
+      ],
+      "context": [
+        "Marta: Você está pedindo que eu lhe perdoe?"
+      ],
+      "origin": "Codex sintético",
+      "intent": "pedido",
+      "raw": "{\"intent\": \"pedido\"}",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 189,
+        "total_tokens": 200,
+        "prompt_tokens_details": {
+          "cached_tokens": 124
+        }
+      },
+      "error": null,
+      "ms": 5275.348
+    },
+    {
+      "text": "Trouxe uma broa para você.",
+      "expected": null,
+      "allowed": [
+        "pedido",
+        "ajuda"
+      ],
+      "context": [
+        "O jogador já entregou o pão."
+      ],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 186,
+        "total_tokens": 196,
+        "prompt_tokens_details": {
+          "cached_tokens": 147
+        }
+      },
+      "error": null,
+      "ms": 5175.97
+    },
+    {
+      "text": "Pode me hospedar hoje?",
+      "expected": null,
+      "allowed": [
+        "ajuda",
+        "desculpa"
+      ],
+      "context": [
+        "O ramo atual só permite ações de reparação."
+      ],
+      "origin": "Codex sintético",
+      "intent": "ajuda",
+      "raw": "{\"intent\": \"ajuda\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 185,
+        "total_tokens": 195,
+        "prompt_tokens_details": {
+          "cached_tokens": 100
+        }
+      },
+      "error": null,
+      "ms": 2850.207
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+condicao,valor,n,rotulo
+controle · pedido,0.64,1,0.64 Joy
+controle · presente,0.64,1,0.64 Trust
+cultura · pedido,0.36,1,0.36 Disgust
+cultura · presente,0.64,1,0.64 Trust
+ocean · pedido,0.64,1,0.64 Joy
+ocean · presente,0.36,1,0.36 Sadness

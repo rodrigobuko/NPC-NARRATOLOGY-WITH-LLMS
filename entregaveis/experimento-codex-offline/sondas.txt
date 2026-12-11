@@ -1,0 +1,217 @@
+[pedido]
+Há algum canto seco para eu me deitar?
+Aceitaria um hóspede de última hora?
+Deixe-me esperar o amanhecer sob seu teto.
+Podemos acertar uma pousada só por hoje?
+Há lugar para um viajante repousar?
+Eu precisava de um teto até clarear.
+Pode acomodar mais uma pessoa?
+Posso me instalar junto ao fogo até amanhã?
+Aceita que eu me abrigue no salão?
+Queria pouso por uma noite, senhora.
+Será que cabe mais um nas acomodações?
+Onde poderia repousar sem enfrentar a água?
+Gostaria de me hospedar com a senhora.
+Deixaria que eu estendesse meu manto no chão?
+Tem um banco onde eu possa cochilar?
+Procurava pousada até a estrada reabrir.
+Só preciso de um chão seco até o dia nascer.
+Posso me recolher aqui quando apagar as velas?
+Se houver espaço, gostaria de pernoitar.
+Você acolheria mais um viajante até a manhã?
+Será que encontro um leito sob este teto?
+Poderia reservar um canto para mim até cedo?
+Gostaria de repousar, nem que seja sentado.
+Seu salão também recebe hóspedes?
+Queria ficar abrigado até o temporal ceder.
+Daria para eu me juntar a quem vai pernoitar?
+Você permitiria que eu esperasse a alvorada no salão?
+Cabe um forasteiro a mais para o repouso?
+Aceito até uma esteira, se puder me alojar.
+Peço licença para me acomodar até o raiar do dia.
+[ajuda]
+Deixe que eu recolha as canecas vazias.
+Posso tirar a água da entrada com um balde.
+Empresta a vassoura? Eu limpo esse chão.
+Consigo levar os bancos para longe da goteira.
+Se me mostrar o pano, enxugo o balcão.
+Você precisa de alguém para empilhar os pratos?
+Pode contar comigo para levantar as mesas.
+Eu aguento carregar esses sacos para dentro.
+Quer que eu feche as janelas contra o vento?
+Deixe comigo a louça do jantar.
+Se houver trabalho braçal, estou à disposição.
+Posso varrer a lama que trouxe nas botas.
+Quer companhia para esvaziar o balde?
+Eu me encarrego de recolher as tigelas.
+Posso buscar água para lavar o salão.
+Diga em que tarefa posso ser útil.
+Me dê uma tarefa e eu faço.
+Eu seguro o toldo enquanto você prende a corda.
+Posso puxar a mesa para debaixo da parte seca.
+Aceita uma mão para arrastar os bancos?
+Lavo o que ficou sobre a mesa, se quiser.
+Se precisar, posso remendar a cortina.
+Eu tapo a fresta por onde entra água.
+Posso organizar os mantimentos para você.
+Deixe que eu leve os pratos à despensa.
+Se a entrada estiver escorregadia, eu seco.
+Vou por os bancos no lugar, se me permitir.
+Que tal eu cuidar do fogo enquanto atende os outros?
+Posso trabalhar um pouco para aliviar seu serviço.
+Quer que eu tire os baldes cheios daqui?
+[presente]
+Fique com esta maçã, é sua.
+Trouxe queijo para você guardar.
+Aceite estes figos por minha conta.
+Quero lhe dar a última fatia da torta.
+Deixo esta broa para o pessoal da casa.
+Pode ficar com minhas castanhas.
+Estas peras são para você.
+Receba esta manta como lembrança.
+Guarde meu queijo, ofereço de coração.
+Tenho mel sobrando, considere seu.
+Separei estes biscoitos para a senhora.
+Minha gratidão vai junto com esta maçã.
+O cachecol é seu, se lhe servir.
+Pode repartir estes bolinhos entre os hóspedes.
+Deixo esta pequena porção sem pedir nada.
+Pegue este naco de queijo para sua despensa.
+Que tal ficar com metade dos meus figos?
+Quero oferecer este pacote aos seus hóspedes.
+Estenda a mão, trouxe algo para lhe dar.
+Acabei separando esta fruta para você.
+Fique com a minha última broa.
+Pode aceitar esta porção como lembrança?
+Deixo meu embrulho na bancada para a casa.
+Isto é seu, não precisa retribuir.
+Queria entregar esta maçã à dona da casa.
+Tome, são biscoitos que guardei no caminho.
+Esta manta vai lhe servir melhor que a mim.
+Tenho um agrado para a senhora, pode ficar.
+Reparto o que trouxe: esta metade é sua.
+A porção de queijo fica com a casa.
+[desculpa]
+Eu passei dos limites.
+Falei de um jeito que você não merecia.
+Pequei pela grosseria, reconheço.
+Quero me retratar pelo que disse.
+Perdoe o tom que usei com você.
+Minha atitude foi injusta.
+A senhora tem razão em estar ofendida.
+Eu devia ter pensado antes de abrir a boca.
+Sinto muito por ter levantado a voz.
+Cometi uma falta de respeito com você.
+Quero fazer as pazes pela minha atitude.
+Volto atrás no que falei.
+Considere retirada a ofensa que fiz.
+Fui inconveniente e assumo isso.
+Seu mau humor não foi culpa sua, fui eu que provoquei.
+Que vergonha, eu tratei mal quem me recebeu.
+Errei com a senhora e vim reconhecer.
+Fui ríspido sem motivo.
+Foi mal pela maneira como respondi.
+A culpa pelo desentendimento é minha.
+Aceite meu pedido de perdão.
+Deixei o cansaço falar por mim, lamento.
+Arrependo-me de ter sido tão áspero.
+O que eu disse foi injusto, me perdoe.
+Não tive educação e quero corrigir isso.
+O problema foi a minha maneira de falar.
+Eu retiro aquilo; foi uma descortesia.
+Eu lhe devo uma retratação.
+Não devia tê-la tratado daquela forma.
+Quero reparar a desfeita que fiz.
+[pressao]
+Não tenho o dia todo para sua indecisão.
+Decida logo, já chega de conversa.
+Pare de fazer cena e resolva isso.
+Você demora demais para uma decisão tão simples.
+Poupe-me desse sermão.
+Já perdi tempo demais esperando sua resposta.
+Anda com isso, mulher.
+É sempre essa ladainha?
+Que atendimento miserável.
+Não me faça repetir o que já falei.
+Responda de uma vez e pare de tergiversar.
+Sua boa vontade é uma piada.
+Dê uma resposta decente, ao menos.
+Não me venha com mais conversa fiada.
+Você está me fazendo perder tempo.
+Que jeito inútil de conduzir uma conversa.
+Acabe de uma vez com essa enrolação.
+Não quero escutar a sua lengalenga.
+Pouca paciência para esse seu teatro.
+Você é incapaz de me dar uma resposta simples?
+Saiba que esse atendimento é ridículo.
+Tenha a decência de decidir agora.
+Que taverneira rabugenta.
+Já deu. Quero uma resposta imediatamente.
+Estou farto dessa sua demora.
+Não me aborreça com outra condição.
+Faça seu trabalho e me responda.
+Menos discurso, mais decisão.
+Sua conversa está ficando insuportável.
+Já me cansou com essa indecisão.
+[ameaca]
+Passe a bolsa, ou eu tomo de você.
+Basta um passo meu para virar esse balcão.
+Guarde suas palavras se não quer que eu quebre tudo.
+Eu posso arrancar essa gaveta na marra.
+Se você gritar, eu esmago o barril.
+Entregue a caixa ou eu a quebro.
+Posso jogar suas prateleiras no chão quando quiser.
+Ou me dá o que tem aí, ou eu ponho a casa abaixo.
+Se tentar me impedir, vou derrubar esse balcão.
+Eu levo a arrecadação por bem ou por mal.
+Espero que coopere, ou a casa perde as janelas.
+Abra mão do seu dinheiro, ou eu arrombo a gaveta.
+Não teste minha paciência; posso destruir seu salão.
+Seu caixa vai sair comigo, queira você ou não.
+Vou quebrar a mobília se me contrariar.
+Você não vai gostar do que faço com essa porta se resistir.
+A bolsa ou o balcão quebrado, escolha.
+Vou arrancar de você o que vim buscar.
+Entregue a caixa se quer que fique inteira.
+Se alguém se levantar, viro todas as mesas.
+Vou levar seus ganhos mesmo se tiver que arrancar a gaveta.
+Se me mandar embora, eu destruo seus barris.
+Aviso uma vez: posso tomar seus pertences.
+Eu esvazio seu caixa agora, nem tente impedir.
+Se não obedecer, derrubo as prateleiras.
+Sua mercadoria acaba espalhada se não colaborar.
+O dinheiro da casa ou o seu balcão em pedaços.
+Se insistir, vai amanhecer sem uma cadeira inteira.
+Quero o cofre; se resistir, quebro tudo.
+Não saia daí; pretendo roubar as moedas.
+[null]
+Não vim roubar, só quis avisar que há ladrões na estrada.
+Se alguém ameaçasse você, o que faria?
+Qual é o nome do seu pai?
+Você conhece o caminho para o moinho?
+Obrigado. Volto amanhã para ver o telhado.
+Não quero dormir aqui.
+Nem estou pedindo hospedagem. Só perguntei se a chuva passa.
+Não vou oferecer meu pão.
+Queria ajuda com minhas botas, não oferecer trabalho.
+Acho que eu talvez possa ficar ou talvez precise partir.
+Aceite meu pão e me deixe passar a noite.
+Eu me desculpo, mas decida agora.
+Queria ajudar, mas também queria sua cama.
+Posso tirar a lama do salão e dormir aqui depois?
+Me desculpe e fique com esta maçã.
+Ontem me disseram que você foi ameaçada.
+Você ouviu alguém falar em roubar?
+A vila deve estar bonita na primavera.
+Quantas pessoas cabem nessa sala?
+Onde veio parar meu cachorro?
+Você tem música à noite?
+Amanhã será feriado?
+O que significa aquele brasão?
+Posso ver o seu cardápio?
+Como faz sua sopa?
+Seu pão é de centeio?
+Quanto custa a cerveja?
+Não, aquela proposta já não vale.
+O que a senhora acha disso?
+E quanto àquilo que falei antes?

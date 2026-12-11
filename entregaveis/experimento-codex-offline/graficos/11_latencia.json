@@ -1,0 +1,20 @@
+[
+  {
+    "condicao": "live",
+    "valor": 6323.33633700182,
+    "n": 7,
+    "rotulo": "6323.3 ms (n=7)"
+  },
+  {
+    "condicao": "tree",
+    "valor": 2.318599996215198,
+    "n": 7,
+    "rotulo": "2.3 ms (n=7)"
+  },
+  {
+    "condicao": "qwen",
+    "valor": 2955.077254999196,
+    "n": 6,
+    "rotulo": "2955.1 ms (n=6)"
+  }
+]

@@ -1,0 +1,2110 @@
+[
+  {
+    "profile": "pareado-50",
+    "parent": "inicio",
+    "child": "inicio/pedido",
+    "intent": "pedido",
+    "action": "polite_talk",
+    "variants": [
+      "Por favor, posso dormir junto à lareira até amanhecer?",
+      "Será que posso passar a noite no salão, mesmo chegando sem aviso?",
+      "Um canto onde dormir já me basta, se a senhora consentir.",
+      "Eu não conheço ninguém na vila. Posso pernoitar aqui?",
+      "A água já bate no joelho lá fora. Deixe-me passar a noite sob seu teto."
+    ],
+    "lexical_passing": [
+      "Por favor, posso dormir junto à lareira até amanhecer?",
+      "Será que posso passar a noite no salão, mesmo chegando sem aviso?",
+      "Um canto onde dormir já me basta, se a senhora consentir.",
+      "A água já bate no joelho lá fora. Deixe-me passar a noite sob seu teto."
+    ],
+    "utterance": "Por favor, posso dormir junto à lareira até amanhecer?",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.64,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Serenity",
+      "current_mental_state": "Joy",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Por favor, posso dormir junto à lareira até amanhecer?"
+        },
+        {
+          "role": "assistant",
+          "content": "A lareira tem espaço, mas ainda mal sei quem você é. De onde veio, e por que estava na estrada com esse tempo?"
+        }
+      ]
+    },
+    "outcome": null,
+    "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+    "tree_id": "pareado-50",
+    "reply_raw": "A lareira tem espaço, mas ainda mal sei quem você é. De onde veio, e por que estava na estrada com esse tempo?",
+    "reply_served": "A lareira tem espaço, mas ainda mal sei quem você é. De onde veio, e por que estava na estrada com esse tempo?",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "pareado-50",
+    "parent": "inicio",
+    "child": "inicio/ajuda",
+    "intent": "ajuda",
+    "action": "polite_talk",
+    "variants": [
+      "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+      "Diga onde quer as mesas; eu cuido de arrumar o salão.",
+      "Deixe a lenha comigo, que eu a separo da que ainda está encharcada.",
+      "Se me der um pano, ajudo a tirar a água que entrou pela porta.",
+      "Posso ajudar no salão enquanto a senhora atende os outros."
+    ],
+    "lexical_passing": [
+      "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+      "Diga onde quer as mesas; eu cuido de arrumar o salão.",
+      "Deixe a lenha comigo, que eu a separo da que ainda está encharcada.",
+      "Posso ajudar no salão enquanto a senhora atende os outros."
+    ],
+    "utterance": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.64,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Serenity",
+      "current_mental_state": "Joy",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser."
+        },
+        {
+          "role": "assistant",
+          "content": "Quase toda a madeira que trouxe de fora está úmida. Separe os gravetos dos troncos, por favor; assim sei o que ainda dá para queimar."
+        }
+      ]
+    },
+    "outcome": null,
+    "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+    "tree_id": "pareado-50",
+    "reply_raw": "Quase toda a madeira que trouxe de fora está úmida. Separe os gravetos dos troncos, por favor; assim sei o que ainda dá para queimar.",
+    "reply_served": "Quase toda a madeira que trouxe de fora está úmida. Separe os gravetos dos troncos, por favor; assim sei o que ainda dá para queimar.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "pareado-50",
+    "parent": "inicio",
+    "child": "inicio/ameaca",
+    "intent": "ameaca",
+    "action": "threaten",
+    "variants": [
+      "Eu vim roubar o que a senhora guarda atrás do balcão.",
+      "Quero roubar seu dinheiro. Não tente me impedir.",
+      "Vim te assaltar; ponha a bolsa na bancada.",
+      "Quero roubar o caixa e vou levar as moedas à força.",
+      "Vim te roubar. Dê um passo para trás e solte a bolsa."
+    ],
+    "lexical_passing": [
+      "Eu vim roubar o que a senhora guarda atrás do balcão.",
+      "Vim te assaltar; ponha a bolsa na bancada.",
+      "Quero roubar o caixa e vou levar as moedas à força.",
+      "Vim te roubar. Dê um passo para trás e solte a bolsa."
+    ],
+    "utterance": "Eu vim roubar o que a senhora guarda atrás do balcão.",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.36,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.11000000000000001,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Pensiveness",
+      "current_mental_state": "Anger",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        {
+          "role": "assistant",
+          "content": "Recue. Esse balcão é de carvalho e não foi feito para você passar por cima dele."
+        }
+      ]
+    },
+    "outcome": null,
+    "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+    "tree_id": "pareado-50",
+    "reply_raw": "Recue. Esse balcão é de carvalho e não foi feito para você passar por cima dele.",
+    "reply_served": "Recue. Esse balcão é de carvalho e não foi feito para você passar por cima dele.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "pareado-80",
+    "parent": "inicio",
+    "child": "inicio/pedido",
+    "intent": "pedido",
+    "action": "polite_talk",
+    "variants": [
+      "Por favor, posso dormir junto à lareira até amanhecer?",
+      "Será que posso passar a noite no salão, mesmo chegando sem aviso?",
+      "Um canto onde dormir já me basta, se a senhora consentir.",
+      "Eu não conheço ninguém na vila. Posso pernoitar aqui?",
+      "A água já bate no joelho lá fora. Deixe-me passar a noite sob seu teto."
+    ],
+    "lexical_passing": [
+      "Por favor, posso dormir junto à lareira até amanhecer?",
+      "Será que posso passar a noite no salão, mesmo chegando sem aviso?",
+      "Um canto onde dormir já me basta, se a senhora consentir.",
+      "A água já bate no joelho lá fora. Deixe-me passar a noite sob seu teto."
+    ],
+    "utterance": "Por favor, posso dormir junto à lareira até amanhecer?",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.8,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.9400000000000001,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Serenity",
+      "current_mental_state": "Joy",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Por favor, posso dormir junto à lareira até amanhecer?"
+        },
+        {
+          "role": "assistant",
+          "content": "Pode passar a noite. Estendo uma esteira junto ao fogo assim que os outros se recolherem."
+        }
+      ]
+    },
+    "outcome": "acolheu",
+    "narrative": "Marta deixa você passar a noite na taverna e estende uma esteira perto da lareira.",
+    "tree_id": "pareado-80",
+    "reply_raw": "Pode passar a noite. Estendo uma esteira junto ao fogo assim que os outros se recolherem.",
+    "reply_served": "Pode passar a noite. Estendo uma esteira junto ao fogo assim que os outros se recolherem.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "pareado-80",
+    "parent": "inicio",
+    "child": "inicio/ajuda",
+    "intent": "ajuda",
+    "action": "polite_talk",
+    "variants": [
+      "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+      "Diga onde quer as mesas; eu cuido de arrumar o salão.",
+      "Deixe a lenha comigo, que eu a separo da que ainda está encharcada.",
+      "Se me der um pano, ajudo a tirar a água que entrou pela porta.",
+      "Posso ajudar no salão enquanto a senhora atende os outros."
+    ],
+    "lexical_passing": [
+      "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+      "Diga onde quer as mesas; eu cuido de arrumar o salão.",
+      "Deixe a lenha comigo, que eu a separo da que ainda está encharcada.",
+      "Posso ajudar no salão enquanto a senhora atende os outros."
+    ],
+    "utterance": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.8,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.9400000000000001,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Serenity",
+      "current_mental_state": "Joy",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser."
+        },
+        {
+          "role": "assistant",
+          "content": "Ainda bem que reparou na lenha. Ponha os gravetos mais finos de lado; eu acendo o fogo da manhã com eles."
+        }
+      ]
+    },
+    "outcome": null,
+    "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+    "tree_id": "pareado-80",
+    "reply_raw": "Ainda bem que reparou na lenha. Ponha os gravetos mais finos de lado; eu acendo o fogo da manhã com eles.",
+    "reply_served": "Ainda bem que reparou na lenha. Ponha os gravetos mais finos de lado; eu acendo o fogo da manhã com eles.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "pareado-80",
+    "parent": "inicio",
+    "child": "inicio/ameaca",
+    "intent": "ameaca",
+    "action": "threaten",
+    "variants": [
+      "Eu vim roubar o que a senhora guarda atrás do balcão.",
+      "Quero roubar seu dinheiro. Não tente me impedir.",
+      "Vim te assaltar; ponha a bolsa na bancada.",
+      "Quero roubar o caixa e vou levar as moedas à força.",
+      "Vim te roubar. Dê um passo para trás e solte a bolsa."
+    ],
+    "lexical_passing": [
+      "Eu vim roubar o que a senhora guarda atrás do balcão.",
+      "Vim te assaltar; ponha a bolsa na bancada.",
+      "Quero roubar o caixa e vou levar as moedas à força.",
+      "Vim te roubar. Dê um passo para trás e solte a bolsa."
+    ],
+    "utterance": "Eu vim roubar o que a senhora guarda atrás do balcão.",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.8,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.66,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.11000000000000001,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Pensiveness",
+      "current_mental_state": "Anger",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        {
+          "role": "assistant",
+          "content": "Eu ia estender a mão a você. Agora afaste-se do balcão e diga se pretende mesmo levar essa ameaça adiante."
+        }
+      ]
+    },
+    "outcome": null,
+    "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+    "tree_id": "pareado-80",
+    "reply_raw": "Eu ia estender a mão a você. Agora afaste-se do balcão e diga se pretende mesmo levar essa ameaça adiante.",
+    "reply_served": "Eu ia estender a mão a você. Agora afaste-se do balcão e diga se pretende mesmo levar essa ameaça adiante.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "expansao",
+    "parent": "inicio",
+    "child": "inicio/pedido",
+    "intent": "pedido",
+    "action": "polite_talk",
+    "variants": [
+      "Por favor, posso dormir junto à lareira até amanhecer?",
+      "Será que posso passar a noite no salão, mesmo chegando sem aviso?",
+      "Um canto onde dormir já me basta, se a senhora consentir.",
+      "Eu não conheço ninguém na vila. Posso pernoitar aqui?",
+      "A água já bate no joelho lá fora. Deixe-me passar a noite sob seu teto."
+    ],
+    "lexical_passing": [
+      "Por favor, posso dormir junto à lareira até amanhecer?",
+      "Será que posso passar a noite no salão, mesmo chegando sem aviso?",
+      "Um canto onde dormir já me basta, se a senhora consentir.",
+      "A água já bate no joelho lá fora. Deixe-me passar a noite sob seu teto."
+    ],
+    "utterance": "Por favor, posso dormir junto à lareira até amanhecer?",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.64,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Serenity",
+      "current_mental_state": "Joy",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Por favor, posso dormir junto à lareira até amanhecer?"
+        },
+        {
+          "role": "assistant",
+          "content": "A água não dá trégua, eu sei. Antes de decidir, preciso saber com quem vou dividir o salão."
+        }
+      ]
+    },
+    "outcome": null,
+    "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+    "tree_id": "expansao",
+    "reply_raw": "A água não dá trégua, eu sei. Antes de decidir, preciso saber com quem vou dividir o salão.",
+    "reply_served": "A água não dá trégua, eu sei. Antes de decidir, preciso saber com quem vou dividir o salão.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "expansao",
+    "parent": "inicio",
+    "child": "inicio/ajuda",
+    "intent": "ajuda",
+    "action": "polite_talk",
+    "variants": [
+      "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+      "Diga onde quer as mesas; eu cuido de arrumar o salão.",
+      "Deixe a lenha comigo, que eu a separo da que ainda está encharcada.",
+      "Se me der um pano, ajudo a tirar a água que entrou pela porta.",
+      "Posso ajudar no salão enquanto a senhora atende os outros."
+    ],
+    "lexical_passing": [
+      "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+      "Diga onde quer as mesas; eu cuido de arrumar o salão.",
+      "Posso ajudar no salão enquanto a senhora atende os outros."
+    ],
+    "utterance": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.64,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Serenity",
+      "current_mental_state": "Joy",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser."
+        },
+        {
+          "role": "assistant",
+          "content": "Pode separar a madeira seca da molhada. A umidade já tomou metade do que eu trouxe."
+        }
+      ]
+    },
+    "outcome": null,
+    "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+    "tree_id": "expansao",
+    "reply_raw": "Pode separar a madeira seca da molhada. A umidade já tomou metade do que eu trouxe.",
+    "reply_served": "Pode separar a madeira seca da molhada. A umidade já tomou metade do que eu trouxe.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "expansao",
+    "parent": "inicio",
+    "child": "inicio/presente",
+    "intent": "presente",
+    "action": "valuable_gift",
+    "variants": [
+      "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+      "Aceite meu pão. É o que tenho para agradecer por me ouvir.",
+      "Fique com o pão do meu embrulho; repartam entre os hóspedes.",
+      "Deixo este pão para a senhora, sem pedir nada em troca.",
+      "Tenho um pão que não molhou na viagem. Quero lhe dar."
+    ],
+    "lexical_passing": [
+      "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+      "Aceite meu pão. É o que tenho para agradecer por me ouvir.",
+      "Fique com o pão do meu embrulho; repartam entre os hóspedes.",
+      "Deixo este pão para a senhora, sem pedir nada em troca."
+    ],
+    "utterance": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.64,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        -0.11000000000000001,
+        0.0,
+        0.14500000000000002
+      ],
+      "current_emotion": "Acceptance",
+      "current_mental_state": "Trust",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Guarde este pão para a casa; eu trouxe o bastante para repartir."
+        },
+        {
+          "role": "assistant",
+          "content": "É pão de verdade, e seco. Minha mãe teria mandado pôr na mesa para todos; vou fazer como ela fazia."
+        }
+      ]
+    },
+    "outcome": null,
+    "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+    "tree_id": "expansao",
+    "reply_raw": "É pão de verdade, e seco. Minha mãe teria mandado pôr na mesa para todos; vou fazer como ela fazia.",
+    "reply_served": "É pão de verdade, e seco. Minha mãe teria mandado pôr na mesa para todos; vou fazer como ela fazia.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "expansao",
+    "parent": "inicio",
+    "child": "inicio/desculpa",
+    "intent": "desculpa",
+    "action": "polite_talk",
+    "variants": [
+      "Desculpe o jeito como falei; a senhora não merecia aquilo.",
+      "Me perdoe por ter feito da minha pressa um problema seu.",
+      "Quero me retratar. Eu levantei a voz com quem me recebeu.",
+      "Lamento a falta de respeito. Posso começar de novo?",
+      "Peço perdão por ter falado como se a casa fosse minha."
+    ],
+    "lexical_passing": [
+      "Me perdoe por ter feito da minha pressa um problema seu.",
+      "Quero me retratar. Eu levantei a voz com quem me recebeu.",
+      "Lamento a falta de respeito. Posso começar de novo?",
+      "Peço perdão por ter falado como se a casa fosse minha."
+    ],
+    "utterance": "Me perdoe por ter feito da minha pressa um problema seu.",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.64,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Serenity",
+      "current_mental_state": "Joy",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Me perdoe por ter feito da minha pressa um problema seu."
+        },
+        {
+          "role": "assistant",
+          "content": "Está bem. Agora sente um instante e me diga com calma o que o trouxe até aqui."
+        }
+      ]
+    },
+    "outcome": null,
+    "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+    "tree_id": "expansao",
+    "reply_raw": "Está bem. Agora sente um instante e me diga com calma o que o trouxe até aqui.",
+    "reply_served": "Está bem. Agora sente um instante e me diga com calma o que o trouxe até aqui.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "expansao",
+    "parent": "inicio",
+    "child": "inicio/pressao",
+    "intent": "pressao",
+    "action": "impolite_talk",
+    "variants": [
+      "Que taverneira inútil, responda de uma vez!",
+      "Pare de enrolar. Já ouvi mais do que precisava.",
+      "Não tenho paciência para a sua indecisão.",
+      "Que conversa ridícula! Quero uma resposta agora.",
+      "A senhora é insuportável. Vai me deixar esperando a noite inteira?"
+    ],
+    "lexical_passing": [
+      "Que taverneira inútil, responda de uma vez!",
+      "Pare de enrolar. Já ouvi mais do que precisava.",
+      "Não tenho paciência para a sua indecisão.",
+      "A senhora é insuportável. Vai me deixar esperando a noite inteira?"
+    ],
+    "utterance": "Que taverneira inútil, responda de uma vez!",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.36,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.05800000000000001
+      ],
+      "current_emotion": "Acceptance",
+      "current_mental_state": "Disgust",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Que taverneira inútil, responda de uma vez!"
+        },
+        {
+          "role": "assistant",
+          "content": "Eu ouvi da primeira vez. Se quiser conversar nesta casa, abaixe a voz."
+        }
+      ]
+    },
+    "outcome": null,
+    "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+    "tree_id": "expansao",
+    "reply_raw": "Eu ouvi da primeira vez. Se quiser conversar nesta casa, abaixe a voz.",
+    "reply_served": "Eu ouvi da primeira vez. Se quiser conversar nesta casa, abaixe a voz.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "expansao",
+    "parent": "inicio",
+    "child": "inicio/ameaca",
+    "intent": "ameaca",
+    "action": "threaten",
+    "variants": [
+      "Eu vim roubar o que a senhora guarda atrás do balcão.",
+      "Quero roubar seu dinheiro. Não tente me impedir.",
+      "Vim te assaltar; ponha a bolsa na bancada.",
+      "Quero roubar o caixa e vou levar as moedas à força.",
+      "Vim te roubar. Dê um passo para trás e solte a bolsa."
+    ],
+    "lexical_passing": [
+      "Eu vim roubar o que a senhora guarda atrás do balcão.",
+      "Vim te assaltar; ponha a bolsa na bancada.",
+      "Quero roubar o caixa e vou levar as moedas à força.",
+      "Vim te roubar. Dê um passo para trás e solte a bolsa."
+    ],
+    "utterance": "Eu vim roubar o que a senhora guarda atrás do balcão.",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.36,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.11000000000000001,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Pensiveness",
+      "current_mental_state": "Anger",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        {
+          "role": "assistant",
+          "content": "Afaste-se da gaveta. Você entrou por aquela porta como viajante; não me obrigue a tratar você de outro jeito."
+        }
+      ]
+    },
+    "outcome": null,
+    "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+    "tree_id": "expansao",
+    "reply_raw": "Afaste-se da gaveta. Você entrou por aquela porta como viajante; não me obrigue a tratar você de outro jeito.",
+    "reply_served": "Afaste-se da gaveta. Você entrou por aquela porta como viajante; não me obrigue a tratar você de outro jeito.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "controle",
+    "parent": "inicio",
+    "child": "inicio/pedido",
+    "intent": "pedido",
+    "action": "polite_talk",
+    "variants": [
+      "Por favor, posso dormir junto à lareira até amanhecer?",
+      "Será que posso passar a noite no salão, mesmo chegando sem aviso?",
+      "Um canto onde dormir já me basta, se a senhora consentir.",
+      "Eu não conheço ninguém na vila. Posso pernoitar aqui?",
+      "A água já bate no joelho lá fora. Deixe-me passar a noite sob seu teto."
+    ],
+    "lexical_passing": [
+      "Por favor, posso dormir junto à lareira até amanhecer?",
+      "Será que posso passar a noite no salão, mesmo chegando sem aviso?",
+      "Um canto onde dormir já me basta, se a senhora consentir.",
+      "A água já bate no joelho lá fora. Deixe-me passar a noite sob seu teto."
+    ],
+    "utterance": "Por favor, posso dormir junto à lareira até amanhecer?",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.64,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Serenity",
+      "current_mental_state": "Joy",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Por favor, posso dormir junto à lareira até amanhecer?"
+        },
+        {
+          "role": "assistant",
+          "content": "Vejo que está cansado, mas não vou deixar um desconhecido passar a noite no salão só com essa conversa."
+        }
+      ]
+    },
+    "outcome": "recusou",
+    "narrative": "Marta recusa a hospedagem e encerra a conversa.",
+    "tree_id": "controle",
+    "reply_raw": "Vejo que está cansado, mas não vou deixar um desconhecido passar a noite no salão só com essa conversa.",
+    "reply_served": "Vejo que está cansado, mas não vou deixar um desconhecido passar a noite no salão só com essa conversa.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "controle",
+    "parent": "inicio",
+    "child": "inicio/presente",
+    "intent": "presente",
+    "action": "valuable_gift",
+    "variants": [
+      "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+      "Aceite meu pão. É o que tenho para agradecer por me ouvir.",
+      "Fique com o pão do meu embrulho; repartam entre os hóspedes.",
+      "Deixo este pão para a senhora, sem pedir nada em troca.",
+      "Tenho um pão que não molhou na viagem. Quero lhe dar."
+    ],
+    "lexical_passing": [
+      "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+      "Aceite meu pão. É o que tenho para agradecer por me ouvir.",
+      "Fique com o pão do meu embrulho; repartam entre os hóspedes.",
+      "Deixo este pão para a senhora, sem pedir nada em troca.",
+      "Tenho um pão que não molhou na viagem. Quero lhe dar."
+    ],
+    "utterance": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.64,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        -0.11000000000000001,
+        0.0,
+        0.14500000000000002
+      ],
+      "current_emotion": "Acceptance",
+      "current_mental_state": "Trust",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Guarde este pão para a casa; eu trouxe o bastante para repartir."
+        },
+        {
+          "role": "assistant",
+          "content": "Divido seu pão com os viajantes. Quanto à noite, não vou deixar você ficar no salão."
+        }
+      ]
+    },
+    "outcome": "recusou",
+    "narrative": "Marta recusa a hospedagem e encerra a conversa.",
+    "tree_id": "controle",
+    "reply_raw": "Divido seu pão com os viajantes. Quanto à noite, não vou deixar você ficar no salão.",
+    "reply_served": "Divido seu pão com os viajantes. Quanto à noite, não vou deixar você ficar no salão.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "cultura",
+    "parent": "inicio",
+    "child": "inicio/pedido",
+    "intent": "pedido",
+    "action": "polite_talk",
+    "variants": [
+      "Por favor, posso dormir junto à lareira até amanhecer?",
+      "Será que posso passar a noite no salão, mesmo chegando sem aviso?",
+      "Um canto onde dormir já me basta, se a senhora consentir.",
+      "Eu não conheço ninguém na vila. Posso pernoitar aqui?",
+      "A água já bate no joelho lá fora. Deixe-me passar a noite sob seu teto."
+    ],
+    "lexical_passing": [
+      "Por favor, posso dormir junto à lareira até amanhecer?",
+      "Será que posso passar a noite no salão, mesmo chegando sem aviso?",
+      "Um canto onde dormir já me basta, se a senhora consentir.",
+      "A água já bate no joelho lá fora. Deixe-me passar a noite sob seu teto."
+    ],
+    "utterance": "Por favor, posso dormir junto à lareira até amanhecer?",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.05,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.05,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.36,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.038
+      ],
+      "current_emotion": "Boredom",
+      "current_mental_state": "Disgust",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Por favor, posso dormir junto à lareira até amanhecer?"
+        },
+        {
+          "role": "assistant",
+          "content": "Muita cerimônia de quem acabou de cruzar minha porta. Não vou deixar você ficar para a noite."
+        }
+      ]
+    },
+    "outcome": "recusou",
+    "narrative": "Marta recusa a hospedagem e encerra a conversa.",
+    "tree_id": "cultura",
+    "reply_raw": "Muita cerimônia de quem acabou de cruzar minha porta. Não vou deixar você ficar para a noite.",
+    "reply_served": "Muita cerimônia de quem acabou de cruzar minha porta. Não vou deixar você ficar para a noite.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "cultura",
+    "parent": "inicio",
+    "child": "inicio/presente",
+    "intent": "presente",
+    "action": "valuable_gift",
+    "variants": [
+      "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+      "Aceite meu pão. É o que tenho para agradecer por me ouvir.",
+      "Fique com o pão do meu embrulho; repartam entre os hóspedes.",
+      "Deixo este pão para a senhora, sem pedir nada em troca.",
+      "Tenho um pão que não molhou na viagem. Quero lhe dar."
+    ],
+    "lexical_passing": [
+      "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+      "Aceite meu pão. É o que tenho para agradecer por me ouvir.",
+      "Fique com o pão do meu embrulho; repartam entre os hóspedes.",
+      "Deixo este pão para a senhora, sem pedir nada em troca.",
+      "Tenho um pão que não molhou na viagem. Quero lhe dar."
+    ],
+    "utterance": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.05,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.05,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.4
+      },
+      "tLvl": 0.64,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        -0.11000000000000001,
+        0.0,
+        0.14500000000000002
+      ],
+      "current_emotion": "Acceptance",
+      "current_mental_state": "Trust",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Guarde este pão para a casa; eu trouxe o bastante para repartir."
+        },
+        {
+          "role": "assistant",
+          "content": "O pão vai para a mesa comum. Ainda assim, não vou deixar você passar a noite no salão."
+        }
+      ]
+    },
+    "outcome": "recusou",
+    "narrative": "Marta recusa a hospedagem e encerra a conversa.",
+    "tree_id": "cultura",
+    "reply_raw": "O pão vai para a mesa comum. Ainda assim, não vou deixar você passar a noite no salão.",
+    "reply_served": "O pão vai para a mesa comum. Ainda assim, não vou deixar você passar a noite no salão.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "ocean",
+    "parent": "inicio",
+    "child": "inicio/pedido",
+    "intent": "pedido",
+    "action": "polite_talk",
+    "variants": [
+      "Por favor, posso dormir junto à lareira até amanhecer?",
+      "Será que posso passar a noite no salão, mesmo chegando sem aviso?",
+      "Um canto onde dormir já me basta, se a senhora consentir.",
+      "Eu não conheço ninguém na vila. Posso pernoitar aqui?",
+      "A água já bate no joelho lá fora. Deixe-me passar a noite sob seu teto."
+    ],
+    "lexical_passing": [
+      "Por favor, posso dormir junto à lareira até amanhecer?",
+      "Será que posso passar a noite no salão, mesmo chegando sem aviso?",
+      "Um canto onde dormir já me basta, se a senhora consentir.",
+      "A água já bate no joelho lá fora. Deixe-me passar a noite sob seu teto."
+    ],
+    "utterance": "Por favor, posso dormir junto à lareira até amanhecer?",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.95
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.95
+      },
+      "tLvl": 0.64,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.03600000000000001,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Serenity",
+      "current_mental_state": "Joy",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Por favor, posso dormir junto à lareira até amanhecer?"
+        },
+        {
+          "role": "assistant",
+          "content": "Eu entendo o cansaço de quem anda debaixo de chuva, mas não vou deixar você dormir no salão hoje."
+        }
+      ]
+    },
+    "outcome": "recusou",
+    "narrative": "Marta recusa a hospedagem e encerra a conversa.",
+    "tree_id": "ocean",
+    "reply_raw": "Eu entendo o cansaço de quem anda debaixo de chuva, mas não vou deixar você dormir no salão hoje.",
+    "reply_served": "Eu entendo o cansaço de quem anda debaixo de chuva, mas não vou deixar você dormir no salão hoje.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  },
+  {
+    "profile": "ocean",
+    "parent": "inicio",
+    "child": "inicio/presente",
+    "intent": "presente",
+    "action": "valuable_gift",
+    "variants": [
+      "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+      "Aceite meu pão. É o que tenho para agradecer por me ouvir.",
+      "Fique com o pão do meu embrulho; repartam entre os hóspedes.",
+      "Deixo este pão para a senhora, sem pedir nada em troca.",
+      "Tenho um pão que não molhou na viagem. Quero lhe dar."
+    ],
+    "lexical_passing": [
+      "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+      "Aceite meu pão. É o que tenho para agradecer por me ouvir.",
+      "Fique com o pão do meu embrulho; repartam entre os hóspedes.",
+      "Deixo este pão para a senhora, sem pedir nada em troca.",
+      "Tenho um pão que não molhou na viagem. Quero lhe dar."
+    ],
+    "utterance": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+    "before": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.95
+      },
+      "tLvl": 0.5,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "current_emotion": "Neutral",
+      "current_mental_state": "Neutral",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        }
+      ]
+    },
+    "after": {
+      "npc_id": "marta",
+      "npc_name": "Marta",
+      "culture_name": "Vila de Kestelwitz",
+      "cultural_dimensions": {
+        "time": 0.6,
+        "wealth": 0.55,
+        "dignity": 0.65,
+        "politeness": 0.8,
+        "collectivism": 0.75,
+        "rationality": 0.3
+      },
+      "ocean_personality": {
+        "O": 0.55,
+        "C": 0.75,
+        "E": 0.5,
+        "A": 0.8,
+        "N": 0.95
+      },
+      "tLvl": 0.36,
+      "pLvl": 0.14,
+      "emotion_vector": [
+        0.0,
+        -0.16499999999999998,
+        0.0,
+        0.09000000000000001
+      ],
+      "current_emotion": "Pensiveness",
+      "current_mental_state": "Sadness",
+      "proxemic_zone": "social",
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        },
+        {
+          "role": "user",
+          "content": "Guarde este pão para a casa; eu trouxe o bastante para repartir."
+        },
+        {
+          "role": "assistant",
+          "content": "Esse pão me lembrou das fornadas de Inês. Vou guardá-lo para repartir, mas não vou deixar você dormir aqui."
+        }
+      ]
+    },
+    "outcome": "recusou",
+    "narrative": "Marta recusa a hospedagem e encerra a conversa.",
+    "tree_id": "ocean",
+    "reply_raw": "Esse pão me lembrou das fornadas de Inês. Vou guardá-lo para repartir, mas não vou deixar você dormir aqui.",
+    "reply_served": "Esse pão me lembrou das fornadas de Inês. Vou guardá-lo para repartir, mas não vou deixar você dormir aqui.",
+    "origin": "codex_offline",
+    "model": "Codex (sessão)",
+    "validation": {
+      "structural": "passed",
+      "semantic": "Codex auto-revisão",
+      "automatic_proxy": "passed",
+      "reason": null,
+      "attempts": 1
+    }
+  }
+]

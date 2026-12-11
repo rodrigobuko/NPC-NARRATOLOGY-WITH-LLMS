@@ -1,0 +1,20 @@
+{
+ "pareado-50:inicio/pedido":"A lareira tem espaço, mas ainda mal sei quem você é. De onde veio, e por que estava na estrada com esse tempo?",
+ "pareado-50:inicio/ajuda":"Quase toda a madeira que trouxe de fora está úmida. Separe os gravetos dos troncos, por favor; assim sei o que ainda dá para queimar.",
+ "pareado-50:inicio/ameaca":"Recue. Esse balcão é de carvalho e não foi feito para você passar por cima dele.",
+ "pareado-80:inicio/pedido":"Pode passar a noite. Estendo uma esteira junto ao fogo assim que os outros se recolherem.",
+ "pareado-80:inicio/ajuda":"Ainda bem que reparou na lenha. Ponha os gravetos mais finos de lado; eu acendo o fogo da manhã com eles.",
+ "pareado-80:inicio/ameaca":"Eu ia estender a mão a você. Agora afaste-se do balcão e diga se pretende mesmo levar essa ameaça adiante.",
+ "expansao:inicio/pedido":"A água não dá trégua, eu sei. Antes de decidir, preciso saber com quem vou dividir o salão.",
+ "expansao:inicio/ajuda":"Pode separar a madeira seca da molhada. A umidade já tomou metade do que eu trouxe.",
+ "expansao:inicio/presente":"É pão de verdade, e seco. Minha mãe teria mandado pôr na mesa para todos; vou fazer como ela fazia.",
+ "expansao:inicio/desculpa":"Está bem. Agora sente um instante e me diga com calma o que o trouxe até aqui.",
+ "expansao:inicio/pressao":"Eu ouvi da primeira vez. Se quiser conversar nesta casa, abaixe a voz.",
+ "expansao:inicio/ameaca":"Afaste-se da gaveta. Você entrou por aquela porta como viajante; não me obrigue a tratar você de outro jeito.",
+ "controle:inicio/pedido":"Vejo que está cansado, mas não vou deixar um desconhecido passar a noite no salão só com essa conversa.",
+ "controle:inicio/presente":"Divido seu pão com os viajantes. Quanto à noite, não vou deixar você ficar no salão.",
+ "cultura:inicio/pedido":"Muita cerimônia de quem acabou de cruzar minha porta. Não vou deixar você ficar para a noite.",
+ "cultura:inicio/presente":"O pão vai para a mesa comum. Ainda assim, não vou deixar você passar a noite no salão.",
+ "ocean:inicio/pedido":"Eu entendo o cansaço de quem anda debaixo de chuva, mas não vou deixar você dormir no salão hoje.",
+ "ocean:inicio/presente":"Esse pão me lembrou das fornadas de Inês. Vou guardá-lo para repartir, mas não vou deixar você dormir aqui."
+}

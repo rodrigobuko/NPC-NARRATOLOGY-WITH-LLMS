@@ -204,3 +204,12 @@ uma LLM local para escrever falas do viajante e de Marta. Os
 [arquivos da execução](entregaveis/experimento-arvore-llm/) incluem as
 gerações aceitas, as rejeições, os estados, a reexecução das transições e os
 tokens reportados por chamada.
+
+## Experimento Codex offline
+
+A [metodologia e a reprodução](entregaveis/experimento-codex-offline/README.md)
+documentam a geração em lotes nesta sessão, o corpus auditado e a avaliação
+dos roteadores. O [resumo para apresentação](entregaveis/experimento-codex-offline/RESUMO-PARA-APRESENTACAO.md)
+indica os arquivos de dados, gráficos e vídeos. O modo árvore com Qwen só
+classifica rótulos disponíveis e recupera a resposta do ramo. As falas
+originais do piloto Qwen permanecem no diretório histórico.

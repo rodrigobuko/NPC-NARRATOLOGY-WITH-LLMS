@@ -1,0 +1,47 @@
+[
+  {
+    "id": "C01",
+    "scenario": "conflito",
+    "mode": "live"
+  },
+  {
+    "id": "C02",
+    "scenario": "presente",
+    "mode": "live"
+  },
+  {
+    "id": "C03",
+    "scenario": "presente",
+    "mode": "tree"
+  },
+  {
+    "id": "C04",
+    "scenario": "conflito",
+    "mode": "tree"
+  },
+  {
+    "id": "C05",
+    "scenario": "presente",
+    "mode": "qwen"
+  },
+  {
+    "id": "C06",
+    "scenario": "cooperacao",
+    "mode": "qwen"
+  },
+  {
+    "id": "C07",
+    "scenario": "conflito",
+    "mode": "qwen"
+  },
+  {
+    "id": "C08",
+    "scenario": "cooperacao",
+    "mode": "live"
+  },
+  {
+    "id": "C09",
+    "scenario": "cooperacao",
+    "mode": "tree"
+  }
+]

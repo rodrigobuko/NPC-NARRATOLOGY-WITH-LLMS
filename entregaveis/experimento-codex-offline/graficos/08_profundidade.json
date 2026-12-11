@@ -1,0 +1,62 @@
+[
+  {
+    "condicao": "controle d1",
+    "valor": 2,
+    "n": 2,
+    "rotulo": "2"
+  },
+  {
+    "condicao": "cultura d1",
+    "valor": 2,
+    "n": 2,
+    "rotulo": "2"
+  },
+  {
+    "condicao": "expansao d1",
+    "valor": 6,
+    "n": 6,
+    "rotulo": "6"
+  },
+  {
+    "condicao": "expansao d2",
+    "valor": 9,
+    "n": 9,
+    "rotulo": "9"
+  },
+  {
+    "condicao": "expansao d3",
+    "valor": 4,
+    "n": 4,
+    "rotulo": "4"
+  },
+  {
+    "condicao": "ocean d1",
+    "valor": 2,
+    "n": 2,
+    "rotulo": "2"
+  },
+  {
+    "condicao": "pareado-50 d1",
+    "valor": 3,
+    "n": 3,
+    "rotulo": "3"
+  },
+  {
+    "condicao": "pareado-50 d2",
+    "valor": 9,
+    "n": 9,
+    "rotulo": "9"
+  },
+  {
+    "condicao": "pareado-80 d1",
+    "valor": 3,
+    "n": 3,
+    "rotulo": "3"
+  },
+  {
+    "condicao": "pareado-80 d2",
+    "valor": 6,
+    "n": 6,
+    "rotulo": "6"
+  }
+]

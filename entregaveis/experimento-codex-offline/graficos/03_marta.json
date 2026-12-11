@@ -1,0 +1,26 @@
+[
+  {
+    "condicao": "Qwen: tentadas",
+    "valor": 21,
+    "n": 21,
+    "rotulo": "21 tentativas"
+  },
+  {
+    "condicao": "Qwen: aproveitadas",
+    "valor": 4,
+    "n": 21,
+    "rotulo": "4/21"
+  },
+  {
+    "condicao": "Codex: redigidas",
+    "valor": 21,
+    "n": 21,
+    "rotulo": "21 redigidas"
+  },
+  {
+    "condicao": "Codex: aproveitadas",
+    "valor": 20,
+    "n": 21,
+    "rotulo": "20/21"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "condicao": "live entrada",
+    "valor": 4736,
+    "n": 7,
+    "rotulo": "4736 (n=7)"
+  },
+  {
+    "condicao": "live saída",
+    "valor": 318,
+    "n": 7,
+    "rotulo": "318 (n=7)"
+  },
+  {
+    "condicao": "tree entrada",
+    "valor": 0,
+    "n": 7,
+    "rotulo": "0 (n=7)"
+  },
+  {
+    "condicao": "tree saída",
+    "valor": 0,
+    "n": 7,
+    "rotulo": "0 (n=7)"
+  },
+  {
+    "condicao": "qwen entrada",
+    "valor": 2073,
+    "n": 6,
+    "rotulo": "2073 (n=6)"
+  },
+  {
+    "condicao": "qwen saída",
+    "valor": 52,
+    "n": 6,
+    "rotulo": "52 (n=6)"
+  }
+]

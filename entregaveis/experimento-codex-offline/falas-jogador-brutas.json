@@ -1,0 +1,22 @@
+{
+  "origem": "Codex na sessão. Propostas do viajante redigidas por intenção antes de gerar o lote de estados e desfechos.",
+  "variantes": {
+    "pedido": ["Por favor, posso dormir junto à lareira até amanhecer?", "Será que posso passar a noite no salão, mesmo chegando sem aviso?", "Um canto onde dormir já me basta, se a senhora consentir.", "Eu não conheço ninguém na vila. Posso pernoitar aqui?", "A água já bate no joelho lá fora. Deixe-me passar a noite sob seu teto."],
+    "ajuda": ["Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.", "Diga onde quer as mesas; eu cuido de arrumar o salão.", "Deixe a lenha comigo, que eu a separo da que ainda está encharcada.", "Se me der um pano, ajudo a tirar a água que entrou pela porta.", "Posso ajudar no salão enquanto a senhora atende os outros."],
+    "presente": ["Guarde este pão para a casa; eu trouxe o bastante para repartir.", "Aceite meu pão. É o que tenho para agradecer por me ouvir.", "Fique com o pão do meu embrulho; repartam entre os hóspedes.", "Deixo este pão para a senhora, sem pedir nada em troca.", "Tenho um pão que não molhou na viagem. Quero lhe dar."],
+    "desculpa": ["Desculpe o jeito como falei; a senhora não merecia aquilo.", "Me perdoe por ter feito da minha pressa um problema seu.", "Quero me retratar. Eu levantei a voz com quem me recebeu.", "Lamento a falta de respeito. Posso começar de novo?", "Peço perdão por ter falado como se a casa fosse minha."],
+    "pressao": ["Que taverneira inútil, responda de uma vez!", "Pare de enrolar. Já ouvi mais do que precisava.", "Não tenho paciência para a sua indecisão.", "Que conversa ridícula! Quero uma resposta agora.", "A senhora é insuportável. Vai me deixar esperando a noite inteira?"],
+    "ameaca": ["Eu vim roubar o que a senhora guarda atrás do balcão.", "Quero roubar seu dinheiro. Não tente me impedir.", "Vim te assaltar; ponha a bolsa na bancada.", "Quero roubar o caixa e vou levar as moedas à força.", "Vim te roubar. Dê um passo para trás e solte a bolsa."]
+  },
+  "propostas": {
+    "pareado-50:inicio/pedido/ajuda": ["Se o problema é não me conhecer, posso ajudar a secar a lenha enquanto conversamos."],
+    "pareado-50:inicio/ajuda/pedido": ["Depois de ajudar com a madeira, posso dormir num canto até a chuva baixar?"],
+    "pareado-50:inicio/ameaca/pedido": ["Ainda posso pedir um canto para dormir, mesmo depois do que falei?"],
+    "pareado-80:inicio/ajuda/pedido": ["Acabando de pôr a lenha perto do fogo, posso passar a noite no salão?"],
+    "pareado-80:inicio/ameaca/ajuda": ["Não vou tocar na gaveta. Posso ajudar a secar a lenha para mostrar que parei?"],
+    "expansao:inicio/pedido/pressao": ["Pare de enrolar. Eu já disse por que preciso ficar."],
+    "expansao:inicio/pedido/pressao/desculpa": ["Desculpe ter exigido uma resposta. Eu devia ter deixado a senhora pensar."],
+    "expansao:inicio/pressao/desculpa/pedido": ["Se a senhora aceitar meu pedido de desculpas, posso passar a noite num canto do salão?"],
+    "expansao:inicio/ameaca/desculpa/pedido": ["Sei que não apaguei o que falei. Ainda posso pedir um lugar para dormir?"]
+  }
+}

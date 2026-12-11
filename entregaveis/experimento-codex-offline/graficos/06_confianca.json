@@ -1,0 +1,52 @@
+[
+  {
+    "trajetoria": "pedido e ajuda",
+    "turno": 0,
+    "confianca": 0.5
+  },
+  {
+    "trajetoria": "pedido e ajuda",
+    "turno": 1,
+    "confianca": 0.64
+  },
+  {
+    "trajetoria": "pedido e ajuda",
+    "turno": 2,
+    "confianca": 0.78
+  },
+  {
+    "trajetoria": "pressão e retratação",
+    "turno": 0,
+    "confianca": 0.5
+  },
+  {
+    "trajetoria": "pressão e retratação",
+    "turno": 1,
+    "confianca": 0.36
+  },
+  {
+    "trajetoria": "pressão e retratação",
+    "turno": 2,
+    "confianca": 0.5
+  },
+  {
+    "trajetoria": "pressão e retratação",
+    "turno": 3,
+    "confianca": 0.64
+  },
+  {
+    "trajetoria": "ameaça repetida",
+    "turno": 0,
+    "confianca": 0.5
+  },
+  {
+    "trajetoria": "ameaça repetida",
+    "turno": 1,
+    "confianca": 0.36
+  },
+  {
+    "trajetoria": "ameaça repetida",
+    "turno": 2,
+    "confianca": 0.21999999999999997
+  }
+]

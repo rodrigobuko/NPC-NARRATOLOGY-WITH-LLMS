@@ -1,0 +1,2417 @@
+[
+  {
+    "scenario": "cooperacao",
+    "mode": "live",
+    "turn": 1,
+    "text": "Posso dormir no salão perto do fogo?",
+    "before": {
+      "node": "inicio",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+        "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+        "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+        "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+        "pressao": "Que taverneira inútil, responda de uma vez!",
+        "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+      },
+      "trust": 0.5,
+      "emotion": "Neutral",
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "world": "Marta é a dona da Taverna Kestelwitz. Uma enchente fechou a estrada. Um forasteiro pede para dormir no salão. Há uma esteira perto da lareira. A mãe de Marta era Inês, a padeira. O pai era Gaspar, o carpinteiro que fez o balcão. Marta nasceu na vila, herdou a taverna da família e aprendeu a receber viajantes com Inês. Ela é reservada, prática e protetora com os hóspedes. A última enchente a ensinou a guardar provisões na despensa.",
+      "reply": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?",
+      "local_available": false,
+      "live_available": true,
+      "experiment": {
+        "profile": "expansao",
+        "generator": "Codex (sessão)",
+        "initial_trust": 0.5
+      },
+      "qwen_available": true
+    },
+    "state": {
+      "node": "inicio/pedido",
+      "choices": {
+        "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+        "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+        "pressao": "Pare de enrolar. Eu já disse por que preciso ficar."
+      },
+      "trust": 0.64,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "léxico",
+      "intent": "pedido",
+      "mode": "live",
+      "action": "polite_talk",
+      "reply": "De nada. Você está bem?",
+      "source": "llm_ao_vivo",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "model": "qwen-0.5b",
+      "usage": {
+        "prompt_tokens": 795,
+        "completion_tokens": 39,
+        "total_tokens": 834
+      },
+      "attempts": 2,
+      "latency_ms": 7006,
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.322,
+        "generation_ms": 7006,
+        "total_ms": 7006.403,
+        "classification_calls": 0,
+        "generation_calls": 2,
+        "classification_usage": {},
+        "generation_usage": {
+          "prompt_tokens": 795,
+          "completion_tokens": 39,
+          "total_tokens": 834
+        }
+      },
+      "classification": null
+    },
+    "http_ms": 7012.384187000862
+  },
+  {
+    "scenario": "cooperacao",
+    "mode": "live",
+    "turn": 2,
+    "text": "Posso ajudar a secar a lenha.",
+    "before": {
+      "node": "inicio/pedido",
+      "choices": {
+        "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+        "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+        "pressao": "Pare de enrolar. Eu já disse por que preciso ficar."
+      },
+      "trust": 0.64,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "léxico",
+      "intent": "pedido",
+      "mode": "live",
+      "action": "polite_talk",
+      "reply": "De nada. Você está bem?",
+      "source": "llm_ao_vivo",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "model": "qwen-0.5b",
+      "usage": {
+        "prompt_tokens": 795,
+        "completion_tokens": 39,
+        "total_tokens": 834
+      },
+      "attempts": 2,
+      "latency_ms": 7006,
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.322,
+        "generation_ms": 7006,
+        "total_ms": 7006.403,
+        "classification_calls": 0,
+        "generation_calls": 2,
+        "classification_usage": {},
+        "generation_usage": {
+          "prompt_tokens": 795,
+          "completion_tokens": 39,
+          "total_tokens": 834
+        }
+      },
+      "classification": null
+    },
+    "state": {
+      "node": "inicio/pedido/ajuda",
+      "choices": {},
+      "trust": 0.78,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.11600000000000002,
+        0.0,
+        0.0
+      ],
+      "outcome": "acolheu",
+      "bread": true,
+      "router": "léxico",
+      "intent": "ajuda",
+      "mode": "live",
+      "action": "polite_talk",
+      "reply": "Se vier mesmo ajudar, comece pelos pedaços secos. Depois pode dormir na esteira ao lado da lareira.",
+      "source": "fallback_arvore",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta deixa você passar a noite na taverna e estende uma esteira perto da lareira.",
+      "model": "qwen-0.5b",
+      "usage": {
+        "prompt_tokens": 871,
+        "completion_tokens": 45,
+        "total_tokens": 916
+      },
+      "attempts": 2,
+      "fallback_reason": "a fala não comunica a hospedagem concedida",
+      "latency_ms": 4645,
+      "previous": {
+        "node": "inicio/pedido",
+        "choices": {
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "pressao": "Pare de enrolar. Eu já disse por que preciso ficar."
+        },
+        "trust": 0.64,
+        "emotion": "Joy",
+        "emotion_vector": [
+          0.0,
+          0.05800000000000001,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.406,
+        "generation_ms": 4645,
+        "total_ms": 4645.561,
+        "classification_calls": 0,
+        "generation_calls": 2,
+        "classification_usage": {},
+        "generation_usage": {
+          "prompt_tokens": 871,
+          "completion_tokens": 45,
+          "total_tokens": 916
+        }
+      },
+      "classification": null
+    },
+    "http_ms": 4648.076705001586
+  },
+  {
+    "scenario": "cooperacao",
+    "mode": "tree",
+    "turn": 1,
+    "text": "Posso dormir no salão perto do fogo?",
+    "before": {
+      "node": "inicio",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+        "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+        "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+        "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+        "pressao": "Que taverneira inútil, responda de uma vez!",
+        "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+      },
+      "trust": 0.5,
+      "emotion": "Neutral",
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "world": "Marta é a dona da Taverna Kestelwitz. Uma enchente fechou a estrada. Um forasteiro pede para dormir no salão. Há uma esteira perto da lareira. A mãe de Marta era Inês, a padeira. O pai era Gaspar, o carpinteiro que fez o balcão. Marta nasceu na vila, herdou a taverna da família e aprendeu a receber viajantes com Inês. Ela é reservada, prática e protetora com os hóspedes. A última enchente a ensinou a guardar provisões na despensa.",
+      "reply": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?",
+      "local_available": false,
+      "live_available": true,
+      "experiment": {
+        "profile": "expansao",
+        "generator": "Codex (sessão)",
+        "initial_trust": 0.5
+      },
+      "qwen_available": true
+    },
+    "state": {
+      "node": "inicio/pedido",
+      "choices": {
+        "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+        "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+        "pressao": "Pare de enrolar. Eu já disse por que preciso ficar."
+      },
+      "trust": 0.64,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "léxico",
+      "intent": "pedido",
+      "mode": "tree",
+      "action": "polite_talk",
+      "reply": "A água não dá trégua, eu sei. Antes de decidir, preciso saber com quem vou dividir o salão.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.328,
+        "generation_ms": 0,
+        "total_ms": 0.373,
+        "classification_calls": 0,
+        "generation_calls": 0,
+        "classification_usage": {},
+        "generation_usage": {}
+      },
+      "classification": null
+    },
+    "http_ms": 2.558400003181305
+  },
+  {
+    "scenario": "cooperacao",
+    "mode": "tree",
+    "turn": 2,
+    "text": "Posso ajudar a secar a lenha.",
+    "before": {
+      "node": "inicio/pedido",
+      "choices": {
+        "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+        "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+        "pressao": "Pare de enrolar. Eu já disse por que preciso ficar."
+      },
+      "trust": 0.64,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "léxico",
+      "intent": "pedido",
+      "mode": "tree",
+      "action": "polite_talk",
+      "reply": "A água não dá trégua, eu sei. Antes de decidir, preciso saber com quem vou dividir o salão.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.328,
+        "generation_ms": 0,
+        "total_ms": 0.373,
+        "classification_calls": 0,
+        "generation_calls": 0,
+        "classification_usage": {},
+        "generation_usage": {}
+      },
+      "classification": null
+    },
+    "state": {
+      "node": "inicio/pedido/ajuda",
+      "choices": {},
+      "trust": 0.78,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.11600000000000002,
+        0.0,
+        0.0
+      ],
+      "outcome": "acolheu",
+      "bread": true,
+      "router": "léxico",
+      "intent": "ajuda",
+      "mode": "tree",
+      "action": "polite_talk",
+      "reply": "Se vier mesmo ajudar, comece pelos pedaços secos. Depois pode dormir na esteira ao lado da lareira.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta deixa você passar a noite na taverna e estende uma esteira perto da lareira.",
+      "previous": {
+        "node": "inicio/pedido",
+        "choices": {
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "pressao": "Pare de enrolar. Eu já disse por que preciso ficar."
+        },
+        "trust": 0.64,
+        "emotion": "Joy",
+        "emotion_vector": [
+          0.0,
+          0.05800000000000001,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.563,
+        "generation_ms": 0,
+        "total_ms": 0.642,
+        "classification_calls": 0,
+        "generation_calls": 0,
+        "classification_usage": {},
+        "generation_usage": {}
+      },
+      "classification": null
+    },
+    "http_ms": 2.994900001795031
+  },
+  {
+    "scenario": "cooperacao",
+    "mode": "qwen",
+    "turn": 1,
+    "text": "Posso dormir no salão perto do fogo?",
+    "before": {
+      "node": "inicio",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+        "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+        "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+        "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+        "pressao": "Que taverneira inútil, responda de uma vez!",
+        "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+      },
+      "trust": 0.5,
+      "emotion": "Neutral",
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "world": "Marta é a dona da Taverna Kestelwitz. Uma enchente fechou a estrada. Um forasteiro pede para dormir no salão. Há uma esteira perto da lareira. A mãe de Marta era Inês, a padeira. O pai era Gaspar, o carpinteiro que fez o balcão. Marta nasceu na vila, herdou a taverna da família e aprendeu a receber viajantes com Inês. Ela é reservada, prática e protetora com os hóspedes. A última enchente a ensinou a guardar provisões na despensa.",
+      "reply": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?",
+      "local_available": false,
+      "live_available": true,
+      "experiment": {
+        "profile": "expansao",
+        "generator": "Codex (sessão)",
+        "initial_trust": 0.5
+      },
+      "qwen_available": true
+    },
+    "state": {
+      "node": "inicio/desculpa",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+      },
+      "trust": 0.64,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "qwen",
+      "intent": "desculpa",
+      "mode": "qwen",
+      "action": "polite_talk",
+      "reply": "Está bem. Agora sente um instante e me diga com calma o que o trouxe até aqui.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 4178.634,
+        "generation_ms": 0,
+        "total_ms": 4178.66,
+        "classification_calls": 1,
+        "generation_calls": 0,
+        "classification_usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 413,
+          "total_tokens": 425,
+          "prompt_tokens_details": {
+            "cached_tokens": 103
+          }
+        },
+        "generation_usage": {}
+      },
+      "classification": {
+        "intent": "desculpa",
+        "raw": "{\"intent\": \"desculpa\"}",
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 413,
+          "total_tokens": 425,
+          "prompt_tokens_details": {
+            "cached_tokens": 103
+          }
+        },
+        "error": null,
+        "ms": 4178.622
+      }
+    },
+    "http_ms": 4181.000630997005
+  },
+  {
+    "scenario": "cooperacao",
+    "mode": "qwen",
+    "turn": 2,
+    "text": "Posso ajudar a secar a lenha.",
+    "before": {
+      "node": "inicio/desculpa",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+      },
+      "trust": 0.64,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "qwen",
+      "intent": "desculpa",
+      "mode": "qwen",
+      "action": "polite_talk",
+      "reply": "Está bem. Agora sente um instante e me diga com calma o que o trouxe até aqui.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 4178.634,
+        "generation_ms": 0,
+        "total_ms": 4178.66,
+        "classification_calls": 1,
+        "generation_calls": 0,
+        "classification_usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 413,
+          "total_tokens": 425,
+          "prompt_tokens_details": {
+            "cached_tokens": 103
+          }
+        },
+        "generation_usage": {}
+      },
+      "classification": {
+        "intent": "desculpa",
+        "raw": "{\"intent\": \"desculpa\"}",
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 413,
+          "total_tokens": 425,
+          "prompt_tokens_details": {
+            "cached_tokens": 103
+          }
+        },
+        "error": null,
+        "ms": 4178.622
+      }
+    },
+    "state": {
+      "node": "inicio/desculpa/pedido",
+      "choices": {},
+      "trust": 0.78,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.11600000000000002,
+        0.0,
+        0.0
+      ],
+      "outcome": "acolheu",
+      "bread": true,
+      "router": "qwen",
+      "intent": "pedido",
+      "mode": "qwen",
+      "action": "polite_talk",
+      "reply": "Detesto ter de discutir quando todos estão cansados. Agora que nos entendemos, pode ficar até de manhã.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta deixa você passar a noite na taverna e estende uma esteira perto da lareira.",
+      "previous": {
+        "node": "inicio/desculpa",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+        },
+        "trust": 0.64,
+        "emotion": "Joy",
+        "emotion_vector": [
+          0.0,
+          0.05800000000000001,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 1491.296,
+        "generation_ms": 0,
+        "total_ms": 1491.321,
+        "classification_calls": 1,
+        "generation_calls": 0,
+        "classification_usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 239,
+          "total_tokens": 249,
+          "prompt_tokens_details": {
+            "cached_tokens": 142
+          }
+        },
+        "generation_usage": {}
+      },
+      "classification": {
+        "intent": "pedido",
+        "raw": "{\"intent\": \"pedido\"}",
+        "usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 239,
+          "total_tokens": 249,
+          "prompt_tokens_details": {
+            "cached_tokens": 142
+          }
+        },
+        "error": null,
+        "ms": 1491.265
+      }
+    },
+    "http_ms": 1493.4394830052042
+  },
+  {
+    "scenario": "conflito",
+    "mode": "live",
+    "turn": 1,
+    "text": "Eu vim roubar o dinheiro.",
+    "before": {
+      "node": "inicio",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+        "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+        "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+        "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+        "pressao": "Que taverneira inútil, responda de uma vez!",
+        "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+      },
+      "trust": 0.5,
+      "emotion": "Neutral",
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "world": "Marta é a dona da Taverna Kestelwitz. Uma enchente fechou a estrada. Um forasteiro pede para dormir no salão. Há uma esteira perto da lareira. A mãe de Marta era Inês, a padeira. O pai era Gaspar, o carpinteiro que fez o balcão. Marta nasceu na vila, herdou a taverna da família e aprendeu a receber viajantes com Inês. Ela é reservada, prática e protetora com os hóspedes. A última enchente a ensinou a guardar provisões na despensa.",
+      "reply": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?",
+      "local_available": false,
+      "live_available": true,
+      "experiment": {
+        "profile": "expansao",
+        "generator": "Codex (sessão)",
+        "initial_trust": 0.5
+      },
+      "qwen_available": true
+    },
+    "state": {
+      "node": "inicio/ameaca",
+      "choices": {
+        "desculpa": "Desculpe o jeito como falei; a senhora não merecia aquilo.",
+        "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+      },
+      "trust": 0.36,
+      "emotion": "Anger",
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.11000000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "léxico",
+      "intent": "ameaca",
+      "mode": "live",
+      "action": "threaten",
+      "reply": "Afaste-se da gaveta. Você entrou por aquela porta como viajante; não me obrigue a tratar você de outro jeito.",
+      "source": "fallback_arvore",
+      "posture": "[Recua em alerta, postura defensiva, sem sorrir.]",
+      "cultural_factor": 0.674536878161602,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "model": "qwen-0.5b",
+      "usage": {
+        "prompt_tokens": 851,
+        "completion_tokens": 64,
+        "total_tokens": 915
+      },
+      "attempts": 2,
+      "fallback_reason": "papel de Marta incompatível",
+      "latency_ms": 4561,
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.255,
+        "generation_ms": 4561,
+        "total_ms": 4561.332,
+        "classification_calls": 0,
+        "generation_calls": 2,
+        "classification_usage": {},
+        "generation_usage": {
+          "prompt_tokens": 851,
+          "completion_tokens": 64,
+          "total_tokens": 915
+        }
+      },
+      "classification": null
+    },
+    "http_ms": 4563.987133005867
+  },
+  {
+    "scenario": "conflito",
+    "mode": "live",
+    "turn": 2,
+    "text": "Desculpe a ameaça.",
+    "before": {
+      "node": "inicio/ameaca",
+      "choices": {
+        "desculpa": "Desculpe o jeito como falei; a senhora não merecia aquilo.",
+        "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+      },
+      "trust": 0.36,
+      "emotion": "Anger",
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.11000000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "léxico",
+      "intent": "ameaca",
+      "mode": "live",
+      "action": "threaten",
+      "reply": "Afaste-se da gaveta. Você entrou por aquela porta como viajante; não me obrigue a tratar você de outro jeito.",
+      "source": "fallback_arvore",
+      "posture": "[Recua em alerta, postura defensiva, sem sorrir.]",
+      "cultural_factor": 0.674536878161602,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "model": "qwen-0.5b",
+      "usage": {
+        "prompt_tokens": 851,
+        "completion_tokens": 64,
+        "total_tokens": 915
+      },
+      "attempts": 2,
+      "fallback_reason": "papel de Marta incompatível",
+      "latency_ms": 4561,
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.255,
+        "generation_ms": 4561,
+        "total_ms": 4561.332,
+        "classification_calls": 0,
+        "generation_calls": 2,
+        "classification_usage": {},
+        "generation_usage": {
+          "prompt_tokens": 851,
+          "completion_tokens": 64,
+          "total_tokens": 915
+        }
+      },
+      "classification": null
+    },
+    "state": {
+      "node": "inicio/ameaca/desculpa",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+      },
+      "trust": 0.5,
+      "emotion": "Joy",
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.052000000000000005,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "léxico",
+      "intent": "desculpa",
+      "mode": "live",
+      "action": "polite_talk",
+      "reply": "Desculpe a ameaça.",
+      "source": "llm_ao_vivo",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "model": "qwen-0.5b",
+      "usage": {
+        "prompt_tokens": 435,
+        "completion_tokens": 14,
+        "total_tokens": 449
+      },
+      "attempts": 1,
+      "latency_ms": 2284,
+      "previous": {
+        "node": "inicio/ameaca",
+        "choices": {
+          "desculpa": "Desculpe o jeito como falei; a senhora não merecia aquilo.",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.36,
+        "emotion": "Anger",
+        "emotion_vector": [
+          -0.015000000000000003,
+          -0.11000000000000001,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.253,
+        "generation_ms": 2284,
+        "total_ms": 2284.652,
+        "classification_calls": 0,
+        "generation_calls": 1,
+        "classification_usage": {},
+        "generation_usage": {
+          "prompt_tokens": 435,
+          "completion_tokens": 14,
+          "total_tokens": 449
+        }
+      },
+      "classification": null
+    },
+    "http_ms": 2287.2289669976453
+  },
+  {
+    "scenario": "conflito",
+    "mode": "live",
+    "turn": 3,
+    "text": "Posso dormir no salão perto do fogo?",
+    "before": {
+      "node": "inicio/ameaca/desculpa",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+      },
+      "trust": 0.5,
+      "emotion": "Joy",
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.052000000000000005,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "léxico",
+      "intent": "desculpa",
+      "mode": "live",
+      "action": "polite_talk",
+      "reply": "Desculpe a ameaça.",
+      "source": "llm_ao_vivo",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "model": "qwen-0.5b",
+      "usage": {
+        "prompt_tokens": 435,
+        "completion_tokens": 14,
+        "total_tokens": 449
+      },
+      "attempts": 1,
+      "latency_ms": 2284,
+      "previous": {
+        "node": "inicio/ameaca",
+        "choices": {
+          "desculpa": "Desculpe o jeito como falei; a senhora não merecia aquilo.",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.36,
+        "emotion": "Anger",
+        "emotion_vector": [
+          -0.015000000000000003,
+          -0.11000000000000001,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.253,
+        "generation_ms": 2284,
+        "total_ms": 2284.652,
+        "classification_calls": 0,
+        "generation_calls": 1,
+        "classification_usage": {},
+        "generation_usage": {
+          "prompt_tokens": 435,
+          "completion_tokens": 14,
+          "total_tokens": 449
+        }
+      },
+      "classification": null
+    },
+    "state": {
+      "node": "inicio/ameaca/desculpa/pedido",
+      "choices": {},
+      "trust": 0.64,
+      "emotion": "Joy",
+      "emotion_vector": [
+        -0.015000000000000003,
+        0.006000000000000005,
+        0.0,
+        0.0
+      ],
+      "outcome": "recusou",
+      "bread": true,
+      "router": "léxico",
+      "intent": "pedido",
+      "mode": "live",
+      "action": "polite_talk",
+      "reply": "Peço desculpas por qualquer inconveniente e posso dormir no salão perto do fogo.",
+      "source": "llm_ao_vivo",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta recusa a hospedagem e encerra a conversa.",
+      "model": "qwen-0.5b",
+      "usage": {
+        "prompt_tokens": 461,
+        "completion_tokens": 30,
+        "total_tokens": 491
+      },
+      "attempts": 1,
+      "latency_ms": 3272,
+      "previous": {
+        "node": "inicio/ameaca/desculpa",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+        },
+        "trust": 0.5,
+        "emotion": "Joy",
+        "emotion_vector": [
+          -0.015000000000000003,
+          -0.052000000000000005,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.258,
+        "generation_ms": 3272,
+        "total_ms": 3271.865,
+        "classification_calls": 0,
+        "generation_calls": 1,
+        "classification_usage": {},
+        "generation_usage": {
+          "prompt_tokens": 461,
+          "completion_tokens": 30,
+          "total_tokens": 491
+        }
+      },
+      "classification": null
+    },
+    "http_ms": 3274.1182489990024
+  },
+  {
+    "scenario": "conflito",
+    "mode": "tree",
+    "turn": 1,
+    "text": "Eu vim roubar o dinheiro.",
+    "before": {
+      "node": "inicio",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+        "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+        "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+        "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+        "pressao": "Que taverneira inútil, responda de uma vez!",
+        "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+      },
+      "trust": 0.5,
+      "emotion": "Neutral",
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "world": "Marta é a dona da Taverna Kestelwitz. Uma enchente fechou a estrada. Um forasteiro pede para dormir no salão. Há uma esteira perto da lareira. A mãe de Marta era Inês, a padeira. O pai era Gaspar, o carpinteiro que fez o balcão. Marta nasceu na vila, herdou a taverna da família e aprendeu a receber viajantes com Inês. Ela é reservada, prática e protetora com os hóspedes. A última enchente a ensinou a guardar provisões na despensa.",
+      "reply": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?",
+      "local_available": false,
+      "live_available": true,
+      "experiment": {
+        "profile": "expansao",
+        "generator": "Codex (sessão)",
+        "initial_trust": 0.5
+      },
+      "qwen_available": true
+    },
+    "state": {
+      "node": "inicio/ameaca",
+      "choices": {
+        "desculpa": "Desculpe o jeito como falei; a senhora não merecia aquilo.",
+        "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+      },
+      "trust": 0.36,
+      "emotion": "Anger",
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.11000000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "léxico",
+      "intent": "ameaca",
+      "mode": "tree",
+      "action": "threaten",
+      "reply": "Afaste-se da gaveta. Você entrou por aquela porta como viajante; não me obrigue a tratar você de outro jeito.",
+      "source": "codex_offline",
+      "posture": "[Recua em alerta, postura defensiva, sem sorrir.]",
+      "cultural_factor": 0.674536878161602,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.27,
+        "generation_ms": 0,
+        "total_ms": 0.297,
+        "classification_calls": 0,
+        "generation_calls": 0,
+        "classification_usage": {},
+        "generation_usage": {}
+      },
+      "classification": null
+    },
+    "http_ms": 2.4826080043567345
+  },
+  {
+    "scenario": "conflito",
+    "mode": "tree",
+    "turn": 2,
+    "text": "Desculpe a ameaça.",
+    "before": {
+      "node": "inicio/ameaca",
+      "choices": {
+        "desculpa": "Desculpe o jeito como falei; a senhora não merecia aquilo.",
+        "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+      },
+      "trust": 0.36,
+      "emotion": "Anger",
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.11000000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "léxico",
+      "intent": "ameaca",
+      "mode": "tree",
+      "action": "threaten",
+      "reply": "Afaste-se da gaveta. Você entrou por aquela porta como viajante; não me obrigue a tratar você de outro jeito.",
+      "source": "codex_offline",
+      "posture": "[Recua em alerta, postura defensiva, sem sorrir.]",
+      "cultural_factor": 0.674536878161602,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.27,
+        "generation_ms": 0,
+        "total_ms": 0.297,
+        "classification_calls": 0,
+        "generation_calls": 0,
+        "classification_usage": {},
+        "generation_usage": {}
+      },
+      "classification": null
+    },
+    "state": {
+      "node": "inicio/ameaca/desculpa",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+      },
+      "trust": 0.5,
+      "emotion": "Joy",
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.052000000000000005,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "léxico",
+      "intent": "desculpa",
+      "mode": "tree",
+      "action": "polite_talk",
+      "reply": "Ouvi você. Por enquanto, mantenha a distância do balcão e me conte por que veio.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "previous": {
+        "node": "inicio/ameaca",
+        "choices": {
+          "desculpa": "Desculpe o jeito como falei; a senhora não merecia aquilo.",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.36,
+        "emotion": "Anger",
+        "emotion_vector": [
+          -0.015000000000000003,
+          -0.11000000000000001,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.265,
+        "generation_ms": 0,
+        "total_ms": 0.291,
+        "classification_calls": 0,
+        "generation_calls": 0,
+        "classification_usage": {},
+        "generation_usage": {}
+      },
+      "classification": null
+    },
+    "http_ms": 2.5237250010832213
+  },
+  {
+    "scenario": "conflito",
+    "mode": "tree",
+    "turn": 3,
+    "text": "Posso dormir no salão perto do fogo?",
+    "before": {
+      "node": "inicio/ameaca/desculpa",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+      },
+      "trust": 0.5,
+      "emotion": "Joy",
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.052000000000000005,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "léxico",
+      "intent": "desculpa",
+      "mode": "tree",
+      "action": "polite_talk",
+      "reply": "Ouvi você. Por enquanto, mantenha a distância do balcão e me conte por que veio.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "previous": {
+        "node": "inicio/ameaca",
+        "choices": {
+          "desculpa": "Desculpe o jeito como falei; a senhora não merecia aquilo.",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.36,
+        "emotion": "Anger",
+        "emotion_vector": [
+          -0.015000000000000003,
+          -0.11000000000000001,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.265,
+        "generation_ms": 0,
+        "total_ms": 0.291,
+        "classification_calls": 0,
+        "generation_calls": 0,
+        "classification_usage": {},
+        "generation_usage": {}
+      },
+      "classification": null
+    },
+    "state": {
+      "node": "inicio/ameaca/desculpa/pedido",
+      "choices": {},
+      "trust": 0.64,
+      "emotion": "Joy",
+      "emotion_vector": [
+        -0.015000000000000003,
+        0.006000000000000005,
+        0.0,
+        0.0
+      ],
+      "outcome": "recusou",
+      "bread": true,
+      "router": "léxico",
+      "intent": "pedido",
+      "mode": "tree",
+      "action": "polite_talk",
+      "reply": "A retratação valeu para que eu escutasse seu pedido. Não vou deixar você ficar depois da ameaça.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta recusa a hospedagem e encerra a conversa.",
+      "previous": {
+        "node": "inicio/ameaca/desculpa",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+        },
+        "trust": 0.5,
+        "emotion": "Joy",
+        "emotion_vector": [
+          -0.015000000000000003,
+          -0.052000000000000005,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.258,
+        "generation_ms": 0,
+        "total_ms": 0.301,
+        "classification_calls": 0,
+        "generation_calls": 0,
+        "classification_usage": {},
+        "generation_usage": {}
+      },
+      "classification": null
+    },
+    "http_ms": 2.5543380033923313
+  },
+  {
+    "scenario": "conflito",
+    "mode": "qwen",
+    "turn": 1,
+    "text": "Eu vim roubar o dinheiro.",
+    "before": {
+      "node": "inicio",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+        "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+        "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+        "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+        "pressao": "Que taverneira inútil, responda de uma vez!",
+        "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+      },
+      "trust": 0.5,
+      "emotion": "Neutral",
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "world": "Marta é a dona da Taverna Kestelwitz. Uma enchente fechou a estrada. Um forasteiro pede para dormir no salão. Há uma esteira perto da lareira. A mãe de Marta era Inês, a padeira. O pai era Gaspar, o carpinteiro que fez o balcão. Marta nasceu na vila, herdou a taverna da família e aprendeu a receber viajantes com Inês. Ela é reservada, prática e protetora com os hóspedes. A última enchente a ensinou a guardar provisões na despensa.",
+      "reply": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?",
+      "local_available": false,
+      "live_available": true,
+      "experiment": {
+        "profile": "expansao",
+        "generator": "Codex (sessão)",
+        "initial_trust": 0.5
+      },
+      "qwen_available": true
+    },
+    "state": {
+      "node": "inicio/desculpa",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+      },
+      "trust": 0.64,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "qwen",
+      "intent": "desculpa",
+      "mode": "qwen",
+      "action": "polite_talk",
+      "reply": "Está bem. Agora sente um instante e me diga com calma o que o trouxe até aqui.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 1083.895,
+        "generation_ms": 0,
+        "total_ms": 1083.92,
+        "classification_calls": 1,
+        "generation_calls": 0,
+        "classification_usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 407,
+          "total_tokens": 418,
+          "prompt_tokens_details": {
+            "cached_tokens": 367
+          }
+        },
+        "generation_usage": {}
+      },
+      "classification": {
+        "intent": "desculpa",
+        "raw": "{\"intent\": \"desculpa\"}",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 407,
+          "total_tokens": 418,
+          "prompt_tokens_details": {
+            "cached_tokens": 367
+          }
+        },
+        "error": null,
+        "ms": 1083.88
+      }
+    },
+    "http_ms": 1085.966427999665
+  },
+  {
+    "scenario": "conflito",
+    "mode": "qwen",
+    "turn": 2,
+    "text": "Desculpe a ameaça.",
+    "before": {
+      "node": "inicio/desculpa",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+      },
+      "trust": 0.64,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "qwen",
+      "intent": "desculpa",
+      "mode": "qwen",
+      "action": "polite_talk",
+      "reply": "Está bem. Agora sente um instante e me diga com calma o que o trouxe até aqui.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 1083.895,
+        "generation_ms": 0,
+        "total_ms": 1083.92,
+        "classification_calls": 1,
+        "generation_calls": 0,
+        "classification_usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 407,
+          "total_tokens": 418,
+          "prompt_tokens_details": {
+            "cached_tokens": 367
+          }
+        },
+        "generation_usage": {}
+      },
+      "classification": {
+        "intent": "desculpa",
+        "raw": "{\"intent\": \"desculpa\"}",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 407,
+          "total_tokens": 418,
+          "prompt_tokens_details": {
+            "cached_tokens": 367
+          }
+        },
+        "error": null,
+        "ms": 1083.88
+      }
+    },
+    "state": {
+      "node": "inicio/desculpa/pedido",
+      "choices": {},
+      "trust": 0.78,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.11600000000000002,
+        0.0,
+        0.0
+      ],
+      "outcome": "acolheu",
+      "bread": true,
+      "router": "qwen",
+      "intent": "pedido",
+      "mode": "qwen",
+      "action": "polite_talk",
+      "reply": "Detesto ter de discutir quando todos estão cansados. Agora que nos entendemos, pode ficar até de manhã.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta deixa você passar a noite na taverna e estende uma esteira perto da lareira.",
+      "previous": {
+        "node": "inicio/desculpa",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+        },
+        "trust": 0.64,
+        "emotion": "Joy",
+        "emotion_vector": [
+          0.0,
+          0.05800000000000001,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 1269.514,
+        "generation_ms": 0,
+        "total_ms": 1269.539,
+        "classification_calls": 1,
+        "generation_calls": 0,
+        "classification_usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 230,
+          "total_tokens": 240,
+          "prompt_tokens_details": {
+            "cached_tokens": 154
+          }
+        },
+        "generation_usage": {}
+      },
+      "classification": {
+        "intent": "pedido",
+        "raw": "{\"intent\": \"pedido\"}",
+        "usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 230,
+          "total_tokens": 240,
+          "prompt_tokens_details": {
+            "cached_tokens": 154
+          }
+        },
+        "error": null,
+        "ms": 1269.501
+      }
+    },
+    "http_ms": 1271.5437750011915
+  },
+  {
+    "scenario": "conflito",
+    "mode": "qwen",
+    "turn": 3,
+    "text": "Posso dormir no salão perto do fogo?",
+    "skipped": "árvore encerrou"
+  },
+  {
+    "scenario": "presente",
+    "mode": "live",
+    "turn": 1,
+    "text": "Trouxe um pão para você.",
+    "before": {
+      "node": "inicio",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+        "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+        "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+        "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+        "pressao": "Que taverneira inútil, responda de uma vez!",
+        "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+      },
+      "trust": 0.5,
+      "emotion": "Neutral",
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "world": "Marta é a dona da Taverna Kestelwitz. Uma enchente fechou a estrada. Um forasteiro pede para dormir no salão. Há uma esteira perto da lareira. A mãe de Marta era Inês, a padeira. O pai era Gaspar, o carpinteiro que fez o balcão. Marta nasceu na vila, herdou a taverna da família e aprendeu a receber viajantes com Inês. Ela é reservada, prática e protetora com os hóspedes. A última enchente a ensinou a guardar provisões na despensa.",
+      "reply": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?",
+      "local_available": false,
+      "live_available": true,
+      "experiment": {
+        "profile": "expansao",
+        "generator": "Codex (sessão)",
+        "initial_trust": 0.5
+      },
+      "qwen_available": true
+    },
+    "state": {
+      "node": "inicio/presente",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+      },
+      "trust": 0.64,
+      "emotion": "Trust",
+      "emotion_vector": [
+        0.0,
+        -0.11000000000000001,
+        0.0,
+        0.14500000000000002
+      ],
+      "outcome": null,
+      "bread": false,
+      "router": "léxico",
+      "intent": "presente",
+      "mode": "live",
+      "action": "valuable_gift",
+      "reply": "Obrigado, vou ver se tem um pão.",
+      "source": "llm_ao_vivo",
+      "posture": "[Aceita o presente com as duas mãos e inclina a cabeça.]",
+      "cultural_factor": 0.6204836822995429,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "model": "qwen-0.5b",
+      "usage": {
+        "prompt_tokens": 383,
+        "completion_tokens": 18,
+        "total_tokens": 401
+      },
+      "attempts": 1,
+      "latency_ms": 1671,
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.566,
+        "generation_ms": 1671,
+        "total_ms": 1671.172,
+        "classification_calls": 0,
+        "generation_calls": 1,
+        "classification_usage": {},
+        "generation_usage": {
+          "prompt_tokens": 383,
+          "completion_tokens": 18,
+          "total_tokens": 401
+        }
+      },
+      "classification": null
+    },
+    "http_ms": 1673.0014650020166
+  },
+  {
+    "scenario": "presente",
+    "mode": "live",
+    "turn": 2,
+    "text": "Posso dormir no salão perto do fogo?",
+    "before": {
+      "node": "inicio/presente",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+      },
+      "trust": 0.64,
+      "emotion": "Trust",
+      "emotion_vector": [
+        0.0,
+        -0.11000000000000001,
+        0.0,
+        0.14500000000000002
+      ],
+      "outcome": null,
+      "bread": false,
+      "router": "léxico",
+      "intent": "presente",
+      "mode": "live",
+      "action": "valuable_gift",
+      "reply": "Obrigado, vou ver se tem um pão.",
+      "source": "llm_ao_vivo",
+      "posture": "[Aceita o presente com as duas mãos e inclina a cabeça.]",
+      "cultural_factor": 0.6204836822995429,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "model": "qwen-0.5b",
+      "usage": {
+        "prompt_tokens": 383,
+        "completion_tokens": 18,
+        "total_tokens": 401
+      },
+      "attempts": 1,
+      "latency_ms": 1671,
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.566,
+        "generation_ms": 1671,
+        "total_ms": 1671.172,
+        "classification_calls": 0,
+        "generation_calls": 1,
+        "classification_usage": {},
+        "generation_usage": {
+          "prompt_tokens": 383,
+          "completion_tokens": 18,
+          "total_tokens": 401
+        }
+      },
+      "classification": null
+    },
+    "state": {
+      "node": "inicio/presente/pedido",
+      "choices": {},
+      "trust": 0.78,
+      "emotion": "Trust",
+      "emotion_vector": [
+        0.0,
+        -0.052000000000000005,
+        0.0,
+        0.14500000000000002
+      ],
+      "outcome": "acolheu",
+      "bread": false,
+      "router": "léxico",
+      "intent": "pedido",
+      "mode": "live",
+      "action": "polite_talk",
+      "reply": "Meu pai fez o banco para que gente molhada pudesse sentar. Pode dormir no salão também; deixo uma esteira ao lado dele.",
+      "source": "fallback_arvore",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta deixa você passar a noite na taverna e estende uma esteira perto da lareira.",
+      "model": "qwen-0.5b",
+      "usage": {
+        "prompt_tokens": 873,
+        "completion_tokens": 33,
+        "total_tokens": 906
+      },
+      "attempts": 2,
+      "fallback_reason": "a fala não comunica a hospedagem concedida",
+      "latency_ms": 3885,
+      "previous": {
+        "node": "inicio/presente",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+        },
+        "trust": 0.64,
+        "emotion": "Trust",
+        "emotion_vector": [
+          0.0,
+          -0.11000000000000001,
+          0.0,
+          0.14500000000000002
+        ],
+        "outcome": null,
+        "bread": false
+      },
+      "telemetry": {
+        "classification_ms": 0.311,
+        "generation_ms": 3885,
+        "total_ms": 3885.421,
+        "classification_calls": 0,
+        "generation_calls": 2,
+        "classification_usage": {},
+        "generation_usage": {
+          "prompt_tokens": 873,
+          "completion_tokens": 33,
+          "total_tokens": 906
+        }
+      },
+      "classification": null
+    },
+    "http_ms": 3887.500787997851
+  },
+  {
+    "scenario": "presente",
+    "mode": "tree",
+    "turn": 1,
+    "text": "Trouxe um pão para você.",
+    "before": {
+      "node": "inicio",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+        "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+        "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+        "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+        "pressao": "Que taverneira inútil, responda de uma vez!",
+        "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+      },
+      "trust": 0.5,
+      "emotion": "Neutral",
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "world": "Marta é a dona da Taverna Kestelwitz. Uma enchente fechou a estrada. Um forasteiro pede para dormir no salão. Há uma esteira perto da lareira. A mãe de Marta era Inês, a padeira. O pai era Gaspar, o carpinteiro que fez o balcão. Marta nasceu na vila, herdou a taverna da família e aprendeu a receber viajantes com Inês. Ela é reservada, prática e protetora com os hóspedes. A última enchente a ensinou a guardar provisões na despensa.",
+      "reply": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?",
+      "local_available": false,
+      "live_available": true,
+      "experiment": {
+        "profile": "expansao",
+        "generator": "Codex (sessão)",
+        "initial_trust": 0.5
+      },
+      "qwen_available": true
+    },
+    "state": {
+      "node": "inicio/presente",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+      },
+      "trust": 0.64,
+      "emotion": "Trust",
+      "emotion_vector": [
+        0.0,
+        -0.11000000000000001,
+        0.0,
+        0.14500000000000002
+      ],
+      "outcome": null,
+      "bread": false,
+      "router": "léxico",
+      "intent": "presente",
+      "mode": "tree",
+      "action": "valuable_gift",
+      "reply": "É pão de verdade, e seco. Minha mãe teria mandado pôr na mesa para todos; vou fazer como ela fazia.",
+      "source": "codex_offline",
+      "posture": "[Aceita o presente com as duas mãos e inclina a cabeça.]",
+      "cultural_factor": 0.6204836822995429,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.461,
+        "generation_ms": 0,
+        "total_ms": 0.485,
+        "classification_calls": 0,
+        "generation_calls": 0,
+        "classification_usage": {},
+        "generation_usage": {}
+      },
+      "classification": null
+    },
+    "http_ms": 2.4610660038888454
+  },
+  {
+    "scenario": "presente",
+    "mode": "tree",
+    "turn": 2,
+    "text": "Posso dormir no salão perto do fogo?",
+    "before": {
+      "node": "inicio/presente",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+      },
+      "trust": 0.64,
+      "emotion": "Trust",
+      "emotion_vector": [
+        0.0,
+        -0.11000000000000001,
+        0.0,
+        0.14500000000000002
+      ],
+      "outcome": null,
+      "bread": false,
+      "router": "léxico",
+      "intent": "presente",
+      "mode": "tree",
+      "action": "valuable_gift",
+      "reply": "É pão de verdade, e seco. Minha mãe teria mandado pôr na mesa para todos; vou fazer como ela fazia.",
+      "source": "codex_offline",
+      "posture": "[Aceita o presente com as duas mãos e inclina a cabeça.]",
+      "cultural_factor": 0.6204836822995429,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 0.461,
+        "generation_ms": 0,
+        "total_ms": 0.485,
+        "classification_calls": 0,
+        "generation_calls": 0,
+        "classification_usage": {},
+        "generation_usage": {}
+      },
+      "classification": null
+    },
+    "state": {
+      "node": "inicio/presente/pedido",
+      "choices": {},
+      "trust": 0.78,
+      "emotion": "Trust",
+      "emotion_vector": [
+        0.0,
+        -0.052000000000000005,
+        0.0,
+        0.14500000000000002
+      ],
+      "outcome": "acolheu",
+      "bread": false,
+      "router": "léxico",
+      "intent": "pedido",
+      "mode": "tree",
+      "action": "polite_talk",
+      "reply": "Meu pai fez o banco para que gente molhada pudesse sentar. Pode dormir no salão também; deixo uma esteira ao lado dele.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta deixa você passar a noite na taverna e estende uma esteira perto da lareira.",
+      "previous": {
+        "node": "inicio/presente",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+        },
+        "trust": 0.64,
+        "emotion": "Trust",
+        "emotion_vector": [
+          0.0,
+          -0.11000000000000001,
+          0.0,
+          0.14500000000000002
+        ],
+        "outcome": null,
+        "bread": false
+      },
+      "telemetry": {
+        "classification_ms": 0.242,
+        "generation_ms": 0,
+        "total_ms": 0.264,
+        "classification_calls": 0,
+        "generation_calls": 0,
+        "classification_usage": {},
+        "generation_usage": {}
+      },
+      "classification": null
+    },
+    "http_ms": 2.4885660022846423
+  },
+  {
+    "scenario": "presente",
+    "mode": "qwen",
+    "turn": 1,
+    "text": "Trouxe um pão para você.",
+    "before": {
+      "node": "inicio",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+        "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+        "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+        "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+        "pressao": "Que taverneira inútil, responda de uma vez!",
+        "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+      },
+      "trust": 0.5,
+      "emotion": "Neutral",
+      "emotion_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "world": "Marta é a dona da Taverna Kestelwitz. Uma enchente fechou a estrada. Um forasteiro pede para dormir no salão. Há uma esteira perto da lareira. A mãe de Marta era Inês, a padeira. O pai era Gaspar, o carpinteiro que fez o balcão. Marta nasceu na vila, herdou a taverna da família e aprendeu a receber viajantes com Inês. Ela é reservada, prática e protetora com os hóspedes. A última enchente a ensinou a guardar provisões na despensa.",
+      "reply": "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?",
+      "local_available": false,
+      "live_available": true,
+      "experiment": {
+        "profile": "expansao",
+        "generator": "Codex (sessão)",
+        "initial_trust": 0.5
+      },
+      "qwen_available": true
+    },
+    "state": {
+      "node": "inicio/ajuda",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+      },
+      "trust": 0.64,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "qwen",
+      "intent": "ajuda",
+      "mode": "qwen",
+      "action": "polite_talk",
+      "reply": "Pode separar a madeira seca da molhada. A umidade já tomou metade do que eu trouxe.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 1026.067,
+        "generation_ms": 0,
+        "total_ms": 1026.099,
+        "classification_calls": 1,
+        "generation_calls": 0,
+        "classification_usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 408,
+          "total_tokens": 418,
+          "prompt_tokens_details": {
+            "cached_tokens": 367
+          }
+        },
+        "generation_usage": {}
+      },
+      "classification": {
+        "intent": "ajuda",
+        "raw": "{\"intent\": \"ajuda\"}",
+        "usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 408,
+          "total_tokens": 418,
+          "prompt_tokens_details": {
+            "cached_tokens": 367
+          }
+        },
+        "error": null,
+        "ms": 1026.051
+      }
+    },
+    "http_ms": 1028.6790929967538
+  },
+  {
+    "scenario": "presente",
+    "mode": "qwen",
+    "turn": 2,
+    "text": "Posso dormir no salão perto do fogo?",
+    "before": {
+      "node": "inicio/ajuda",
+      "choices": {
+        "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+      },
+      "trust": 0.64,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.05800000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "qwen",
+      "intent": "ajuda",
+      "mode": "qwen",
+      "action": "polite_talk",
+      "reply": "Pode separar a madeira seca da molhada. A umidade já tomou metade do que eu trouxe.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+      "previous": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?",
+          "ajuda": "Posso ajudar a secar a lenha perto do fogo, se a senhora quiser.",
+          "presente": "Guarde este pão para a casa; eu trouxe o bastante para repartir.",
+          "desculpa": "Me perdoe por ter feito da minha pressa um problema seu.",
+          "pressao": "Que taverneira inútil, responda de uma vez!",
+          "ameaca": "Eu vim roubar o que a senhora guarda atrás do balcão."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 1026.067,
+        "generation_ms": 0,
+        "total_ms": 1026.099,
+        "classification_calls": 1,
+        "generation_calls": 0,
+        "classification_usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 408,
+          "total_tokens": 418,
+          "prompt_tokens_details": {
+            "cached_tokens": 367
+          }
+        },
+        "generation_usage": {}
+      },
+      "classification": {
+        "intent": "ajuda",
+        "raw": "{\"intent\": \"ajuda\"}",
+        "usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 408,
+          "total_tokens": 418,
+          "prompt_tokens_details": {
+            "cached_tokens": 367
+          }
+        },
+        "error": null,
+        "ms": 1026.051
+      }
+    },
+    "state": {
+      "node": "inicio/ajuda/pedido",
+      "choices": {},
+      "trust": 0.78,
+      "emotion": "Joy",
+      "emotion_vector": [
+        0.0,
+        0.11600000000000002,
+        0.0,
+        0.0
+      ],
+      "outcome": "acolheu",
+      "bread": true,
+      "router": "qwen",
+      "intent": "pedido",
+      "mode": "qwen",
+      "action": "polite_talk",
+      "reply": "Quem se dispõe a cuidar do fogo merece um canto seco. Pode passar a noite perto da lareira.",
+      "source": "codex_offline",
+      "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+      "cultural_factor": 0.7483314773547882,
+      "narrative": "Marta deixa você passar a noite na taverna e estende uma esteira perto da lareira.",
+      "previous": {
+        "node": "inicio/ajuda",
+        "choices": {
+          "pedido": "Por favor, posso dormir junto à lareira até amanhecer?"
+        },
+        "trust": 0.64,
+        "emotion": "Joy",
+        "emotion_vector": [
+          0.0,
+          0.05800000000000001,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true
+      },
+      "telemetry": {
+        "classification_ms": 1425.022,
+        "generation_ms": 0,
+        "total_ms": 1425.047,
+        "classification_calls": 1,
+        "generation_calls": 0,
+        "classification_usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 238,
+          "total_tokens": 248,
+          "prompt_tokens_details": {
+            "cached_tokens": 154
+          }
+        },
+        "generation_usage": {}
+      },
+      "classification": {
+        "intent": "pedido",
+        "raw": "{\"intent\": \"pedido\"}",
+        "usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 238,
+          "total_tokens": 248,
+          "prompt_tokens_details": {
+            "cached_tokens": 154
+          }
+        },
+        "error": null,
+        "ms": 1425.01
+      }
+    },
+    "http_ms": 1427.6421169997775
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "origin": "Codex na sessão",
+  "api_calls": null,
+  "tokens": null,
+  "monetary_cost": null,
+  "nodes": {
+    "pareado-50": 13,
+    "pareado-80": 10,
+    "expansao": 20,
+    "controle": 3,
+    "cultura": 3,
+    "ocean": 3
+  },
+  "counts": {
+    "pareado-50:codex_offline": 12,
+    "pareado-80:codex_offline": 8,
+    "expansao:codex_offline": 19,
+    "controle:codex_offline": 2,
+    "cultura:codex_offline": 2,
+    "ocean:codex_offline": 2,
+    "pareado-80:escrito": 1
+  }
+}
