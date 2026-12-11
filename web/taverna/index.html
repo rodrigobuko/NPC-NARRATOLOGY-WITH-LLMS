@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taverna Kestelwitz</title>
+<link rel="stylesheet" href="./taverna.css">
+</head>
+<body>
+<header class="site">
+  <a href="./" class="brand"><span aria-hidden="true">✦</span> Taverna Kestelwitz</a>
+  <a href="/">Bancada de pesquisa ↗</a>
+</header>
+<main>
+  <section class="world" aria-label="Taverna em 3D">
+    <div id="stage"></div>
+    <div class="quest">
+      <span class="label">A estrada inundada</span>
+      <h1>A chave do celeiro</h1>
+      <p id="objective">Fale com Marta e consiga abrigo para esta noite.</p>
+    </div>
+    <div id="marker" aria-hidden="true">◆ Marta</div>
+    <div id="door-marker" hidden aria-hidden="true">◆ Celeiro</div>
+    <div class="scene-bottom">
+      <p id="scene-help" role="status">Clique no chão ou use WASD para andar.</p>
+      <div class="scene-actions">
+        <button type="button" id="approach">Ir até Marta</button>
+        <button type="button" id="shelter" hidden>Ir ao celeiro</button>
+      </div>
+    </div>
+  </section>
+  <section class="conversation" aria-label="Conversa com Marta">
+    <header class="npc">
+      <div class="portrait" aria-hidden="true">M</div>
+      <div><h2>Marta</h2><span class="label">Dona da taverna</span></div>
+      <button id="restart" type="button" aria-label="Reiniciar partida" title="Reiniciar partida">↻</button>
+    </header>
+    <label class="mode">Modo de diálogo
+      <select id="mode">
+        <option value="tree">Árvore pré-compilada</option>
+        <option value="live">LLM ao vivo</option>
+      </select>
+      <small id="mode-status"></small>
+    </label>
+    <div class="relationship">
+      <div><span>Confiança</span><strong id="trust-value">—</strong></div>
+      <progress id="trust" max="100" value="0" aria-label="Confiança"></progress>
+      <small id="inventory">Na bolsa · 1 pão</small>
+    </div>
+    <div id="transcript" role="log" aria-live="polite"></div>
+    <div class="turn">
+      <div id="choices" aria-label="Falas sugeridas"></div>
+      <form id="dialogue">
+        <label class="sr-only" for="utterance">Sua fala</label>
+        <input id="utterance" maxlength="240" placeholder="O que você diz?" autocomplete="off" disabled required>
+        <button type="submit" aria-label="Enviar fala" disabled>➜</button>
+      </form>
+      <p id="feedback" role="status"></p>
+      <details>
+        <summary>Dados da interação</summary>
+        <label><input id="local" type="checkbox" disabled> Classificar com Ollama</label>
+        <div id="local-status"></div>
+        <pre id="evidence"></pre>
+        <button type="button" id="download" disabled>Exportar partida</button>
+      </details>
+    </div>
+  </section>
+</main>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

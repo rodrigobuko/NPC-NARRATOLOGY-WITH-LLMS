@@ -1,0 +1,142 @@
+from fastapi.testclient import TestClient
+
+from npc_graph.api import create_app
+from npc_graph.tavern import CHOICES, compile_tree, route
+
+
+def test_tree_preserves_parent_history_and_reaches_both_endings():
+    tree = compile_tree()
+    nodes = tree["nodes"]
+    outcomes = {node["outcome"] for node in nodes.values()}
+    assert outcomes == {None, "emprestou", "recusou"}
+    for node_id, node in nodes.items():
+        for intent, edge in node["edges"].items():
+            child = nodes[edge["next"]]["state"]
+            parent = node["state"]
+            assert edge["next"] == f"{node_id}/{intent}"
+            assert child["messages"][:-2] == parent["messages"]
+            assert child["messages"][-2]["content"] == edge["utterance"]
+            assert child["cultural_dimensions"] == parent["cultural_dimensions"]
+            assert child["ocean_personality"] == parent["ocean_personality"]
+            assert 0 <= child["tLvl"] <= 1
+            assert all(-1 <= component <= 1 for component in child["emotion_vector"])
+        if node["outcome"]:
+            assert not node["edges"]
+        if "presente" in node_id.split("/"):
+            assert "presente" not in node["edges"]
+
+
+def test_tavern_api_routing_replays_without_a_live_dialogue_model(monkeypatch, tmp_path):
+    monkeypatch.setenv("NPC_TAVERN_TREE", str(tmp_path / "missing.json"))
+    client = TestClient(create_app(use_llm=False))
+    start = client.get("/api/taverna").json()
+    assert client.get("/taverna/").status_code == 200
+
+    def play(node, text, intent=None):
+        return client.post("/api/taverna", json={"node": node, "text": text, "intent": intent})
+
+    ambiguous = play(start["node"], "Amanhã fará sol?").json()
+    assert ambiguous["node"] == start["node"]
+    assert ambiguous["intent"] is None
+    assert ambiguous["source"] == "arvore_contextual"
+    assert "chuva" in ambiguous["reply"]
+
+    gift = play(start["node"], CHOICES["presente"].examples[0]).json()
+    assert gift["trust"] > start["trust"]
+    assert not gift["bread"]
+    assert play(gift["node"], CHOICES["presente"].examples[0], "presente").status_code == 422
+
+    request = play(gift["node"], gift["choices"]["pedido"], "pedido").json()
+    assert request["outcome"] == "emprestou"
+    assert request["source"] == "escrito"
+    assert play(request["node"], "Obrigado!").status_code == 409
+
+
+def test_generation_stores_synthetic_text_and_ollama_selects_only_existing_edges(monkeypatch):
+    class FakeGenerator:
+        def invoke(self, messages):
+            assert "Estado calculado" in messages[0].content
+            return '{"examples":["Uma nova fala","Outra variante","Uma terceira"],"reply":"Uma reação de Marta."}'
+
+    tree = compile_tree(depth=1, llm=FakeGenerator())
+    edges = tree["nodes"][tree["root"]]["edges"]
+    assert tree["generation_failures"] == 0
+    assert edges["pedido"]["source"] == "llm"
+    assert edges["pedido"]["utterance"] == "Uma nova fala"
+    assert tree["nodes"][edges["pedido"]["next"]]["state"]["messages"][-1]["content"] == "Uma reação de Marta."
+
+    class FakeResponse:
+        content = '{"intent":"pedido"}'
+
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"message": {"content": self.content}}
+
+    response = FakeResponse()
+    monkeypatch.setattr("npc_graph.tavern.httpx.post", lambda *args, **kwargs: response)
+    assert route("Uma fala nova", edges, "modelo") == ("pedido", "ollama")
+    response.content = '{"intent":"inventada"}'
+    selected, source = route(CHOICES["presente"].examples[0], edges, "modelo")
+    assert selected == "presente"
+    assert source.startswith("léxico")
+
+
+def test_live_mode_generates_only_the_reply(monkeypatch, tmp_path):
+    monkeypatch.setenv("NPC_TAVERN_TREE", str(tmp_path / "missing.json"))
+    monkeypatch.setenv("NPC_TAVERN_LIVE_MODEL", "modelo-teste")
+    monkeypatch.setenv("NPC_TAVERN_LIVE_URL", "http://127.0.0.1:8089")
+
+    class Response:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {
+                "choices": [{"message": {"content": '{"reply":"Obrigada pelo pão."}'}}],
+                "usage": {"prompt_tokens": 123, "completion_tokens": 12},
+            }
+
+    called = []
+
+    def post(url, **kwargs):
+        called.append(" ".join(message["content"] for message in kwargs["json"]["messages"]))
+        assert url.endswith("/v1/chat/completions")
+        return Response()
+
+    monkeypatch.setattr("npc_graph.tavern_api.httpx.post", post)
+    client = TestClient(create_app(use_llm=False))
+    start = client.get("/api/taverna").json()
+    assert start["live_available"]
+    payload = {"node": start["node"], "text": start["choices"]["presente"], "intent": "presente",
+               "history": ["Fala anterior de Marta"]}
+    tree = client.post("/api/taverna", json=payload).json()
+    assert not called
+    live = client.post("/api/taverna", json={**payload, "mode": "live"}).json()
+    assert len(called) == 1 and "Fala anterior de Marta" in called[0]
+    assert live["source"] == "llm_ao_vivo"
+    assert live["reply"] == "Obrigada pelo pão."
+    assert live["usage"]["completion_tokens"] == 12
+    for key in ("node", "trust", "emotion", "outcome", "bread"):
+        assert live[key] == tree[key]
+    free = client.post("/api/taverna", json={
+        "node": start["node"], "text": "Quanto custa a cerveja?", "mode": "live",
+    }).json()
+    assert len(called) == 2
+    assert free["source"] == "llm_ao_vivo"
+    assert free["node"] == start["node"]
+    assert free["trust"] == start["trust"]
+
+    threat = client.post("/api/taverna", json={"node": start["node"], "text": "eu vim te roubar"}).json()
+    assert threat["intent"] == "ameaca"
+    assert threat["action"] == "threaten"
+    assert threat["trust"] < start["trust"]
+    family_payload = {"node": threat["node"], "text": "me conte quem sao os seus pais?"}
+    family = client.post("/api/taverna", json=family_payload).json()
+    assert family["topic"] == "família"
+    assert "Inês" in family["reply"] and "Gaspar" in family["reply"]
+    assert family["node"] == threat["node"]
+    invalid_live = client.post("/api/taverna", json={**family_payload, "mode": "live"}).json()
+    assert invalid_live["source"] == "fallback_arvore"
+    assert invalid_live["reply"] == family["reply"]

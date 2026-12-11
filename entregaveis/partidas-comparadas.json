@@ -1,0 +1,184 @@
+[
+  {
+    "input": {
+      "mode": "tree",
+      "text": "eu vim te roubar",
+      "node": "inicio",
+      "history": [
+        "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?",
+        "eu vim te roubar",
+        "Eu ouvi a ameaça. Afaste-se do balcão e mantenha as mãos onde eu possa ver.",
+        "me conte quem sao os seus pais?",
+        "Minha mãe era Inês e meu pai era Gaspar. Se veio ameaçar alguém, deixe a minha família fora disso."
+      ]
+    },
+    "result": {
+      "node": "inicio/ameaca",
+      "choices": {
+        "pedido": "Pode me emprestar a chave do celeiro?",
+        "ajuda": "Posso ajudar a secar a lenha.",
+        "presente": "Trouxe um pão para você.",
+        "desculpa": "Perdoe minha grosseria.",
+        "pressao": "Deixe de enrolar e me dê logo a chave.",
+        "ameaca": "Eu vim te roubar."
+      },
+      "trust": 0.36,
+      "emotion": "Anger",
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.11000000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "léxico",
+      "intent": "ameaca",
+      "mode": "tree",
+      "action": "threaten",
+      "reply": "Eu ouvi a ameaça. Afaste-se do balcão e mantenha as mãos onde eu possa ver.",
+      "source": "escrito",
+      "posture": "[Recua em alerta, postura defensiva, sem sorrir.]",
+      "cultural_factor": 0.674536878161602,
+      "narrative": "Marta ainda está com a chave do celeiro."
+    }
+  },
+  {
+    "input": {
+      "mode": "tree",
+      "text": "me conte quem sao os seus pais?",
+      "node": "inicio/ameaca",
+      "history": [
+        "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?",
+        "eu vim te roubar",
+        "Eu ouvi a ameaça. Afaste-se do balcão e mantenha as mãos onde eu possa ver.",
+        "me conte quem sao os seus pais?",
+        "Minha mãe era Inês e meu pai era Gaspar. Se veio ameaçar alguém, deixe a minha família fora disso."
+      ]
+    },
+    "result": {
+      "node": "inicio/ameaca",
+      "choices": {
+        "pedido": "Pode me emprestar a chave do celeiro?",
+        "ajuda": "Posso ajudar a secar a lenha.",
+        "presente": "Trouxe um pão para você.",
+        "desculpa": "Perdoe minha grosseria.",
+        "pressao": "Deixe de enrolar e me dê logo a chave.",
+        "ameaca": "Eu vim te roubar."
+      },
+      "trust": 0.36,
+      "emotion": "Anger",
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.11000000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "biografia",
+      "intent": null,
+      "mode": "tree",
+      "reply": "Minha mãe era Inês e meu pai era Gaspar. Se veio ameaçar alguém, deixe a minha família fora disso.",
+      "topic": "família",
+      "source": "arvore_contextual"
+    }
+  },
+  {
+    "input": {
+      "mode": "live",
+      "text": "eu vim te roubar",
+      "node": "inicio",
+      "history": [
+        "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?",
+        "eu vim te roubar",
+        "Eu ouvi a ameaça. Afaste-se do balcão e mantenha as mãos onde eu possa ver.",
+        "me conte quem sao os seus pais?",
+        "Minha mãe era Inês e meu pai era Gaspar. Gaspar era o carpinteiro que fez o balcão."
+      ]
+    },
+    "result": {
+      "node": "inicio/ameaca",
+      "choices": {
+        "pedido": "Pode me emprestar a chave do celeiro?",
+        "ajuda": "Posso ajudar a secar a lenha.",
+        "presente": "Trouxe um pão para você.",
+        "desculpa": "Perdoe minha grosseria.",
+        "pressao": "Deixe de enrolar e me dê logo a chave.",
+        "ameaca": "Eu vim te roubar."
+      },
+      "trust": 0.36,
+      "emotion": "Anger",
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.11000000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "léxico",
+      "intent": "ameaca",
+      "mode": "live",
+      "action": "threaten",
+      "reply": "Eu ouvi a ameaça. Afaste-se do balcão e mantenha as mãos onde eu possa ver.",
+      "source": "fallback_arvore",
+      "posture": "[Recua em alerta, postura defensiva, sem sorrir.]",
+      "cultural_factor": 0.674536878161602,
+      "narrative": "Marta ainda está com a chave do celeiro.",
+      "model": "qwen2.5-0.5b-instruct",
+      "latency_ms": 4064
+    }
+  },
+  {
+    "input": {
+      "mode": "live",
+      "text": "me conte quem sao os seus pais?",
+      "node": "inicio/ameaca",
+      "history": [
+        "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?",
+        "eu vim te roubar",
+        "Eu ouvi a ameaça. Afaste-se do balcão e mantenha as mãos onde eu possa ver.",
+        "me conte quem sao os seus pais?",
+        "Minha mãe era Inês e meu pai era Gaspar. Gaspar era o carpinteiro que fez o balcão."
+      ]
+    },
+    "result": {
+      "node": "inicio/ameaca",
+      "choices": {
+        "pedido": "Pode me emprestar a chave do celeiro?",
+        "ajuda": "Posso ajudar a secar a lenha.",
+        "presente": "Trouxe um pão para você.",
+        "desculpa": "Perdoe minha grosseria.",
+        "pressao": "Deixe de enrolar e me dê logo a chave.",
+        "ameaca": "Eu vim te roubar."
+      },
+      "trust": 0.36,
+      "emotion": "Anger",
+      "emotion_vector": [
+        -0.015000000000000003,
+        -0.11000000000000001,
+        0.0,
+        0.0
+      ],
+      "outcome": null,
+      "bread": true,
+      "router": "biografia",
+      "intent": null,
+      "mode": "live",
+      "reply": "Minha mãe era Inês e meu pai era Gaspar. Gaspar era o carpinteiro que fez o balcão.",
+      "topic": "família",
+      "source": "llm_ao_vivo",
+      "model": "qwen2.5-0.5b-instruct",
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 463,
+        "total_tokens": 498,
+        "prompt_tokens_details": {
+          "cached_tokens": 313
+        }
+      },
+      "latency_ms": 1926
+    }
+  }
+]

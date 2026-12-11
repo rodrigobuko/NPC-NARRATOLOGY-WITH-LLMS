@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 *.pyc
 data/*.jsonl
+/data/tavern_tree*.json
 !data/conversation_study.jsonl
 !data/random_dialogue_study.jsonl
 !data/self_test_results.jsonl
@@ -10,3 +11,6 @@ data/*.jsonl
 .env
 .env.*
 !.env.example
+
+/entregaveis/Taverna-do-Freixo-kit-para-slides.zip
+/entregaveis/*-privado.zip

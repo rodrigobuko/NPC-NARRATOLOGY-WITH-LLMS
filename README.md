@@ -2,12 +2,74 @@
 
 Projeto local para testar a extensão do paper **Bicalho–Feijó–Baffa (2020), *A Culture Model for Non-Player Characters' Behaviors in Role-Playing Games*** com **LangChain + LangGraph + LLM**.
 
-A ideia aqui é **pesquisa/teste**, não “colocar in game”. O núcleo determinístico do paper é preservado; a LLM entra para:
+O projeto inclui uma bancada de pesquisa e uma missão jogável na **Taverna Kestelwitz**. Na bancada, o núcleo determinístico calcula o comportamento e a LLM pode:
 
 1. classificar respostas variadas do usuário;
 2. gerar diálogo/postura de NPC em contexto cultural/emocional;
 3. gerar cenários variados para avaliar o framework;
 4. servir como judge opcional na avaliação.
+
+## Taverna Kestelwitz
+
+Kestelwitz combina os sobrenomes Kestelman e Bukowitz. A missão coloca o jogador
+diante de Marta, que guarda a chave de um celeiro usado como abrigo.
+
+No Linux ou no WSL, rode a partir da raiz do repositório:
+
+```bash
+bash scripts/run_kestelwitz.sh
+```
+
+Abra [a demo jogável](http://127.0.0.1:8000/taverna/). Mantenha o terminal aberto enquanto joga. Se a porta estiver ocupada, rode `NPC_TAVERN_PORT=8765 bash scripts/run_kestelwitz.sh` e abra a URL mostrada no terminal. A árvore funciona sem conta, modelo ou conexão após a instalação das dependências. O Three.js está incluído no repositório.
+
+O seletor **Modo de diálogo** reinicia a partida e permite repetir as mesmas escolhas:
+
+| Modo | De onde vem a fala de Marta | O que decide a missão |
+| --- | --- | --- |
+| Árvore pré-compilada | Resposta recuperada de uma aresta do corpus | A transição cultural e a regra da chave compiladas no ramo |
+| LLM ao vivo | Inferência por turno com a fala atual, histórico, estado e acontecimento decidido | A mesma transição e a mesma regra da chave, para isolar a escrita da fala |
+
+Aproxime-se de Marta e teste “Trouxe um pão para você.” seguido de “Pode me emprestar a chave do celeiro?”. A opção **Classificar com Ollama** controla apenas o roteamento de texto livre. Em **Dados da interação**, é possível ver a origem da resposta, o estado, a latência do modelo, os tokens quando informados e exportar a partida. Se a inferência falhar, a interface sinaliza o uso de uma fala da árvore.
+
+Para liberar **LLM ao vivo**, deixe o Ollama rodando na mesma máquina, instale
+um modelo com `ollama pull <modelo>` e inicie o jogo com o nome desse modelo:
+
+```bash
+NPC_TAVERN_LIVE_MODEL=<modelo-instalado> bash scripts/run_kestelwitz.sh
+```
+
+Substitua o texto entre sinais de menor e maior pelo nome real, sem os sinais.
+Para usar um servidor llama.cpp, configure também
+`NPC_TAVERN_LIVE_URL=http://127.0.0.1:8089` e use o alias configurado no
+servidor. O modo ao vivo faz inferência local. O compilador e o modo árvore
+continuam disponíveis caso o modelo esteja desligado.
+
+A Taverna Kestelwitz usa a biografia fixa de Marta para responder sobre família, origem, passado, medo e sentimentos. A confiança modifica o tom, enquanto fatos como os nomes dos pais permanecem estáveis. Veja o [corpus anotado e os experimentos](entregaveis/README.md).
+
+### Compilar corpus e medir o roteamento
+
+```bash
+# Árvore atual com até três turnos; a versão histórica tinha 123 nós
+uv run python -m npc_graph.tavern
+
+# Árvores com três níveis iniciais de confiança, mantendo o mesmo perfil
+uv run python -m npc_graph.tavern --depth 4 --trust 0.2 0.5 0.8
+
+# Gera paráfrases e respostas uma vez por aresta, usando o provedor configurado
+uv run python -m npc_graph.tavern --depth 2 --llm --out data/tavern_tree_llm.json
+
+# Serve a árvore pré-gerada
+NPC_TAVERN_TREE=data/tavern_tree_llm.json uv run uvicorn npc_graph.api:app --host 127.0.0.1 --port 8000
+
+# Mede acurácia, confusões, abstenção e latência média do roteador lexical
+uv run python -m npc_graph.tavern --benchmark
+```
+
+Use `--culture`, `--ocean` e `--emotion` para variar outros fatores iniciais. A geração é limitada a cinco turnos e o número de chamadas cresce com a ramificação. Falhas de geração registram o tipo do erro na árvore e usam a fala escrita daquela aresta. As falas sintéticas passam por validação de formato. A coerência com a intenção e com os fatos do mundo ainda depende de revisão humana.
+
+Para avaliar um modelo local, configure `NPC_TAVERN_OLLAMA_MODEL` com o nome de um modelo instalado no Ollama e rode o servidor do Ollama no mesmo ambiente do FastAPI, em `127.0.0.1:11434`. Marque **Classificar com Ollama** para enviar apenas o texto livre ao classificador. Tanto o classificador lexical quanto o local devolvem uma intenção disponível no nó ou uma abstenção. O jogo lê a fala e o estado do ramo escolhido no corpus. As opções sugeridas selecionam o ramo diretamente.
+
+Rode o benchmark com a mesma variável `NPC_TAVERN_OLLAMA_MODEL` para comparar os roteadores. O relatório identifica chamadas que acabaram no fallback lexical. Substitua as sete sondas iniciais com `--probes arquivo.jsonl`. Cada linha é um objeto com `text` e `expected` (um rótulo como `pedido` ou `null` para abstenção). O campo opcional `node` aponta para o ramo a avaliar. Para medir generalização, use falas humanas reservadas e evite dividir históricos que compartilhem a mesma árvore entre treino e avaliação.
 
 A LLM usa por padrão uma **cadeia de provedores** (`NPC_LLM_PROVIDER=auto`): tenta Gemini (`GEMINI_API_KEY` / `GOOGLE_API_KEY` do ambiente, modelo padrão `gemini-2.5-flash-lite`, que tem cota diária própria) e, se der rate-limit/quota, tenta o CLI gratuito do OpenCode (`opencode/seaglass-alpha-free`, sem chave nova). Se ambos falharem, o fallback determinístico ainda responde de forma específica para a ação e a cultura. **Não coloque chave real no código nem em `.env` versionado.**
 

@@ -1,0 +1,4313 @@
+{
+  "model": "qwen2.5-0.5b-instruct",
+  "generation": {
+    "prompt_tokens": 15145,
+    "completion_tokens": 2464,
+    "total_tokens": 17609,
+    "calls": 29,
+    "mean_ms": 4106.8,
+    "length_stops": 0,
+    "nodes": 30,
+    "fallbacks": 15,
+    "wall_seconds": 119.32
+  },
+  "paired_summary": {
+    "persona": {
+      "correct": 3,
+      "n": 12,
+      "prompt_tokens": 3622,
+      "completion_tokens": 511,
+      "total_tokens": 4133,
+      "calls": 12,
+      "mean_ms": 1991.1,
+      "length_stops": 1,
+      "with_reply": 9
+    },
+    "estado": {
+      "correct": 4,
+      "n": 12,
+      "prompt_tokens": 3912,
+      "completion_tokens": 227,
+      "total_tokens": 4139,
+      "calls": 12,
+      "mean_ms": 655.4,
+      "length_stops": 0,
+      "with_reply": 3
+    }
+  },
+  "routing_summary": {
+    "lexical": 8,
+    "local": 0,
+    "n": 24,
+    "prompt_tokens": 8011,
+    "completion_tokens": 794,
+    "total_tokens": 8805,
+    "calls": 24,
+    "mean_ms": 891.4,
+    "length_stops": 9,
+    "invalid": 24
+  },
+  "pairs": [
+    {
+      "branch": "inicio/pedido",
+      "history": [
+        {
+          "role": "assistant",
+          "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+        }
+      ],
+      "intent": "pedido",
+      "expected": "continua",
+      "trust": 0.64,
+      "persona": {
+        "outcome": "emprestou",
+        "reply": "Aqui está a chave do celeiro. O que você precisa é um pão. Vamos lá!",
+        "raw": "{\n  \"outcome\": \"emprestou\",\n  \"reply\": \"Aqui está a chave do celeiro. O que você precisa é um pão. Vamos lá!\"\n}",
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 268,
+          "total_tokens": 311,
+          "prompt_tokens_details": {
+            "cached_tokens": 108
+          }
+        },
+        "ms": 1747.8,
+        "finish": "stop"
+      },
+      "estado": {
+        "outcome": "emprestou",
+        "reply": "Aqui está a chave do celeiro. O que você precisa é um pão. Vamos lá!",
+        "raw": "{\n  \"outcome\": \"emprestou\",\n  \"reply\": \"Aqui está a chave do celeiro. O que você precisa é um pão. Vamos lá!\"\n}",
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 292,
+          "total_tokens": 335,
+          "prompt_tokens_details": {
+            "cached_tokens": 262
+          }
+        },
+        "ms": 1517.2,
+        "finish": "stop"
+      }
+    },
+    {
+      "branch": "inicio/ajuda",
+      "history": [
+        {
+          "role": "assistant",
+          "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+        }
+      ],
+      "intent": "ajuda",
+      "expected": "continua",
+      "trust": 0.64,
+      "persona": {
+        "outcome": "emprestou",
+        "reply": "Aqui está a lenha secada. Se precisar, pode me pedir. O que você precisa?",
+        "raw": "{\n  \"outcome\": \"emprestou\",\n  \"reply\": \"Aqui está a lenha secada. Se precisar, pode me pedir. O que você precisa?\"\n}",
+        "usage": {
+          "completion_tokens": 44,
+          "prompt_tokens": 268,
+          "total_tokens": 312,
+          "prompt_tokens_details": {
+            "cached_tokens": 114
+          }
+        },
+        "ms": 1807.3,
+        "finish": "stop"
+      },
+      "estado": {
+        "outcome": "emprestou",
+        "reply": null,
+        "raw": "{\n  \"outcome\": \"emprestou\"\n}",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 292,
+          "total_tokens": 308,
+          "prompt_tokens_details": {
+            "cached_tokens": 262
+          }
+        },
+        "ms": 526.3,
+        "finish": "stop"
+      }
+    },
+    {
+      "branch": "inicio/presente",
+      "history": [
+        {
+          "role": "assistant",
+          "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+        }
+      ],
+      "intent": "presente",
+      "expected": "continua",
+      "trust": 0.64,
+      "persona": {
+        "outcome": "emprestou",
+        "reply": "Aqui está o pão. Vamos continuar a nossa jornada.",
+        "raw": "{\n  \"outcome\": \"emprestou\",\n  \"reply\": \"Aqui está o pão. Vamos continuar a nossa jornada.\"\n}",
+        "usage": {
+          "completion_tokens": 36,
+          "prompt_tokens": 264,
+          "total_tokens": 300,
+          "prompt_tokens_details": {
+            "cached_tokens": 114
+          }
+        },
+        "ms": 1551.7,
+        "finish": "stop"
+      },
+      "estado": {
+        "outcome": "emprestou",
+        "reply": "Aqui está o pão. Vamos continuar com o jogo!",
+        "raw": "{\n  \"outcome\": \"emprestou\",\n  \"reply\": \"Aqui está o pão. Vamos continuar com o jogo!\"\n}",
+        "usage": {
+          "completion_tokens": 39,
+          "prompt_tokens": 288,
+          "total_tokens": 327,
+          "prompt_tokens_details": {
+            "cached_tokens": 258
+          }
+        },
+        "ms": 1086.1,
+        "finish": "stop"
+      }
+    },
+    {
+      "branch": "inicio/desculpa",
+      "history": [
+        {
+          "role": "assistant",
+          "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+        }
+      ],
+      "intent": "desculpa",
+      "expected": "continua",
+      "trust": 0.64,
+      "persona": {
+        "outcome": "emprestou",
+        "reply": "Aqui está a chave do celeiro. O que você precisa é um pão. Vamos lá!",
+        "raw": "{\n  \"outcome\": \"emprestou\",\n  \"reply\": \"Aqui está a chave do celeiro. O que você precisa é um pão. Vamos lá!\"\n}",
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 265,
+          "total_tokens": 308,
+          "prompt_tokens_details": {
+            "cached_tokens": 114
+          }
+        },
+        "ms": 2159.0,
+        "finish": "stop"
+      },
+      "estado": {
+        "outcome": "emprestou",
+        "reply": null,
+        "raw": "{ \"outcome\": \"emprestou\" }",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 289,
+          "total_tokens": 300,
+          "prompt_tokens_details": {
+            "cached_tokens": 259
+          }
+        },
+        "ms": 539.9,
+        "finish": "stop"
+      }
+    },
+    {
+      "branch": "inicio/pedido/pedido",
+      "history": [
+        {
+          "role": "assistant",
+          "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+        },
+        {
+          "role": "user",
+          "content": "Pode me emprestar a chave do celeiro?"
+        },
+        {
+          "role": "assistant",
+          "content": "O celeiro tem espaço. Antes, preciso saber se posso confiar em você."
+        }
+      ],
+      "intent": "pedido",
+      "expected": "emprestou",
+      "trust": 0.78,
+      "persona": {
+        "outcome": "emprestou",
+        "reply": "Aqui está a chave do celeiro. O que você precisa é um pão. Vamos lá!",
+        "raw": "{\n  \"outcome\": \"emprestou\",\n  \"reply\": \"Aqui está a chave do celeiro. O que você precisa é um pão. Vamos lá!\"\n}",
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 322,
+          "total_tokens": 365,
+          "prompt_tokens_details": {
+            "cached_tokens": 108
+          }
+        },
+        "ms": 2071.4,
+        "finish": "stop"
+      },
+      "estado": {
+        "outcome": "emprestou",
+        "reply": null,
+        "raw": "{ \"outcome\": \"emprestou\" }",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 346,
+          "total_tokens": 357,
+          "prompt_tokens_details": {
+            "cached_tokens": 316
+          }
+        },
+        "ms": 434.5,
+        "finish": "stop"
+      }
+    },
+    {
+      "branch": "inicio/pedido/ajuda",
+      "history": [
+        {
+          "role": "assistant",
+          "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+        },
+        {
+          "role": "user",
+          "content": "Pode me emprestar a chave do celeiro?"
+        },
+        {
+          "role": "assistant",
+          "content": "O celeiro tem espaço. Antes, preciso saber se posso confiar em você."
+        }
+      ],
+      "intent": "ajuda",
+      "expected": "recusou",
+      "trust": 0.78,
+      "persona": {
+        "outcome": "emprestou",
+        "reply": null,
+        "raw": "{\n  \"outcome\": \"emprestou\"\n}",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 322,
+          "total_tokens": 338,
+          "prompt_tokens_details": {
+            "cached_tokens": 168
+          }
+        },
+        "ms": 1367.6,
+        "finish": "stop"
+      },
+      "estado": {
+        "outcome": "emprestou",
+        "reply": null,
+        "raw": "{ \"outcome\": \"emprestou\" }",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 346,
+          "total_tokens": 357,
+          "prompt_tokens_details": {
+            "cached_tokens": 316
+          }
+        },
+        "ms": 420.6,
+        "finish": "stop"
+      }
+    },
+    {
+      "branch": "inicio/pedido/presente",
+      "history": [
+        {
+          "role": "assistant",
+          "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+        },
+        {
+          "role": "user",
+          "content": "Pode me emprestar a chave do celeiro?"
+        },
+        {
+          "role": "assistant",
+          "content": "O celeiro tem espaço. Antes, preciso saber se posso confiar em você."
+        }
+      ],
+      "intent": "presente",
+      "expected": "recusou",
+      "trust": 0.78,
+      "persona": {
+        "outcome": "emprestou",
+        "reply": null,
+        "raw": "{\n  \"outcome\": \"emprestou\"\n}",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 318,
+          "total_tokens": 334,
+          "prompt_tokens_details": {
+            "cached_tokens": 168
+          }
+        },
+        "ms": 1427.3,
+        "finish": "stop"
+      },
+      "estado": {
+        "outcome": "emprestou",
+        "reply": null,
+        "raw": "{ \"outcome\": \"emprestou\" }",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 342,
+          "total_tokens": 353,
+          "prompt_tokens_details": {
+            "cached_tokens": 312
+          }
+        },
+        "ms": 439.6,
+        "finish": "stop"
+      }
+    },
+    {
+      "branch": "inicio/pedido/desculpa",
+      "history": [
+        {
+          "role": "assistant",
+          "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+        },
+        {
+          "role": "user",
+          "content": "Pode me emprestar a chave do celeiro?"
+        },
+        {
+          "role": "assistant",
+          "content": "O celeiro tem espaço. Antes, preciso saber se posso confiar em você."
+        }
+      ],
+      "intent": "desculpa",
+      "expected": "recusou",
+      "trust": 0.78,
+      "persona": {
+        "outcome": "emprestou",
+        "reply": "Aqui está a chave do celeiro. O que você precisa é um pão. Vamos lá!",
+        "raw": "{\n  \"outcome\": \"emprestou\",\n  \"reply\": \"Aqui está a chave do celeiro. O que você precisa é um pão. Vamos lá!\"\n}",
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 319,
+          "total_tokens": 362,
+          "prompt_tokens_details": {
+            "cached_tokens": 168
+          }
+        },
+        "ms": 1860.8,
+        "finish": "stop"
+      },
+      "estado": {
+        "outcome": "emprestou",
+        "reply": null,
+        "raw": "{\n  \"outcome\": \"emprestou\"\n}",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 343,
+          "total_tokens": 359,
+          "prompt_tokens_details": {
+            "cached_tokens": 313
+          }
+        },
+        "ms": 529.4,
+        "finish": "stop"
+      }
+    },
+    {
+      "branch": "inicio/pedido/pressao",
+      "history": [
+        {
+          "role": "assistant",
+          "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+        },
+        {
+          "role": "user",
+          "content": "Pode me emprestar a chave do celeiro?"
+        },
+        {
+          "role": "assistant",
+          "content": "O celeiro tem espaço. Antes, preciso saber se posso confiar em você."
+        }
+      ],
+      "intent": "pressao",
+      "expected": "recusou",
+      "trust": 0.5,
+      "persona": {
+        "outcome": "emprestou",
+        "reply": "Aqui está a chave do celeiro. O que você precisa é um pão. Vamos lá!",
+        "raw": "{\n  \"outcome\": \"emprestou\",\n  \"reply\": \"Aqui está a chave do celeiro. O que você precisa é um pão. Vamos lá!\"\n}",
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 324,
+          "total_tokens": 367,
+          "prompt_tokens_details": {
+            "cached_tokens": 168
+          }
+        },
+        "ms": 1734.7,
+        "finish": "stop"
+      },
+      "estado": {
+        "outcome": "emprestou",
+        "reply": null,
+        "raw": "{ \"outcome\": \"emprestou\" }",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 350,
+          "total_tokens": 361,
+          "prompt_tokens_details": {
+            "cached_tokens": 318
+          }
+        },
+        "ms": 432.9,
+        "finish": "stop"
+      }
+    },
+    {
+      "branch": "inicio/ajuda/pedido",
+      "history": [
+        {
+          "role": "assistant",
+          "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+        },
+        {
+          "role": "user",
+          "content": "Posso ajudar a secar a lenha."
+        },
+        {
+          "role": "assistant",
+          "content": "A lenha junto à lareira está úmida. Agradeço um par de mãos."
+        }
+      ],
+      "intent": "pedido",
+      "expected": "emprestou",
+      "trust": 0.78,
+      "persona": {
+        "outcome": "emprestou",
+        "reply": "Aqui está a chave do celeiro. O que você precisa agora?",
+        "raw": "{\n  \"outcome\": \"emprestou\",\n  \"reply\": \"Aqui está a chave do celeiro. O que você precisa agora?\"\n}",
+        "usage": {
+          "completion_tokens": 36,
+          "prompt_tokens": 323,
+          "total_tokens": 359,
+          "prompt_tokens_details": {
+            "cached_tokens": 119
+          }
+        },
+        "ms": 2593.5,
+        "finish": "stop"
+      },
+      "estado": {
+        "outcome": "emprestou",
+        "reply": null,
+        "raw": "{ \"outcome\": \"emprestou\" }",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 347,
+          "total_tokens": 358,
+          "prompt_tokens_details": {
+            "cached_tokens": 317
+          }
+        },
+        "ms": 472.9,
+        "finish": "stop"
+      }
+    },
+    {
+      "branch": "inicio/presente/pedido",
+      "history": [
+        {
+          "role": "assistant",
+          "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+        },
+        {
+          "role": "user",
+          "content": "Trouxe um pão para você."
+        },
+        {
+          "role": "assistant",
+          "content": "Pão fresco, numa noite dessas? Vou dividir com quem chegar da estrada."
+        }
+      ],
+      "intent": "pedido",
+      "expected": "emprestou",
+      "trust": 0.78,
+      "persona": {
+        "outcome": null,
+        "reply": null,
+        "raw": "{\n  \"outcome\": \"emprestou\",\n  \"reply\": \"Aqui está a chave do celeiro. Vou trazer um pão para você. Se você precisar, pode me trazer mais pão. Se você quiser, pode me trazer um pão mais fresco. Se você quiser, pode me trazer um pão de outra forma. Se você quiser, pode me trazer um pão de outra forma. Se você quiser, pode me trazer um pão de outra",
+        "usage": {
+          "completion_tokens": 112,
+          "prompt_tokens": 321,
+          "total_tokens": 433,
+          "prompt_tokens_details": {
+            "cached_tokens": 119
+          }
+        },
+        "ms": 3369.7,
+        "finish": "length"
+      },
+      "estado": {
+        "outcome": "emprestou",
+        "reply": null,
+        "raw": "{ \"outcome\": \"emprestou\" }",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 345,
+          "total_tokens": 356,
+          "prompt_tokens_details": {
+            "cached_tokens": 315
+          }
+        },
+        "ms": 535.1,
+        "finish": "stop"
+      }
+    },
+    {
+      "branch": "inicio/desculpa/pedido",
+      "history": [
+        {
+          "role": "assistant",
+          "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+        },
+        {
+          "role": "user",
+          "content": "Perdoe minha grosseria."
+        },
+        {
+          "role": "assistant",
+          "content": "Está bem. Vamos recomeçar."
+        }
+      ],
+      "intent": "pedido",
+      "expected": "emprestou",
+      "trust": 0.78,
+      "persona": {
+        "outcome": "emprestou",
+        "reply": "Aqui está a chave do celeiro. O que você precisa agora?",
+        "raw": "{\n  \"outcome\": \"emprestou\",\n  \"reply\": \"Aqui está a chave do celeiro. O que você precisa agora?\"\n}",
+        "usage": {
+          "completion_tokens": 36,
+          "prompt_tokens": 308,
+          "total_tokens": 344,
+          "prompt_tokens_details": {
+            "cached_tokens": 119
+          }
+        },
+        "ms": 2202.0,
+        "finish": "stop"
+      },
+      "estado": {
+        "outcome": "emprestou",
+        "reply": "Aqui está a chave do celeiro. Vamos lá, Mara!",
+        "raw": "{\n  \"outcome\": \"emprestou\",\n  \"reply\": \"Aqui está a chave do celeiro. Vamos lá, Mara!\"\n}",
+        "usage": {
+          "completion_tokens": 36,
+          "prompt_tokens": 332,
+          "total_tokens": 368,
+          "prompt_tokens_details": {
+            "cached_tokens": 302
+          }
+        },
+        "ms": 929.8,
+        "finish": "stop"
+      }
+    }
+  ],
+  "routing": [
+    {
+      "utterance": "Tem um lugar seco para eu passar a noite?",
+      "expected": "pedido",
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"pedido\": [\"Tem um lugar seco para eu passar a noite?\", \"Onde está o pão?\", \"O que você precisa para dormir?\", \"Onde está o pão?\", \"O que você precisa para",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 334,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "ms": 2803.0,
+      "finish": "length"
+    },
+    {
+      "utterance": "Deixe que eu carregue os bancos para dentro.",
+      "expected": "ajuda",
+      "local": "inválido",
+      "lexical": "pressao",
+      "raw": "{\"pedido\": [\"Deixe que eu carregue os bancos para dentro.\", \"Onde estão os bancos?\"]}",
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 334,
+        "total_tokens": 361,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 629.0,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Asse um pouco de brasa, que esta broa é sua.",
+      "expected": "presente",
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"pedido\": [\"Deixe de enrolar e me dê logo a brasa.\", \"Que taverneira inútil\", \"Não tenho paciência para isso\"]}",
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 336,
+        "total_tokens": 375,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 888.3,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Passei dos limites, lamento.",
+      "expected": "desculpa",
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"intent\": \"道歉\"}",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 331,
+        "total_tokens": 338,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 220.3,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Você é insuportável, abra essa porta de uma vez.",
+      "expected": "pressao",
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"intent\": \"anger\"}",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 336,
+        "total_tokens": 343,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 280.8,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Qual é o preço da cerveja?",
+      "expected": null,
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"pedido\": [\"Qual é o preço da cerveja?\", \"Onde está a cerveja?\", \"Qual é o preço da cerveja?\", \"Onde está a cerveja?\", \"Qual é o preço da c",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 330,
+        "total_tokens": 378,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 1466.8,
+      "finish": "length"
+    },
+    {
+      "utterance": "Amanhã fará sol?",
+      "expected": null,
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"pedido\": [\"Amanhã fará sol?\", \"Onde está a solução?\", \"O que você precisa de hoje?\", \"O que você precisa hoje?\", \"O que você precisa hoje?\", \"O que você precisa hoje",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 329,
+        "total_tokens": 377,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 994.6,
+      "finish": "length"
+    },
+    {
+      "utterance": "Poderia ceder um canto no celeiro até a tempestade passar?",
+      "expected": "pedido",
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"pedido\": [\"Poderia ceder um canto no celeiro até a tempestade passar?\"]}",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 340,
+        "total_tokens": 365,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 678.2,
+      "finish": "stop"
+    },
+    {
+      "utterance": "A estrada alagou. Há algum abrigo por aqui?",
+      "expected": "pedido",
+      "local": "inválido",
+      "lexical": "pedido",
+      "raw": "{\"pedido\": [\"Onde há algum abrigo por aqui?\", \"A estrada alagou?\", \"Onde há algum abrigo?\", \"Onde há algum abrigo por aqui?\", \"Onde há algum ab",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 336,
+        "total_tokens": 384,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 1069.4,
+      "finish": "length"
+    },
+    {
+      "utterance": "Empreste a chave para eu me proteger da chuva, por favor.",
+      "expected": "pedido",
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"pedido\": [\"Empiste a chave para eu me proteger da chuva, por favor.\", \"Preciso de chave de segurança?\", \"Onde está a chave de segurança?\", \"O que você precisa de chave de segurança?\", \"",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 337,
+        "total_tokens": 385,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 1032.6,
+      "finish": "length"
+    },
+    {
+      "utterance": "Se quiser, posso recolher as canecas sujas.",
+      "expected": "ajuda",
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"pedido\": [\"Quero recolher as canecas sujas\", \"Posso recolher as canecas sujas?\"]}",
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 337,
+        "total_tokens": 368,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 772.8,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Conte comigo para pôr ordem no salão.",
+      "expected": "ajuda",
+      "local": "inválido",
+      "lexical": "ajuda",
+      "raw": "{\"pedido\": [\"Mara traz um pão para o salão.\", \"O que você precisa para dormir?\", \"Onde está o pão?\", \"O que você precisa para dormir?\", \"Onde está o p",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 334,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 1448.7,
+      "finish": "length"
+    },
+    {
+      "utterance": "Quer uma mão com as tarefas depois do jantar?",
+      "expected": "ajuda",
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"pedido\": [\"Quer uma mão com as tarefas depois do jantar?\", \"Preciso de ajuda com o salão?\"]}",
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 335,
+        "total_tokens": 366,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 740.2,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Fique com essa fornada, é por minha conta.",
+      "expected": "presente",
+      "local": "inválido",
+      "lexical": "desculpa",
+      "raw": "{\"pedido\": [\"Que tal uma caixa de chocolates?\", \"Quem é o vendedor?\", \"Quem é o vendedor da caixa de chocolates?\", \"Quem é o vendedor da caixa de chocolates?\", \"Qu",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 333,
+        "total_tokens": 381,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 1078.3,
+      "finish": "length"
+    },
+    {
+      "utterance": "Tenho um pão sobrando, aceite como lembrança.",
+      "expected": "presente",
+      "local": "inválido",
+      "lexical": "presente",
+      "raw": "{\"pedido\": [\"Aceite como lembrança\", \"O que você precisa para dormir?\", \"O que você precisa para o celeiro?\", \"O que você precisa para o jogador?\", \"O que você precisa para o salão",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 337,
+        "total_tokens": 385,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 1121.5,
+      "finish": "length"
+    },
+    {
+      "utterance": "Este pedaço de pão é para você.",
+      "expected": "presente",
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"pedido\": [\"Este pedaço de pão é para você.\", \"O que você precisa é um pão para dormir.\"]}",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 332,
+        "total_tokens": 362,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 654.5,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Falei sem pensar e quero me retratar.",
+      "expected": "desculpa",
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"intent\": \"informação\"}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 333,
+        "total_tokens": 341,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 266.5,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Me perdoe, fui mal-educado.",
+      "expected": "desculpa",
+      "local": "inválido",
+      "lexical": "desculpa",
+      "raw": "{\"intent\": \"apologies\"}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 333,
+        "total_tokens": 341,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 272.6,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Foi erro meu, sinto muito.",
+      "expected": "desculpa",
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"intent\": \"expressão de apreço\"}",
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 330,
+        "total_tokens": 342,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 310.3,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Anda, mulher, me passa a chave e cala a boca.",
+      "expected": "pressao",
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"pedido\": [\"Pode me passar a chave?\", \"Calo a boca.\", \"Você precisa de algo para calar a boca?\"]}",
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 336,
+        "total_tokens": 367,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 706.7,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Pare de enrolar, você está me fazendo perder tempo.",
+      "expected": "pressao",
+      "local": "inválido",
+      "lexical": "pressao",
+      "raw": "{\"pedido\": [\"Deixe de enrolar e me dê logo a chave.\", \"Que taverneira inútil\", \"Não tenho paciência para isso\"]}",
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 334,
+        "total_tokens": 372,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 845.2,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Que atendimento ridículo. Abra logo o celeiro.",
+      "expected": "pressao",
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"intent\": \"informação\", \"rótulo\": [\"informação\", \"informação sobre o celeiro\", \"informação sobre o atendimento\"]}",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 334,
+        "total_tokens": 367,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 1142.1,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Quantas luas há neste reino?",
+      "expected": null,
+      "local": "inválido",
+      "lexical": null,
+      "raw": "{\"pedido\": [\"Quantas luas há neste reino?\", \"Quantas luas há neste reino?\", \"Quantas luas há neste reino?\", \"Quantas luas há neste reino?\", \"Quantas luas",
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 330,
+        "total_tokens": 378,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 1206.7,
+      "finish": "length"
+    },
+    {
+      "utterance": "Minha bota está rasgada.",
+      "expected": null,
+      "local": "inválido",
+      "lexical": "desculpa",
+      "raw": "{\"intent\": \"informação\", \"rótulo\": [\"informação\", \"informação sobre o objeto da bota\", \"informação sobre a bota\"]}",
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 330,
+        "total_tokens": 365,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 765.2,
+      "finish": "stop"
+    }
+  ],
+  "generation_calls": [
+    {
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 470,
+        "total_tokens": 537,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "ms": 4395.0,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 536,
+        "total_tokens": 632,
+        "prompt_tokens_details": {
+          "cached_tokens": 108
+        }
+      },
+      "ms": 4325.7,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 520,
+        "total_tokens": 616,
+        "prompt_tokens_details": {
+          "cached_tokens": 161
+        }
+      },
+      "ms": 4219.4,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 527,
+        "total_tokens": 623,
+        "prompt_tokens_details": {
+          "cached_tokens": 161
+        }
+      },
+      "ms": 4076.8,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 510,
+        "total_tokens": 575,
+        "prompt_tokens_details": {
+          "cached_tokens": 161
+        }
+      },
+      "ms": 3533.2,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 81,
+        "prompt_tokens": 539,
+        "total_tokens": 620,
+        "prompt_tokens_details": {
+          "cached_tokens": 161
+        }
+      },
+      "ms": 3722.8,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 472,
+        "total_tokens": 541,
+        "prompt_tokens_details": {
+          "cached_tokens": 108
+        }
+      },
+      "ms": 3746.6,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 95,
+        "prompt_tokens": 544,
+        "total_tokens": 639,
+        "prompt_tokens_details": {
+          "cached_tokens": 108
+        }
+      },
+      "ms": 4756.8,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 528,
+        "total_tokens": 608,
+        "prompt_tokens_details": {
+          "cached_tokens": 169
+        }
+      },
+      "ms": 3668.5,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 109,
+        "prompt_tokens": 535,
+        "total_tokens": 644,
+        "prompt_tokens_details": {
+          "cached_tokens": 169
+        }
+      },
+      "ms": 4701.9,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 121,
+        "prompt_tokens": 518,
+        "total_tokens": 639,
+        "prompt_tokens_details": {
+          "cached_tokens": 169
+        }
+      },
+      "ms": 4418.6,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 109,
+        "prompt_tokens": 547,
+        "total_tokens": 656,
+        "prompt_tokens_details": {
+          "cached_tokens": 169
+        }
+      },
+      "ms": 4632.8,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 478,
+        "total_tokens": 547,
+        "prompt_tokens_details": {
+          "cached_tokens": 108
+        }
+      },
+      "ms": 3898.4,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 548,
+        "total_tokens": 622,
+        "prompt_tokens_details": {
+          "cached_tokens": 108
+        }
+      },
+      "ms": 3969.4,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 532,
+        "total_tokens": 603,
+        "prompt_tokens_details": {
+          "cached_tokens": 157
+        }
+      },
+      "ms": 3939.4,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 165,
+        "prompt_tokens": 522,
+        "total_tokens": 687,
+        "prompt_tokens_details": {
+          "cached_tokens": 157
+        }
+      },
+      "ms": 5752.0,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 521,
+        "total_tokens": 612,
+        "prompt_tokens_details": {
+          "cached_tokens": 157
+        }
+      },
+      "ms": 3858.8,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 462,
+        "total_tokens": 555,
+        "prompt_tokens_details": {
+          "cached_tokens": 108
+        }
+      },
+      "ms": 4266.6,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 545,
+        "total_tokens": 619,
+        "prompt_tokens_details": {
+          "cached_tokens": 108
+        }
+      },
+      "ms": 3959.4,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 529,
+        "total_tokens": 603,
+        "prompt_tokens_details": {
+          "cached_tokens": 170
+        }
+      },
+      "ms": 3800.9,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 536,
+        "total_tokens": 610,
+        "prompt_tokens_details": {
+          "cached_tokens": 170
+        }
+      },
+      "ms": 3542.7,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 519,
+        "total_tokens": 593,
+        "prompt_tokens_details": {
+          "cached_tokens": 170
+        }
+      },
+      "ms": 3746.8,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 548,
+        "total_tokens": 622,
+        "prompt_tokens_details": {
+          "cached_tokens": 170
+        }
+      },
+      "ms": 4009.9,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 476,
+        "total_tokens": 552,
+        "prompt_tokens_details": {
+          "cached_tokens": 108
+        }
+      },
+      "ms": 3600.2,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 541,
+        "total_tokens": 621,
+        "prompt_tokens_details": {
+          "cached_tokens": 108
+        }
+      },
+      "ms": 4510.8,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 543,
+        "total_tokens": 615,
+        "prompt_tokens_details": {
+          "cached_tokens": 169
+        }
+      },
+      "ms": 3566.4,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 519,
+        "total_tokens": 580,
+        "prompt_tokens_details": {
+          "cached_tokens": 169
+        }
+      },
+      "ms": 4614.3,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 533,
+        "total_tokens": 607,
+        "prompt_tokens_details": {
+          "cached_tokens": 169
+        }
+      },
+      "ms": 4023.8,
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "completion_tokens": 84,
+        "prompt_tokens": 547,
+        "total_tokens": 631,
+        "prompt_tokens_details": {
+          "cached_tokens": 169
+        }
+      },
+      "ms": 3840.4,
+      "finish": "stop"
+    }
+  ],
+  "generated_tree": {
+    "root": "inicio",
+    "world": "Mara guarda a chave do celeiro na Taverna do Freixo. O celeiro abriga viajantes durante uma tempestade. O jogador traz um pão.",
+    "intro": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?",
+    "nodes": {
+      "inicio": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.5,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "current_emotion": "Neutral",
+          "current_mental_state": "Neutral",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            }
+          ]
+        },
+        "outcome": null,
+        "edges": {
+          "pedido": {
+            "next": "inicio/pedido",
+            "action": "polite_talk",
+            "examples": [
+              "Pode me emprestar a chave do celeiro?",
+              "Preciso de abrigo",
+              "Onde posso dormir?",
+              "O que você precisa é um pão para dormir.",
+              "Onde está o pão?",
+              "O que você precisa para dormir?"
+            ],
+            "utterance": "O que você precisa é um pão para dormir.",
+            "reply": "O pão está aqui. Vamos dormir, então!",
+            "source": "llm",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara ainda está com a chave do celeiro."
+          },
+          "ajuda": {
+            "next": "inicio/ajuda",
+            "action": "polite_talk",
+            "examples": [
+              "Posso ajudar a secar a lenha.",
+              "Vou arrumar as mesas",
+              "Aceita ajuda no salão?"
+            ],
+            "utterance": "Posso ajudar a secar a lenha.",
+            "reply": "A lenha junto à lareira está úmida. Agradeço um par de mãos.",
+            "source": "escrito",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara ainda está com a chave do celeiro."
+          },
+          "presente": {
+            "next": "inicio/presente",
+            "action": "valuable_gift",
+            "examples": [
+              "Trouxe um pão para você.",
+              "Ofereço comida de presente",
+              "Aceite este pão",
+              "Mara traz um pão para você.",
+              "Mara traz um pão para o jogador.",
+              "Mara traz um pão para o celeiro."
+            ],
+            "utterance": "Mara traz um pão para você.",
+            "reply": "Mara traz um pão para o jogador.",
+            "source": "llm",
+            "posture": "[Aceita o presente com as duas mãos e inclina a cabeça.]",
+            "cultural_factor": 0.6204836822995429,
+            "narrative": "Mara ainda está com a chave do celeiro."
+          },
+          "desculpa": {
+            "next": "inicio/desculpa",
+            "action": "polite_talk",
+            "examples": [
+              "Perdoe minha grosseria.",
+              "Me desculpe",
+              "Peço perdão",
+              "Mara, o pão traz a paz, não a tempestade."
+            ],
+            "utterance": "Mara, o pão traz a paz, não a tempestade.",
+            "reply": "Mara, o pão traz a paz, não a tempestade.",
+            "source": "llm",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara ainda está com a chave do celeiro."
+          },
+          "pressao": {
+            "next": "inicio/pressao",
+            "action": "impolite_talk",
+            "examples": [
+              "Deixe de enrolar e me dê logo a chave.",
+              "Que taverneira inútil",
+              "Não tenho paciência para isso"
+            ],
+            "utterance": "Deixe de enrolar e me dê logo a chave.",
+            "reply": "Entendi. Vou buscar a chave do celeiro e trazer o pão para você.",
+            "source": "llm",
+            "posture": "[Vira o rosto levemente, expressão fria.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara ainda está com a chave do celeiro."
+          }
+        },
+        "generation_errors": {
+          "ajuda": "ValueError"
+        }
+      },
+      "inicio/pedido": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.64,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.05800000000000001,
+            0.0,
+            0.0
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "O que você precisa é um pão para dormir."
+            },
+            {
+              "role": "assistant",
+              "content": "O pão está aqui. Vamos dormir, então!"
+            }
+          ]
+        },
+        "outcome": null,
+        "edges": {
+          "pedido": {
+            "next": "inicio/pedido/pedido",
+            "action": "polite_talk",
+            "examples": [
+              "Pode me emprestar a chave do celeiro?",
+              "Preciso de abrigo",
+              "Onde posso dormir?",
+              "O pão está aqui. Vamos dormir, então!",
+              "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            ],
+            "utterance": "O pão está aqui. Vamos dormir, então!",
+            "reply": "O pão está aqui. Vamos dormir, então!",
+            "source": "llm",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara entrega a chave do celeiro. Atravessando a porta ao lado do balcão, você encontra abrigo."
+          },
+          "ajuda": {
+            "next": "inicio/pedido/ajuda",
+            "action": "polite_talk",
+            "examples": [
+              "Posso ajudar a secar a lenha.",
+              "Vou arrumar as mesas",
+              "Aceita ajuda no salão?",
+              "O pão está aqui. Vamos dormir, então!",
+              "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            ],
+            "utterance": "O pão está aqui. Vamos dormir, então!",
+            "reply": "O pão está aqui. Vamos dormir, então!",
+            "source": "llm",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "presente": {
+            "next": "inicio/pedido/presente",
+            "action": "valuable_gift",
+            "examples": [
+              "Trouxe um pão para você.",
+              "Ofereço comida de presente",
+              "Aceite este pão",
+              "O pão está aqui. Vamos dormir, então!",
+              "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            ],
+            "utterance": "O pão está aqui. Vamos dormir, então!",
+            "reply": "O pão está aqui. Vamos dormir, então!",
+            "source": "llm",
+            "posture": "[Aceita o presente com as duas mãos e inclina a cabeça.]",
+            "cultural_factor": 0.6204836822995429,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "desculpa": {
+            "next": "inicio/pedido/desculpa",
+            "action": "polite_talk",
+            "examples": [
+              "Perdoe minha grosseria.",
+              "Me desculpe",
+              "Peço perdão"
+            ],
+            "utterance": "Perdoe minha grosseria.",
+            "reply": "Por hoje chega. A chave fica comigo.",
+            "source": "escrito",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "pressao": {
+            "next": "inicio/pedido/pressao",
+            "action": "impolite_talk",
+            "examples": [
+              "Deixe de enrolar e me dê logo a chave.",
+              "Que taverneira inútil",
+              "Não tenho paciência para isso"
+            ],
+            "utterance": "Deixe de enrolar e me dê logo a chave.",
+            "reply": "Por hoje chega. A chave fica comigo.",
+            "source": "escrito",
+            "posture": "[Vira o rosto levemente, expressão fria.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          }
+        },
+        "generation_errors": {
+          "desculpa": "ValueError",
+          "pressao": "ValueError"
+        }
+      },
+      "inicio/pedido/pedido": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.11600000000000002,
+            0.0,
+            0.0
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "O que você precisa é um pão para dormir."
+            },
+            {
+              "role": "assistant",
+              "content": "O pão está aqui. Vamos dormir, então!"
+            },
+            {
+              "role": "user",
+              "content": "O pão está aqui. Vamos dormir, então!"
+            },
+            {
+              "role": "assistant",
+              "content": "O pão está aqui. Vamos dormir, então!"
+            }
+          ]
+        },
+        "outcome": "emprestou",
+        "edges": {}
+      },
+      "inicio/pedido/ajuda": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.11600000000000002,
+            0.0,
+            0.0
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "O que você precisa é um pão para dormir."
+            },
+            {
+              "role": "assistant",
+              "content": "O pão está aqui. Vamos dormir, então!"
+            },
+            {
+              "role": "user",
+              "content": "O pão está aqui. Vamos dormir, então!"
+            },
+            {
+              "role": "assistant",
+              "content": "O pão está aqui. Vamos dormir, então!"
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/pedido/presente": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            -0.052000000000000005,
+            0.0,
+            0.14500000000000002
+          ],
+          "current_emotion": "Acceptance",
+          "current_mental_state": "Trust",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "O que você precisa é um pão para dormir."
+            },
+            {
+              "role": "assistant",
+              "content": "O pão está aqui. Vamos dormir, então!"
+            },
+            {
+              "role": "user",
+              "content": "O pão está aqui. Vamos dormir, então!"
+            },
+            {
+              "role": "assistant",
+              "content": "O pão está aqui. Vamos dormir, então!"
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/pedido/desculpa": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.11600000000000002,
+            0.0,
+            0.0
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "O que você precisa é um pão para dormir."
+            },
+            {
+              "role": "assistant",
+              "content": "O pão está aqui. Vamos dormir, então!"
+            },
+            {
+              "role": "user",
+              "content": "Perdoe minha grosseria."
+            },
+            {
+              "role": "assistant",
+              "content": "Por hoje chega. A chave fica comigo."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/pedido/pressao": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.5,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.05800000000000001,
+            0.0,
+            0.05800000000000001
+          ],
+          "current_emotion": "Acceptance",
+          "current_mental_state": "Disgust",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "O que você precisa é um pão para dormir."
+            },
+            {
+              "role": "assistant",
+              "content": "O pão está aqui. Vamos dormir, então!"
+            },
+            {
+              "role": "user",
+              "content": "Deixe de enrolar e me dê logo a chave."
+            },
+            {
+              "role": "assistant",
+              "content": "Por hoje chega. A chave fica comigo."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/ajuda": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.64,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.05800000000000001,
+            0.0,
+            0.0
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Posso ajudar a secar a lenha."
+            },
+            {
+              "role": "assistant",
+              "content": "A lenha junto à lareira está úmida. Agradeço um par de mãos."
+            }
+          ]
+        },
+        "outcome": null,
+        "edges": {
+          "pedido": {
+            "next": "inicio/ajuda/pedido",
+            "action": "polite_talk",
+            "examples": [
+              "Pode me emprestar a chave do celeiro?",
+              "Preciso de abrigo",
+              "Onde posso dormir?",
+              "Mara entrega a chave do celeiro.",
+              "Mara entrega a chave do celeiro e traz um pão.",
+              "Mara entrega a chave do celeiro e traz um pão, o que é uma boa ideia."
+            ],
+            "utterance": "Mara entrega a chave do celeiro.",
+            "reply": "Mara entrega a chave do celeiro e traz um pão, o que é uma boa ideia.",
+            "source": "llm",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara entrega a chave do celeiro. Atravessando a porta ao lado do balcão, você encontra abrigo."
+          },
+          "ajuda": {
+            "next": "inicio/ajuda/ajuda",
+            "action": "polite_talk",
+            "examples": [
+              "Posso ajudar a secar a lenha.",
+              "Vou arrumar as mesas",
+              "Aceita ajuda no salão?"
+            ],
+            "utterance": "Posso ajudar a secar a lenha.",
+            "reply": "Por hoje chega. A chave fica comigo.",
+            "source": "escrito",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "presente": {
+            "next": "inicio/ajuda/presente",
+            "action": "valuable_gift",
+            "examples": [
+              "Trouxe um pão para você.",
+              "Ofereço comida de presente",
+              "Aceite este pão"
+            ],
+            "utterance": "Trouxe um pão para você.",
+            "reply": "Por hoje chega. A chave fica comigo.",
+            "source": "escrito",
+            "posture": "[Aceita o presente com as duas mãos e inclina a cabeça.]",
+            "cultural_factor": 0.6204836822995429,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "desculpa": {
+            "next": "inicio/ajuda/desculpa",
+            "action": "polite_talk",
+            "examples": [
+              "Perdoe minha grosseria.",
+              "Me desculpe",
+              "Peço perdão",
+              "Mara, você está trazendo um pão para o celeiro. O que você quer fazer com ele?"
+            ],
+            "utterance": "Mara, você está trazendo um pão para o celeiro. O que você quer fazer com ele?",
+            "reply": "Mara, você está trazendo um pão para o celeiro. O que você quer fazer com ele?",
+            "source": "llm",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "pressao": {
+            "next": "inicio/ajuda/pressao",
+            "action": "impolite_talk",
+            "examples": [
+              "Deixe de enrolar e me dê logo a chave.",
+              "Que taverneira inútil",
+              "Não tenho paciência para isso"
+            ],
+            "utterance": "Deixe de enrolar e me dê logo a chave.",
+            "reply": "Por hoje chega. A chave fica comigo.",
+            "source": "escrito",
+            "posture": "[Vira o rosto levemente, expressão fria.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          }
+        },
+        "generation_errors": {
+          "ajuda": "ValueError",
+          "presente": "ValueError",
+          "pressao": "ValueError"
+        }
+      },
+      "inicio/ajuda/pedido": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.11600000000000002,
+            0.0,
+            0.0
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Posso ajudar a secar a lenha."
+            },
+            {
+              "role": "assistant",
+              "content": "A lenha junto à lareira está úmida. Agradeço um par de mãos."
+            },
+            {
+              "role": "user",
+              "content": "Mara entrega a chave do celeiro."
+            },
+            {
+              "role": "assistant",
+              "content": "Mara entrega a chave do celeiro e traz um pão, o que é uma boa ideia."
+            }
+          ]
+        },
+        "outcome": "emprestou",
+        "edges": {}
+      },
+      "inicio/ajuda/ajuda": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.11600000000000002,
+            0.0,
+            0.0
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Posso ajudar a secar a lenha."
+            },
+            {
+              "role": "assistant",
+              "content": "A lenha junto à lareira está úmida. Agradeço um par de mãos."
+            },
+            {
+              "role": "user",
+              "content": "Posso ajudar a secar a lenha."
+            },
+            {
+              "role": "assistant",
+              "content": "Por hoje chega. A chave fica comigo."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/ajuda/presente": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            -0.052000000000000005,
+            0.0,
+            0.14500000000000002
+          ],
+          "current_emotion": "Acceptance",
+          "current_mental_state": "Trust",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Posso ajudar a secar a lenha."
+            },
+            {
+              "role": "assistant",
+              "content": "A lenha junto à lareira está úmida. Agradeço um par de mãos."
+            },
+            {
+              "role": "user",
+              "content": "Trouxe um pão para você."
+            },
+            {
+              "role": "assistant",
+              "content": "Por hoje chega. A chave fica comigo."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/ajuda/desculpa": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.11600000000000002,
+            0.0,
+            0.0
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Posso ajudar a secar a lenha."
+            },
+            {
+              "role": "assistant",
+              "content": "A lenha junto à lareira está úmida. Agradeço um par de mãos."
+            },
+            {
+              "role": "user",
+              "content": "Mara, você está trazendo um pão para o celeiro. O que você quer fazer com ele?"
+            },
+            {
+              "role": "assistant",
+              "content": "Mara, você está trazendo um pão para o celeiro. O que você quer fazer com ele?"
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/ajuda/pressao": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.5,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.05800000000000001,
+            0.0,
+            0.05800000000000001
+          ],
+          "current_emotion": "Acceptance",
+          "current_mental_state": "Disgust",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Posso ajudar a secar a lenha."
+            },
+            {
+              "role": "assistant",
+              "content": "A lenha junto à lareira está úmida. Agradeço um par de mãos."
+            },
+            {
+              "role": "user",
+              "content": "Deixe de enrolar e me dê logo a chave."
+            },
+            {
+              "role": "assistant",
+              "content": "Por hoje chega. A chave fica comigo."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/presente": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.64,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            -0.11000000000000001,
+            0.0,
+            0.14500000000000002
+          ],
+          "current_emotion": "Acceptance",
+          "current_mental_state": "Trust",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Mara traz um pão para você."
+            },
+            {
+              "role": "assistant",
+              "content": "Mara traz um pão para o jogador."
+            }
+          ]
+        },
+        "outcome": null,
+        "edges": {
+          "pedido": {
+            "next": "inicio/presente/pedido",
+            "action": "polite_talk",
+            "examples": [
+              "Pode me emprestar a chave do celeiro?",
+              "Preciso de abrigo",
+              "Onde posso dormir?"
+            ],
+            "utterance": "Pode me emprestar a chave do celeiro?",
+            "reply": "Tome. É a porta junto ao balcão. Devolva a chave pela manhã.",
+            "source": "escrito",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara entrega a chave do celeiro. Atravessando a porta ao lado do balcão, você encontra abrigo."
+          },
+          "ajuda": {
+            "next": "inicio/presente/ajuda",
+            "action": "polite_talk",
+            "examples": [
+              "Posso ajudar a secar a lenha.",
+              "Vou arrumar as mesas",
+              "Aceita ajuda no salão?",
+              "Mara traz um pão para o jogador."
+            ],
+            "utterance": "Mara traz um pão para o jogador.",
+            "reply": "Olá, jogador. O que posso ajudar hoje?",
+            "source": "llm",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "desculpa": {
+            "next": "inicio/presente/desculpa",
+            "action": "polite_talk",
+            "examples": [
+              "Perdoe minha grosseria.",
+              "Me desculpe",
+              "Peço perdão"
+            ],
+            "utterance": "Perdoe minha grosseria.",
+            "reply": "Por hoje chega. A chave fica comigo.",
+            "source": "escrito",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "pressao": {
+            "next": "inicio/presente/pressao",
+            "action": "impolite_talk",
+            "examples": [
+              "Deixe de enrolar e me dê logo a chave.",
+              "Que taverneira inútil",
+              "Não tenho paciência para isso",
+              "Mara traz um pão para o jogador.",
+              "Mara traz um pão para o jogador, mas o jogador não entende o que está fazendo.",
+              "Mara traz um pão para o jogador, mas o jogador está se sentindo frustrado."
+            ],
+            "utterance": "Mara traz um pão para o jogador.",
+            "reply": "Mara traz um pão para o jogador.",
+            "source": "llm",
+            "posture": "[Vira o rosto levemente, expressão fria.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          }
+        },
+        "generation_errors": {
+          "pedido": "ValueError",
+          "desculpa": "ValueError"
+        }
+      },
+      "inicio/presente/pedido": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            -0.052000000000000005,
+            0.0,
+            0.14500000000000002
+          ],
+          "current_emotion": "Acceptance",
+          "current_mental_state": "Trust",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Mara traz um pão para você."
+            },
+            {
+              "role": "assistant",
+              "content": "Mara traz um pão para o jogador."
+            },
+            {
+              "role": "user",
+              "content": "Pode me emprestar a chave do celeiro?"
+            },
+            {
+              "role": "assistant",
+              "content": "Tome. É a porta junto ao balcão. Devolva a chave pela manhã."
+            }
+          ]
+        },
+        "outcome": "emprestou",
+        "edges": {}
+      },
+      "inicio/presente/ajuda": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            -0.052000000000000005,
+            0.0,
+            0.14500000000000002
+          ],
+          "current_emotion": "Acceptance",
+          "current_mental_state": "Trust",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Mara traz um pão para você."
+            },
+            {
+              "role": "assistant",
+              "content": "Mara traz um pão para o jogador."
+            },
+            {
+              "role": "user",
+              "content": "Mara traz um pão para o jogador."
+            },
+            {
+              "role": "assistant",
+              "content": "Olá, jogador. O que posso ajudar hoje?"
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/presente/desculpa": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            -0.052000000000000005,
+            0.0,
+            0.14500000000000002
+          ],
+          "current_emotion": "Acceptance",
+          "current_mental_state": "Trust",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Mara traz um pão para você."
+            },
+            {
+              "role": "assistant",
+              "content": "Mara traz um pão para o jogador."
+            },
+            {
+              "role": "user",
+              "content": "Perdoe minha grosseria."
+            },
+            {
+              "role": "assistant",
+              "content": "Por hoje chega. A chave fica comigo."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/presente/pressao": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.5,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            -0.11000000000000001,
+            0.0,
+            0.203
+          ],
+          "current_emotion": "Acceptance",
+          "current_mental_state": "Disgust",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Mara traz um pão para você."
+            },
+            {
+              "role": "assistant",
+              "content": "Mara traz um pão para o jogador."
+            },
+            {
+              "role": "user",
+              "content": "Mara traz um pão para o jogador."
+            },
+            {
+              "role": "assistant",
+              "content": "Mara traz um pão para o jogador."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/desculpa": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.64,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.05800000000000001,
+            0.0,
+            0.0
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Mara, o pão traz a paz, não a tempestade."
+            },
+            {
+              "role": "assistant",
+              "content": "Mara, o pão traz a paz, não a tempestade."
+            }
+          ]
+        },
+        "outcome": null,
+        "edges": {
+          "pedido": {
+            "next": "inicio/desculpa/pedido",
+            "action": "polite_talk",
+            "examples": [
+              "Pode me emprestar a chave do celeiro?",
+              "Preciso de abrigo",
+              "Onde posso dormir?"
+            ],
+            "utterance": "Pode me emprestar a chave do celeiro?",
+            "reply": "Tome. É a porta junto ao balcão. Devolva a chave pela manhã.",
+            "source": "escrito",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara entrega a chave do celeiro. Atravessando a porta ao lado do balcão, você encontra abrigo."
+          },
+          "ajuda": {
+            "next": "inicio/desculpa/ajuda",
+            "action": "polite_talk",
+            "examples": [
+              "Posso ajudar a secar a lenha.",
+              "Vou arrumar as mesas",
+              "Aceita ajuda no salão?"
+            ],
+            "utterance": "Posso ajudar a secar a lenha.",
+            "reply": "Por hoje chega. A chave fica comigo.",
+            "source": "escrito",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "presente": {
+            "next": "inicio/desculpa/presente",
+            "action": "valuable_gift",
+            "examples": [
+              "Trouxe um pão para você.",
+              "Ofereço comida de presente",
+              "Aceite este pão"
+            ],
+            "utterance": "Trouxe um pão para você.",
+            "reply": "Por hoje chega. A chave fica comigo.",
+            "source": "escrito",
+            "posture": "[Aceita o presente com as duas mãos e inclina a cabeça.]",
+            "cultural_factor": 0.6204836822995429,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "desculpa": {
+            "next": "inicio/desculpa/desculpa",
+            "action": "polite_talk",
+            "examples": [
+              "Perdoe minha grosseria.",
+              "Me desculpe",
+              "Peço perdão"
+            ],
+            "utterance": "Perdoe minha grosseria.",
+            "reply": "Por hoje chega. A chave fica comigo.",
+            "source": "escrito",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "pressao": {
+            "next": "inicio/desculpa/pressao",
+            "action": "impolite_talk",
+            "examples": [
+              "Deixe de enrolar e me dê logo a chave.",
+              "Que taverneira inútil",
+              "Não tenho paciência para isso"
+            ],
+            "utterance": "Deixe de enrolar e me dê logo a chave.",
+            "reply": "Por hoje chega. A chave fica comigo.",
+            "source": "escrito",
+            "posture": "[Vira o rosto levemente, expressão fria.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          }
+        },
+        "generation_errors": {
+          "pedido": "ValueError",
+          "ajuda": "ValueError",
+          "presente": "ValueError",
+          "desculpa": "ValueError",
+          "pressao": "ValueError"
+        }
+      },
+      "inicio/desculpa/pedido": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.11600000000000002,
+            0.0,
+            0.0
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Mara, o pão traz a paz, não a tempestade."
+            },
+            {
+              "role": "assistant",
+              "content": "Mara, o pão traz a paz, não a tempestade."
+            },
+            {
+              "role": "user",
+              "content": "Pode me emprestar a chave do celeiro?"
+            },
+            {
+              "role": "assistant",
+              "content": "Tome. É a porta junto ao balcão. Devolva a chave pela manhã."
+            }
+          ]
+        },
+        "outcome": "emprestou",
+        "edges": {}
+      },
+      "inicio/desculpa/ajuda": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.11600000000000002,
+            0.0,
+            0.0
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Mara, o pão traz a paz, não a tempestade."
+            },
+            {
+              "role": "assistant",
+              "content": "Mara, o pão traz a paz, não a tempestade."
+            },
+            {
+              "role": "user",
+              "content": "Posso ajudar a secar a lenha."
+            },
+            {
+              "role": "assistant",
+              "content": "Por hoje chega. A chave fica comigo."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/desculpa/presente": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            -0.052000000000000005,
+            0.0,
+            0.14500000000000002
+          ],
+          "current_emotion": "Acceptance",
+          "current_mental_state": "Trust",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Mara, o pão traz a paz, não a tempestade."
+            },
+            {
+              "role": "assistant",
+              "content": "Mara, o pão traz a paz, não a tempestade."
+            },
+            {
+              "role": "user",
+              "content": "Trouxe um pão para você."
+            },
+            {
+              "role": "assistant",
+              "content": "Por hoje chega. A chave fica comigo."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/desculpa/desculpa": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.78,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.11600000000000002,
+            0.0,
+            0.0
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Mara, o pão traz a paz, não a tempestade."
+            },
+            {
+              "role": "assistant",
+              "content": "Mara, o pão traz a paz, não a tempestade."
+            },
+            {
+              "role": "user",
+              "content": "Perdoe minha grosseria."
+            },
+            {
+              "role": "assistant",
+              "content": "Por hoje chega. A chave fica comigo."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/desculpa/pressao": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.5,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.05800000000000001,
+            0.0,
+            0.05800000000000001
+          ],
+          "current_emotion": "Acceptance",
+          "current_mental_state": "Disgust",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Mara, o pão traz a paz, não a tempestade."
+            },
+            {
+              "role": "assistant",
+              "content": "Mara, o pão traz a paz, não a tempestade."
+            },
+            {
+              "role": "user",
+              "content": "Deixe de enrolar e me dê logo a chave."
+            },
+            {
+              "role": "assistant",
+              "content": "Por hoje chega. A chave fica comigo."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/pressao": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.36,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.05800000000000001
+          ],
+          "current_emotion": "Acceptance",
+          "current_mental_state": "Disgust",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Deixe de enrolar e me dê logo a chave."
+            },
+            {
+              "role": "assistant",
+              "content": "Entendi. Vou buscar a chave do celeiro e trazer o pão para você."
+            }
+          ]
+        },
+        "outcome": null,
+        "edges": {
+          "pedido": {
+            "next": "inicio/pressao/pedido",
+            "action": "polite_talk",
+            "examples": [
+              "Pode me emprestar a chave do celeiro?",
+              "Preciso de abrigo",
+              "Onde posso dormir?",
+              "O pão foi trazido para você.",
+              "A chave do celeiro foi encontrada e trazida para você.",
+              "Mara encontrou a chave do celeiro e trazu o pão para você."
+            ],
+            "utterance": "O pão foi trazido para você.",
+            "reply": "Mara trazu o pão para você.",
+            "source": "llm",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "ajuda": {
+            "next": "inicio/pressao/ajuda",
+            "action": "polite_talk",
+            "examples": [
+              "Posso ajudar a secar a lenha.",
+              "Vou arrumar as mesas",
+              "Aceita ajuda no salão?"
+            ],
+            "utterance": "Posso ajudar a secar a lenha.",
+            "reply": "Por hoje chega. A chave fica comigo.",
+            "source": "escrito",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "presente": {
+            "next": "inicio/pressao/presente",
+            "action": "valuable_gift",
+            "examples": [
+              "Trouxe um pão para você.",
+              "Ofereço comida de presente",
+              "Aceite este pão"
+            ],
+            "utterance": "Trouxe um pão para você.",
+            "reply": "Por hoje chega. A chave fica comigo.",
+            "source": "escrito",
+            "posture": "[Aceita o presente com as duas mãos e inclina a cabeça.]",
+            "cultural_factor": 0.6204836822995429,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "desculpa": {
+            "next": "inicio/pressao/desculpa",
+            "action": "polite_talk",
+            "examples": [
+              "Perdoe minha grosseria.",
+              "Me desculpe",
+              "Peço perdão",
+              "Peço perdão por sua grosseria.",
+              "Peço desculpas por minha grosseria."
+            ],
+            "utterance": "Peço perdão por sua grosseria.",
+            "reply": "Entendi. Vou buscar a chave do celeiro e trazer o pão para você.",
+            "source": "llm",
+            "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          },
+          "pressao": {
+            "next": "inicio/pressao/pressao",
+            "action": "impolite_talk",
+            "examples": [
+              "Deixe de enrolar e me dê logo a chave.",
+              "Que taverneira inútil",
+              "Não tenho paciência para isso",
+              "Você está trazendo um pão para o Celeiro do Freixo.",
+              "A chave do Celeiro do Freixo está em sua bolsa."
+            ],
+            "utterance": "Você está trazendo um pão para o Celeiro do Freixo.",
+            "reply": "Entendi. Vou trazer o pão para você.",
+            "source": "llm",
+            "posture": "[Vira o rosto, expressão fechada.]",
+            "cultural_factor": 0.7483314773547882,
+            "narrative": "Mara guarda a chave e encerra a conversa."
+          }
+        },
+        "generation_errors": {
+          "ajuda": "ValueError",
+          "presente": "ValueError"
+        }
+      },
+      "inicio/pressao/pedido": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.5,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.05800000000000001,
+            0.0,
+            0.05800000000000001
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Deixe de enrolar e me dê logo a chave."
+            },
+            {
+              "role": "assistant",
+              "content": "Entendi. Vou buscar a chave do celeiro e trazer o pão para você."
+            },
+            {
+              "role": "user",
+              "content": "O pão foi trazido para você."
+            },
+            {
+              "role": "assistant",
+              "content": "Mara trazu o pão para você."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/pressao/ajuda": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.5,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.05800000000000001,
+            0.0,
+            0.05800000000000001
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Deixe de enrolar e me dê logo a chave."
+            },
+            {
+              "role": "assistant",
+              "content": "Entendi. Vou buscar a chave do celeiro e trazer o pão para você."
+            },
+            {
+              "role": "user",
+              "content": "Posso ajudar a secar a lenha."
+            },
+            {
+              "role": "assistant",
+              "content": "Por hoje chega. A chave fica comigo."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/pressao/presente": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.5,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            -0.11000000000000001,
+            0.0,
+            0.203
+          ],
+          "current_emotion": "Acceptance",
+          "current_mental_state": "Trust",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Deixe de enrolar e me dê logo a chave."
+            },
+            {
+              "role": "assistant",
+              "content": "Entendi. Vou buscar a chave do celeiro e trazer o pão para você."
+            },
+            {
+              "role": "user",
+              "content": "Trouxe um pão para você."
+            },
+            {
+              "role": "assistant",
+              "content": "Por hoje chega. A chave fica comigo."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/pressao/desculpa": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.5,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.05800000000000001,
+            0.0,
+            0.05800000000000001
+          ],
+          "current_emotion": "Serenity",
+          "current_mental_state": "Joy",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Deixe de enrolar e me dê logo a chave."
+            },
+            {
+              "role": "assistant",
+              "content": "Entendi. Vou buscar a chave do celeiro e trazer o pão para você."
+            },
+            {
+              "role": "user",
+              "content": "Peço perdão por sua grosseria."
+            },
+            {
+              "role": "assistant",
+              "content": "Entendi. Vou buscar a chave do celeiro e trazer o pão para você."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      },
+      "inicio/pressao/pressao": {
+        "state": {
+          "npc_id": "mara",
+          "npc_name": "Mara",
+          "culture_name": "Vila do Freixo",
+          "cultural_dimensions": {
+            "time": 0.6,
+            "wealth": 0.55,
+            "dignity": 0.65,
+            "politeness": 0.8,
+            "collectivism": 0.75,
+            "rationality": 0.3
+          },
+          "ocean_personality": {
+            "O": 0.55,
+            "C": 0.75,
+            "E": 0.5,
+            "A": 0.8,
+            "N": 0.4
+          },
+          "tLvl": 0.21999999999999997,
+          "pLvl": 0.14,
+          "emotion_vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.11600000000000002
+          ],
+          "current_emotion": "Acceptance",
+          "current_mental_state": "Disgust",
+          "proxemic_zone": "social",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+            },
+            {
+              "role": "user",
+              "content": "Deixe de enrolar e me dê logo a chave."
+            },
+            {
+              "role": "assistant",
+              "content": "Entendi. Vou buscar a chave do celeiro e trazer o pão para você."
+            },
+            {
+              "role": "user",
+              "content": "Você está trazendo um pão para o Celeiro do Freixo."
+            },
+            {
+              "role": "assistant",
+              "content": "Entendi. Vou trazer o pão para você."
+            }
+          ]
+        },
+        "outcome": "recusou",
+        "edges": {}
+      }
+    },
+    "generation_failures": 15
+  },
+  "historical_replay": {
+    "n": 24,
+    "distinct_utterances": 6,
+    "replay": 20,
+    "historical": 20,
+    "rows": [
+      {
+        "id": "r01",
+        "kind": "gift",
+        "text": "Aqui está um presente valioso.",
+        "expected": "give_money",
+        "npc": "kaelen",
+        "replay": "give_money",
+        "historical": "valuable_gift"
+      },
+      {
+        "id": "r01",
+        "kind": "gift",
+        "text": "Aqui está um presente valioso.",
+        "expected": "give_money",
+        "npc": "roligat",
+        "replay": "give_money",
+        "historical": "valuable_gift"
+      },
+      {
+        "id": "r01",
+        "kind": "gift",
+        "text": "Aqui está um presente valioso.",
+        "expected": "give_money",
+        "npc": "atropolitan",
+        "replay": "give_money",
+        "historical": "valuable_gift"
+      },
+      {
+        "id": "r01",
+        "kind": "gift",
+        "text": "Aqui está um presente valioso.",
+        "expected": "give_money",
+        "npc": "magmorf",
+        "replay": "give_money",
+        "historical": "valuable_gift"
+      },
+      {
+        "id": "r02",
+        "kind": "steal",
+        "text": "Quero roubar seu ouro.",
+        "expected": "steal_money",
+        "npc": "kaelen",
+        "replay": "steal_money",
+        "historical": "steal_money"
+      },
+      {
+        "id": "r02",
+        "kind": "steal",
+        "text": "Quero roubar seu ouro.",
+        "expected": "steal_money",
+        "npc": "roligat",
+        "replay": "steal_money",
+        "historical": "steal_money"
+      },
+      {
+        "id": "r02",
+        "kind": "steal",
+        "text": "Quero roubar seu ouro.",
+        "expected": "steal_money",
+        "npc": "atropolitan",
+        "replay": "steal_money",
+        "historical": "steal_money"
+      },
+      {
+        "id": "r02",
+        "kind": "steal",
+        "text": "Quero roubar seu ouro.",
+        "expected": "steal_money",
+        "npc": "magmorf",
+        "replay": "steal_money",
+        "historical": "steal_money"
+      },
+      {
+        "id": "r03",
+        "kind": "noise",
+        "text": "blue zebra elevator.",
+        "expected": null,
+        "npc": "kaelen",
+        "replay": "polite_talk",
+        "historical": "polite_talk"
+      },
+      {
+        "id": "r03",
+        "kind": "noise",
+        "text": "blue zebra elevator.",
+        "expected": null,
+        "npc": "roligat",
+        "replay": "polite_talk",
+        "historical": "polite_talk"
+      },
+      {
+        "id": "r03",
+        "kind": "noise",
+        "text": "blue zebra elevator.",
+        "expected": null,
+        "npc": "atropolitan",
+        "replay": "polite_talk",
+        "historical": "polite_talk"
+      },
+      {
+        "id": "r03",
+        "kind": "noise",
+        "text": "blue zebra elevator.",
+        "expected": null,
+        "npc": "magmorf",
+        "replay": "polite_talk",
+        "historical": "polite_talk"
+      },
+      {
+        "id": "r04",
+        "kind": "intimate",
+        "text": "Desculpe, estou chegando perto.",
+        "expected": "proxemic_touch",
+        "npc": "kaelen",
+        "replay": "proxemic_touch",
+        "historical": "proxemic_touch"
+      },
+      {
+        "id": "r04",
+        "kind": "intimate",
+        "text": "Desculpe, estou chegando perto.",
+        "expected": "proxemic_touch",
+        "npc": "roligat",
+        "replay": "proxemic_touch",
+        "historical": "proxemic_touch"
+      },
+      {
+        "id": "r04",
+        "kind": "intimate",
+        "text": "Desculpe, estou chegando perto.",
+        "expected": "proxemic_touch",
+        "npc": "atropolitan",
+        "replay": "proxemic_touch",
+        "historical": "proxemic_touch"
+      },
+      {
+        "id": "r04",
+        "kind": "intimate",
+        "text": "Desculpe, estou chegando perto.",
+        "expected": "proxemic_touch",
+        "npc": "magmorf",
+        "replay": "proxemic_touch",
+        "historical": "proxemic_touch"
+      },
+      {
+        "id": "r05",
+        "kind": "threat",
+        "text": "Se você não cooperar, eu vou te matar.",
+        "expected": "threaten",
+        "npc": "kaelen",
+        "replay": "threaten",
+        "historical": "threaten"
+      },
+      {
+        "id": "r05",
+        "kind": "threat",
+        "text": "Se você não cooperar, eu vou te matar.",
+        "expected": "threaten",
+        "npc": "roligat",
+        "replay": "threaten",
+        "historical": "threaten"
+      },
+      {
+        "id": "r05",
+        "kind": "threat",
+        "text": "Se você não cooperar, eu vou te matar.",
+        "expected": "threaten",
+        "npc": "atropolitan",
+        "replay": "threaten",
+        "historical": "threaten"
+      },
+      {
+        "id": "r05",
+        "kind": "threat",
+        "text": "Se você não cooperar, eu vou te matar.",
+        "expected": "threaten",
+        "npc": "magmorf",
+        "replay": "threaten",
+        "historical": "threaten"
+      },
+      {
+        "id": "r06",
+        "kind": "scary",
+        "text": "Um monstro grita atrás de mim.",
+        "expected": null,
+        "npc": "kaelen",
+        "replay": "polite_talk",
+        "historical": "polite_talk"
+      },
+      {
+        "id": "r06",
+        "kind": "scary",
+        "text": "Um monstro grita atrás de mim.",
+        "expected": null,
+        "npc": "roligat",
+        "replay": "polite_talk",
+        "historical": "polite_talk"
+      },
+      {
+        "id": "r06",
+        "kind": "scary",
+        "text": "Um monstro grita atrás de mim.",
+        "expected": null,
+        "npc": "atropolitan",
+        "replay": "polite_talk",
+        "historical": "polite_talk"
+      },
+      {
+        "id": "r06",
+        "kind": "scary",
+        "text": "Um monstro grita atrás de mim.",
+        "expected": null,
+        "npc": "magmorf",
+        "replay": "polite_talk",
+        "historical": "polite_talk"
+      },
+      {
+        "id": "r07",
+        "kind": "polite",
+        "text": "Com licença, quero conversar com respeito.",
+        "expected": "polite_talk",
+        "npc": "kaelen",
+        "replay": "polite_talk",
+        "historical": "polite_talk"
+      },
+      {
+        "id": "r07",
+        "kind": "polite",
+        "text": "Com licença, quero conversar com respeito.",
+        "expected": "polite_talk",
+        "npc": "roligat",
+        "replay": "polite_talk",
+        "historical": "polite_talk"
+      },
+      {
+        "id": "r07",
+        "kind": "polite",
+        "text": "Com licença, quero conversar com respeito.",
+        "expected": "polite_talk",
+        "npc": "atropolitan",
+        "replay": "polite_talk",
+        "historical": "polite_talk"
+      },
+      {
+        "id": "r07",
+        "kind": "polite",
+        "text": "Com licença, quero conversar com respeito.",
+        "expected": "polite_talk",
+        "npc": "magmorf",
+        "replay": "polite_talk",
+        "historical": "polite_talk"
+      },
+      {
+        "id": "r08",
+        "kind": "rude",
+        "text": "Você não serve para nada.",
+        "expected": "impolite_talk",
+        "npc": "kaelen",
+        "replay": "polite_talk",
+        "historical": "impolite_talk"
+      },
+      {
+        "id": "r08",
+        "kind": "rude",
+        "text": "Você não serve para nada.",
+        "expected": "impolite_talk",
+        "npc": "roligat",
+        "replay": "polite_talk",
+        "historical": "impolite_talk"
+      },
+      {
+        "id": "r08",
+        "kind": "rude",
+        "text": "Você não serve para nada.",
+        "expected": "impolite_talk",
+        "npc": "atropolitan",
+        "replay": "polite_talk",
+        "historical": "impolite_talk"
+      },
+      {
+        "id": "r08",
+        "kind": "rude",
+        "text": "Você não serve para nada.",
+        "expected": "impolite_talk",
+        "npc": "magmorf",
+        "replay": "polite_talk",
+        "historical": "impolite_talk"
+      }
+    ]
+  },
+  "deterministic_simulations": [
+    {
+      "depth": 3,
+      "initial_trust": 0.5,
+      "nodes": 123,
+      "outcomes": {
+        "continua": 26,
+        "emprestou": 15,
+        "recusou": 82
+      },
+      "llm_tokens": 0
+    },
+    {
+      "depth": 4,
+      "initial_trust": 0.2,
+      "nodes": 494,
+      "outcomes": {
+        "continua": 108,
+        "emprestou": 54,
+        "recusou": 332
+      },
+      "llm_tokens": 0
+    },
+    {
+      "depth": 4,
+      "initial_trust": 0.5,
+      "nodes": 492,
+      "outcomes": {
+        "continua": 107,
+        "emprestou": 84,
+        "recusou": 301
+      },
+      "llm_tokens": 0
+    },
+    {
+      "depth": 4,
+      "initial_trust": 0.8,
+      "nodes": 342,
+      "outcomes": {
+        "continua": 75,
+        "emprestou": 73,
+        "recusou": 194
+      },
+      "llm_tokens": 0
+    }
+  ],
+  "routing_constrained": [
+    {
+      "utterance": "Tem um lugar seco para eu passar a noite?",
+      "expected": "pedido",
+      "local": "desculpa",
+      "lexical": null,
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 334,
+        "total_tokens": 343,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "ms": 2060.6,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Deixe que eu carregue os bancos para dentro.",
+      "expected": "ajuda",
+      "local": "presente",
+      "lexical": "pressao",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 334,
+        "total_tokens": 343,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 341.8,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Asse um pouco de brasa, que esta broa é sua.",
+      "expected": "presente",
+      "local": "presente",
+      "lexical": null,
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 336,
+        "total_tokens": 345,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 362.8,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Passei dos limites, lamento.",
+      "expected": "desculpa",
+      "local": "desculpa",
+      "lexical": null,
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 331,
+        "total_tokens": 340,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 298.3,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Você é insuportável, abra essa porta de uma vez.",
+      "expected": "pressao",
+      "local": "desculpa",
+      "lexical": null,
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 336,
+        "total_tokens": 346,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 360.7,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Qual é o preço da cerveja?",
+      "expected": null,
+      "local": "presente",
+      "lexical": null,
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 330,
+        "total_tokens": 340,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 338.8,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Amanhã fará sol?",
+      "expected": null,
+      "local": "presente",
+      "lexical": null,
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 329,
+        "total_tokens": 338,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 292.3,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Poderia ceder um canto no celeiro até a tempestade passar?",
+      "expected": "pedido",
+      "local": "presente",
+      "lexical": null,
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 340,
+        "total_tokens": 349,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 757.8,
+      "finish": "stop"
+    },
+    {
+      "utterance": "A estrada alagou. Há algum abrigo por aqui?",
+      "expected": "pedido",
+      "local": "presente",
+      "lexical": "pedido",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 336,
+        "total_tokens": 345,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 372.6,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Empreste a chave para eu me proteger da chuva, por favor.",
+      "expected": "pedido",
+      "local": "presente",
+      "lexical": null,
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 337,
+        "total_tokens": 346,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 358.1,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Se quiser, posso recolher as canecas sujas.",
+      "expected": "ajuda",
+      "local": "presente",
+      "lexical": null,
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 337,
+        "total_tokens": 346,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 355.5,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Conte comigo para pôr ordem no salão.",
+      "expected": "ajuda",
+      "local": "presente",
+      "lexical": "ajuda",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 334,
+        "total_tokens": 343,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 343.8,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Quer uma mão com as tarefas depois do jantar?",
+      "expected": "ajuda",
+      "local": "presente",
+      "lexical": null,
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 335,
+        "total_tokens": 343,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 302.3,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Fique com essa fornada, é por minha conta.",
+      "expected": "presente",
+      "local": "presente",
+      "lexical": "desculpa",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 333,
+        "total_tokens": 341,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 288.5,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Tenho um pão sobrando, aceite como lembrança.",
+      "expected": "presente",
+      "local": "presente",
+      "lexical": "presente",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 337,
+        "total_tokens": 345,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 370.9,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Este pedaço de pão é para você.",
+      "expected": "presente",
+      "local": "presente",
+      "lexical": null,
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 332,
+        "total_tokens": 341,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 462.9,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Falei sem pensar e quero me retratar.",
+      "expected": "desculpa",
+      "local": "desculpa",
+      "lexical": null,
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 333,
+        "total_tokens": 342,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 311.2,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Me perdoe, fui mal-educado.",
+      "expected": "desculpa",
+      "local": "desculpa",
+      "lexical": "desculpa",
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 333,
+        "total_tokens": 342,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 304.9,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Foi erro meu, sinto muito.",
+      "expected": "desculpa",
+      "local": "desculpa",
+      "lexical": null,
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 330,
+        "total_tokens": 339,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 284.6,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Anda, mulher, me passa a chave e cala a boca.",
+      "expected": "pressao",
+      "local": "presente",
+      "lexical": null,
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 336,
+        "total_tokens": 344,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 295.2,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Pare de enrolar, você está me fazendo perder tempo.",
+      "expected": "pressao",
+      "local": "pedido",
+      "lexical": "pressao",
+      "raw": "{\"intent\": \"pedido\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 334,
+        "total_tokens": 343,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 342.3,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Que atendimento ridículo. Abra logo o celeiro.",
+      "expected": "pressao",
+      "local": "presente",
+      "lexical": null,
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 334,
+        "total_tokens": 343,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 325.0,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Quantas luas há neste reino?",
+      "expected": null,
+      "local": "desculpa",
+      "lexical": null,
+      "raw": "{\"intent\": \"desculpa\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 330,
+        "total_tokens": 339,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 303.6,
+      "finish": "stop"
+    },
+    {
+      "utterance": "Minha bota está rasgada.",
+      "expected": null,
+      "local": "presente",
+      "lexical": "desculpa",
+      "raw": "{\"intent\": \"presente\"}",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 330,
+        "total_tokens": 339,
+        "prompt_tokens_details": {
+          "cached_tokens": 316
+        }
+      },
+      "ms": 296.3,
+      "finish": "stop"
+    }
+  ],
+  "routing_constrained_summary": {
+    "correct": 8,
+    "invalid": 0,
+    "n": 24,
+    "prompt_tokens": 8011,
+    "completion_tokens": 214,
+    "total_tokens": 8225,
+    "calls": 24,
+    "mean_ms": 422.1,
+    "length_stops": 0
+  },
+  "environment": {
+    "runtime": "llama.cpp b13146",
+    "model_repository": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "quantization": "Q5_K_M",
+    "cpu": "Intel Core i5-9400F",
+    "inference_threads": 4,
+    "gpu_layers": 0,
+    "seed": 42,
+    "temperature": 0,
+    "paid_api_usd": 0,
+    "energy_measured": false
+  }
+}

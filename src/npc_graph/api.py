@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from .graph import NPCGraph
 from .llm import make_llm
 from .models import InteractionRequest, InteractionResponse
+from .tavern_api import mount_tavern
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 WEB_DIR = PROJECT_ROOT / "web"
@@ -128,6 +129,8 @@ def create_app(llm: Any | None = None, *, use_llm: bool | None = None) -> FastAP
             state=result,
         )
         return response
+
+    mount_tavern(app, PROJECT_ROOT)
 
     if WEB_DIR.exists():
         app.mount("/", StaticFiles(directory=str(WEB_DIR), html=True), name="web")
