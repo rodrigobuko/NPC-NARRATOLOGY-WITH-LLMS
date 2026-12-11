@@ -96,7 +96,9 @@ async function start() {
     state = await request();
     mode.querySelector('option[value="live"]').disabled = !state.live_available;
     if (!state.live_available) mode.value = "tree";
-    byId("mode-status").textContent = mode.value === "live"
+    byId("mode-status").textContent = mode.value === "tree" && state.experiment
+      ? 'Experimento · falas compiladas com LLM offline'
+      : mode.value === "live"
       ? "O modelo escreve a fala durante a partida."
       : state.live_available ? "A fala vem da árvore já gerada."
         : "Modo ao vivo requer um modelo local configurado.";
@@ -151,7 +153,7 @@ async function send(text, intent = null) {
       `Confiança · ${before.trust.toFixed(2)} → ${state.trust.toFixed(2)}`,
       `Estado mental · ${state.emotion}`,
       ...(state.intent ? [`Fator cultural · ${state.cultural_factor.toFixed(3)}`, `Postura · ${state.posture}`] : []),
-      `Origem da fala · ${state.source}`,
+      `Origem da fala · ${state.source === "llm" ? "LLM offline (árvore)" : state.source}`,
       ...(state.model ? [`Modelo · ${state.model}`, `Latência da LLM · ${state.latency_ms} ms`,
         `Tokens · ${state.usage?.prompt_tokens ?? "–"} entrada / ${state.usage?.completion_tokens ?? "–"} saída`,
         `Tentativas · ${state.attempts}`, ...(state.fallback_reason ? [`Motivo da substituição · ${state.fallback_reason}`] : [])] : []),

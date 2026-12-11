@@ -259,27 +259,32 @@ def snapshot(state: dict) -> dict:
 
 
 def realize(llm, before, after, intent, examples, narrative):
+    state = {key: after[key] for key in (
+        "tLvl", "current_mental_state", "emotion_vector", "cultural_dimensions", "ocean_personality",
+    )}
     prompt = (
-        f"{WORLD}\nHistórico: {json.dumps(before['messages'], ensure_ascii=False)}\n"
-        f"Intenção do jogador: {intent}. Exemplos: {examples}.\n"
-        f"Estado calculado da NPC: {json.dumps({k: v for k, v in after.items() if k != 'messages'}, ensure_ascii=False)}.\n"
-        f"Acontecimento obrigatório: {narrative}\n"
-        "Retorne apenas JSON com 'examples' (três paráfrases da fala do jogador) e 'reply' "
-        "(uma fala curta de Marta em português). Respeite os fatos do mundo e o acontecimento; "
-        "não invente personagens, objetos ou outros resultados."
+        "Escreva um turno de RPG em português num objeto JSON. O viajante fala primeiro, Marta responde. "
+        "No campo examples, escreva uma nova maneira de o VIAJANTE expressar a intenção, seguindo o exemplo. "
+        "No campo reply, escreva a reação de MARTA, a dona da taverna. A reação deve realizar o desfecho indicado. "
+        "Uma frase por personagem. Não copie nenhuma fala do histórico.\n"
+        f"Intenção do jogador: {intent}. Exemplo: {examples[0]}\n"
+        f"Desfecho obrigatório: {narrative}\n"
+        f"Estado calculado de Marta: {json.dumps(state, ensure_ascii=False)}.\n"
+        f"Mundo: {WORLD}\nHistórico: {json.dumps(before['messages'], ensure_ascii=False)}"
     )
     obj = parse_json_object(_invoke(llm, [HumanMessage(content=prompt)]))
     if not isinstance(obj, dict):
         raise ValueError("Resposta sintética inválida")
     variants, reply = obj.get("examples"), obj.get("reply")
     if (not isinstance(reply, str) or not 0 < len(reply.strip()) <= 400
-            or not isinstance(variants, list) or len(variants) != 3
+            or not isinstance(variants, list) or not 1 <= len(variants) <= 3
             or any(not isinstance(v, str) or not 0 < len(v.strip()) <= 240 for v in variants)):
         raise ValueError("Fala ou paráfrases sintéticas fora do esquema")
     return list(dict.fromkeys([*examples, *(v.strip() for v in variants)])), reply.strip()
 
 
-def compile_tree(depth=3, trust=.5, llm=None, *, culture=None, ocean=None, emotion=None):
+def compile_tree(depth=3, trust=.5, llm=None, *, culture=None, ocean=None, emotion=None,
+                 intents=None, validate=None):
     profile = dict(PROFILE)
     if culture is not None:
         profile["cultural_dimensions"] = {**PROFILE["cultural_dimensions"], **culture}
@@ -293,13 +298,14 @@ def compile_tree(depth=3, trust=.5, llm=None, *, culture=None, ocean=None, emoti
     }))
     nodes = {}
     failures = 0
+    choices = CHOICES if intents is None else {key: CHOICES[key] for key in intents}
 
     def expand(node_id, before, depth_left, bread, ending=None):
         nonlocal failures
         node = nodes[node_id] = {"state": before, "outcome": ending, "edges": {}}
         if ending:
             return
-        for intent, choice in CHOICES.items():
+        for intent, choice in choices.items():
             if intent == "presente" and not bread:
                 continue
             child_id = f"{node_id}/{intent}"
@@ -334,15 +340,21 @@ def compile_tree(depth=3, trust=.5, llm=None, *, culture=None, ocean=None, emoti
                     "presente": "Ponha o pão ali. Ainda preciso entender o que você quer em troca.",
                     "desculpa": "Ouvi seu pedido de desculpas. Preciso de um tempo.",
                 }[intent]
+            authored_reply = reply
             source = "escrito"
             examples = list(choice.examples)
             if llm is not None:
                 try:
                     examples, reply = realize(llm, before, after, intent, examples, narrative)
+                    if validate is not None:
+                        examples, reply = validate(intent, choice.examples, examples, reply, outcome, before)
                     source = "llm"
                 except Exception as exc:
                     failures += 1
-                    node.setdefault("generation_errors", {})[intent] = type(exc).__name__
+                    reason = str(exc) if type(exc) is ValueError else type(exc).__name__
+                    node.setdefault("generation_errors", {})[intent] = reason
+                    examples = list(choice.examples)
+                    reply = authored_reply
             utterance = next((example for example in examples if example not in choice.examples), examples[0])
             after["messages"] = [
                 *before["messages"],
@@ -353,6 +365,7 @@ def compile_tree(depth=3, trust=.5, llm=None, *, culture=None, ocean=None, emoti
                 "next": child_id, "action": choice.action, "examples": examples,
                 "utterance": utterance, "reply": reply, "source": source, "posture": turn["npc_posture"],
                 "cultural_factor": turn["cf"], "narrative": narrative,
+                "mental_factor": turn["mental_factor"], "trace": turn["trace"],
             }
             expand(child_id, after, depth_left - 1, bread and intent != "presente", outcome)
 

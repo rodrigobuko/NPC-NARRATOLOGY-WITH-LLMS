@@ -192,3 +192,39 @@ def test_live_retries_a_repeated_answer_and_keeps_the_state(monkeypatch, tmp_pat
     assert result["attempts"] == 2
     assert result["usage"]["completion_tokens"] == 20
     assert requests[0]["temperature"] > 0.2
+
+
+def test_offline_compiler_reuses_generated_history_and_keeps_rejections_auditable():
+    import json
+
+    from npc_graph.tavern import compile_tree
+
+    class Generator:
+        def __init__(self):
+            self.prompts = []
+
+        def invoke(self, messages):
+            self.prompts.append(messages[0].content)
+            return json.dumps({
+                "examples": ["A senhora me deixaria dormir no salão até o amanhecer?"],
+                "reply": "Antes, fale um pouco de onde você veio.",
+            })
+
+    model = Generator()
+
+    def validate(intent, anchors, examples, reply, outcome, before):
+        if outcome:
+            raise ValueError("a fala não comunica o desfecho")
+        return [examples[-1], *anchors], reply
+
+    tree = compile_tree(depth=2, llm=model, intents=("pedido",), validate=validate)
+    first = tree["nodes"]["inicio"]["edges"]["pedido"]
+    assert first["source"] == "llm"
+    assert first["examples"][0] == first["utterance"]
+    assert first["trace"]
+    assert first["reply"] in model.prompts[1]
+    assert first["utterance"] in model.prompts[1]
+    rejected = tree["nodes"][first["next"]]
+    assert rejected["generation_errors"]["pedido"] == "a fala não comunica o desfecho"
+    assert rejected["edges"]["pedido"]["source"] == "escrito"
+    assert rejected["edges"]["pedido"]["utterance"] != first["utterance"]

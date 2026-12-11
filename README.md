@@ -194,3 +194,13 @@ Resposta mantém `new_tLvl`, `emotion`, `cultural_factor`, `npc_response` e adic
 ## O que testar para avaliar a ideia
 
 Veja `docs/future_paper.md`. Resumo: fidelidade matemática, alinhamento cultural/emocional, compreensão de respostas variadas, robustez de schema, custo/latência, e se é possível construir uma base grande de cenários que prepare o NPC para muitas respostas — sem perder a matemática do paper.
+
+## Experimento da árvore gerada com LLM
+
+Leia [como a pesquisa funciona](docs/como-a-pesquisa-funciona.md) para ver a
+correspondência entre o artigo, o pipeline e os arquivos de evidência.
+O experimento expande duas árvores a partir de estados do LangGraph, usando
+uma LLM local para escrever falas do viajante e de Marta. Os
+[arquivos da execução](entregaveis/experimento-arvore-llm/) incluem as
+gerações aceitas, as rejeições, os estados, a reexecução das transições e os
+tokens reportados por chamada.

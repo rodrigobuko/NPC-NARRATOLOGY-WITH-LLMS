@@ -1,0 +1,36 @@
+[
+  {
+    "perfil": "incerta",
+    "confianca_inicial": 0.5,
+    "nos": 13,
+    "arestas": 12,
+    "fala_escrita": 10,
+    "reexecucoes_ok": 12,
+    "prompt_tokens": 7133,
+    "completion_tokens": 656,
+    "total_tokens": 7789,
+    "calls": 12,
+    "mean_ms": 12820.2,
+    "length_stops": 0,
+    "llm": 2,
+    "pares_gerados_aceitos": 0,
+    "falas_de_marta_recuperadas_em_folhas": 2
+  },
+  {
+    "perfil": "confiante",
+    "confianca_inicial": 0.8,
+    "nos": 10,
+    "arestas": 9,
+    "fala_escrita": 7,
+    "reexecucoes_ok": 9,
+    "prompt_tokens": 5312,
+    "completion_tokens": 477,
+    "total_tokens": 5789,
+    "calls": 9,
+    "mean_ms": 8681.2,
+    "length_stops": 0,
+    "llm": 2,
+    "pares_gerados_aceitos": 0,
+    "falas_de_marta_recuperadas_em_folhas": 2
+  }
+]

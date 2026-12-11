@@ -199,6 +199,7 @@ def mount_tavern(app: FastAPI, project_root: Path) -> None:
         return {
             **describe(tree["root"]), "world": tree["world"], "reply": tree["intro"],
             "local_available": bool(model), "live_available": bool(live_model),
+            "experiment": tree.get("experiment"),
         }
 
     @app.post("/api/taverna")

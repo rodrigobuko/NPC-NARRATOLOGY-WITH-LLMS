@@ -57,3 +57,12 @@ variou: uma resposta introduziu a despensa sem motivo, e uma fala no
 desfecho ignorou a hospedagem. Esses exemplos motivaram as últimas
 validações por frase e de concessão de hospedagem. Os registros preservam
 as saídas observadas antes dessas duas validações.
+
+## Árvore gerada e auditada
+
+A referência principal para a apresentação é
+[Como a pesquisa funciona](../docs/como-a-pesquisa-funciona.md).
+Em [experimento-arvore-llm/](experimento-arvore-llm/) estão os arquivos
+dos dois cenários pareados, a origem de cada fala e a reexecução do
+simulador. O [vídeo da árvore offline](experimento-arvore-llm/demo-arvore-offline.mp4)
+reproduz uma fala gerada antes do jogo, com origem registrada na interface.

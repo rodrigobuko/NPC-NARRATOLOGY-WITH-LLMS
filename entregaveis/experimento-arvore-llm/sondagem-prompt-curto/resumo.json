@@ -1,0 +1,32 @@
+[
+  {
+    "perfil": "incerta",
+    "confianca_inicial": 0.5,
+    "nos": 13,
+    "arestas": 12,
+    "fala_escrita": 11,
+    "reexecucoes_ok": 12,
+    "llm": 1,
+    "prompt_tokens": 7133,
+    "completion_tokens": 858,
+    "total_tokens": 7991,
+    "calls": 12,
+    "mean_ms": 15196.1,
+    "length_stops": 1
+  },
+  {
+    "perfil": "confiante",
+    "confianca_inicial": 0.8,
+    "nos": 10,
+    "arestas": 9,
+    "fala_escrita": 7,
+    "reexecucoes_ok": 9,
+    "llm": 2,
+    "prompt_tokens": 5312,
+    "completion_tokens": 668,
+    "total_tokens": 5980,
+    "calls": 9,
+    "mean_ms": 9456.7,
+    "length_stops": 1
+  }
+]
