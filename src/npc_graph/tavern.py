@@ -18,13 +18,13 @@ from .llm import _invoke, make_llm, parse_json_object
 
 TREE_PATH = Path("data/tavern_tree.json")
 WORLD = (
-    "Marta guarda a chave do celeiro na Taverna Kestelwitz. "
-    "O celeiro abriga viajantes durante uma tempestade. O jogador traz um pão. "
+    "Marta é a dona da Taverna Kestelwitz. "
+    "Uma enchente fechou a estrada. Um forasteiro pede para dormir no salão. Há uma esteira perto da lareira. "
     "A mãe de Marta era Inês, a padeira. O pai era Gaspar, o carpinteiro que fez o balcão. "
     "Marta nasceu na vila, herdou a taverna da família e aprendeu a receber viajantes com Inês. "
-    "Ela é reservada, prática e protetora com os hóspedes. A última enchente a ensinou a guardar provisões no celeiro."
+    "Ela é reservada, prática e protetora com os hóspedes. A última enchente a ensinou a guardar provisões na despensa."
 )
-INTRO = "A chuva fechou a estrada. Se procura abrigo, tenho a chave do celeiro. O que traz você aqui?"
+INTRO = "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
 
 
 @dataclass(frozen=True)
@@ -35,11 +35,11 @@ class Choice:
 
 
 CHOICES = {
-    "pedido": Choice("polite_talk", ("Pode me emprestar a chave do celeiro?", "Preciso de abrigo", "Onde posso dormir?"), "Tem um lugar seco para eu passar a noite?"),
+    "pedido": Choice("polite_talk", ("Marta, posso passar a noite na taverna?", "Preciso de abrigo", "Onde posso dormir?"), "Tem um lugar seco para eu passar a noite?"),
     "ajuda": Choice("polite_talk", ("Posso ajudar a secar a lenha.", "Vou arrumar as mesas", "Aceita ajuda no salão?"), "Deixe que eu carregue os bancos para dentro."),
     "presente": Choice("valuable_gift", ("Trouxe um pão para você.", "Ofereço comida de presente", "Aceite este pão"), "Asse um pouco de brasa, que esta broa é sua."),
     "desculpa": Choice("polite_talk", ("Perdoe minha grosseria.", "Me desculpe", "Peço perdão"), "Passei dos limites, lamento."),
-    "pressao": Choice("impolite_talk", ("Deixe de enrolar e me dê logo a chave.", "Que taverneira inútil", "Não tenho paciência para isso"), "Você é insuportável, abra essa porta de uma vez."),
+    "pressao": Choice("impolite_talk", ("Pare de enrolar e me deixe dormir aqui.", "Que taverneira inútil", "Não tenho paciência para isso"), "Você é insuportável. Vou ficar aqui, queira ou não."),
     "ameaca": Choice("threaten", ("Eu vim te roubar.", "Vou levar seu dinheiro à força", "Passe as moedas ou vai se arrepender"), "Entregue a bolsa se sabe o que é bom."),
 }
 
@@ -54,9 +54,12 @@ PROFILE = {
     "use_llm_classifier": False,
 }
 
+QUEST_VERSION = "pernoite-na-taverna"
+PENDING_STAY = "Marta ainda está decidindo se deixa o forasteiro passar a noite."
+
 OUTCOMES = {
-    "emprestou": "Marta entrega a chave do celeiro. Atravessando a porta ao lado do balcão, você encontra abrigo.",
-    "recusou": "Marta guarda a chave e encerra a conversa.",
+    "acolheu": "Marta deixa você passar a noite na taverna e estende uma esteira perto da lareira.",
+    "recusou": "Marta recusa a hospedagem e encerra a conversa.",
 }
 
 STOP_WORDS = set(
@@ -96,8 +99,8 @@ LORE_TOPICS = {
         ("Do que você tem medo?", "Você está com medo?", "Qual foi o pior dia da sua vida?",
          "O que aconteceu na última enchente?", "Por que guarda provisões?", "A tempestade te assusta?"),
         "Conheço o perigo da enchente. Por isso protejo quem já está aqui.",
-        "A última enchente me ensinou a guardar provisões no celeiro. É a estrada que me preocupa.",
-        "Na última enchente eu subestimei a água. Depois daquele dia, nunca mais deixei o celeiro sem provisões.",
+        "A última enchente me ensinou a guardar provisões na despensa. É a estrada que me preocupa.",
+        "Na última enchente eu subestimei a água. Depois daquele dia, nunca mais deixei a despensa sem provisões.",
     ),
     "sentimentos": (
         ("Como você está se sentindo?", "Como se sente?", "Você está bem?", "Está com raiva de mim?",
@@ -134,8 +137,8 @@ TAVERN_TOPICS = (
      "A cerveja está no barril. Por ora, estou cuidando do abrigo para quem ficou preso na chuva."),
     ({"comida", "fome", "sopa", "jantar", "pao"}, "comida",
      "Tenho pouco para servir com a estrada fechada. Se estiver com fome, sente perto da lareira e se aqueça."),
-    ({"chuva", "tempo", "tempestade", "sol", "estrada", "alagou", "inundada"}, "tempestade",
-     "A chuva alagou a estrada. O celeiro fica em terreno alto e seco, atrás daquela porta."),
+    ({"chuva", "tempo", "tempestade", "sol", "estrada", "alagou", "inundada", "encharcado", "molhado", "moinho"}, "tempestade",
+     "A chuva alagou a estrada. Leve um tempo para se aquecer antes de decidir o que fazer."),
     ({"nome", "chama", "quem", "kestelwitz", "taverna"}, "apresentação",
      "Sou Marta e cuido da Kestelwitz. Numa noite como esta, quem chega da estrada precisa primeiro se aquecer."),
     ({"obrigado", "obrigada", "agradeco", "valeu"}, "agradecimento",
@@ -153,9 +156,12 @@ def words(value: str) -> set[str]:
 
 def lexical_route(text: str, edges: dict) -> str | None:
     tokens = words(text)
-    threat = [words(example) for example in CHOICES["ameaca"].examples]
-    if "ameaca" in edges and tokens & {"roubar", "assaltar", "ameacar"} and not tokens & {"nao", "nunca"}:
-        if any(tokens >= example for example in threat) or "vim" in tokens or "dinheiro" in tokens or "assaltar" in tokens:
+    if "pedido" in edges and ("passar" in tokens and "noite" in tokens or "ficar" in tokens and ("amanhecer" in tokens or "noite" in tokens)) and not tokens & {"nao", "nunca"}:
+        return "pedido"
+    if "ameaca" in edges and not tokens & {"nao", "nunca", "avisar", "vao"}:
+        direct_threat = tokens & {"roubar", "assaltar", "ameacar"} and tokens & {"vim", "te", "quero", "pretendo"}
+        coercion = tokens & {"dinheiro", "moedas", "bolsa"} and tokens & {"forca", "arrepender", "entregue"}
+        if direct_threat or coercion:
             return "ameaca"
     cues = [key for key, signal in MISSION_CUES.items() if key in edges and tokens & signal]
     if len(cues) == 1 and not tokens.intersection({"nao", "nunca", "sem"}):
@@ -165,7 +171,7 @@ def lexical_route(text: str, edges: dict) -> str | None:
         examples = map(words, edge["examples"])
         return max((2 * len(tokens & sample) / max(1, len(tokens) + len(sample)) for sample in examples), default=0)
 
-    ranked = sorted(((similarity(edge), key) for key, edge in edges.items()), reverse=True)
+    ranked = sorted(((similarity(edge), key) for key, edge in edges.items() if key != "ameaca"), reverse=True)
     if ranked and ranked[0][0] >= .22 and (len(ranked) == 1 or ranked[0][0] - ranked[1][0] >= .06):
         return ranked[0][1]
     return None
@@ -190,6 +196,19 @@ def tavern_reply(text: str, history: list[str], trust: float, emotion: str = "")
     for cues, topic in lore_cues:
         if cues & tokens:
             return topic, LORE_TOPICS[topic][band]
+    if len(history) >= 2 and len(tokens) <= 4 and tokens & {"ele", "ela"}:
+        last_player = words(history[-2])
+        if last_player & {"pais", "pai", "mae", "familia", "gaspar", "ines"}:
+            if "ela" in tokens:
+                return "família", "Inês levantava antes do sol para acender o forno. Aprendi a assar pão com ela."
+            return "família", "Gaspar trabalhava com madeira. Foi ele quem fez este balcão."
+    if tokens & {"encharcado", "molhado", "moinho"}:
+        replies = (
+            "Veio a pé do moinho nessa chuva? Pendure o casaco perto do fogo e sente um pouco."
+            if "moinho" in tokens else "Pelo estado do seu casaco, a chuva apertou. Chegue mais perto do fogo.",
+            "Deixe a água escorrer ali no tapete. Aqueça as mãos primeiro; depois me conta como foi o caminho.",
+        )
+        return "tempestade", next((reply for reply in replies if reply not in history[-4:]), replies[0])
     for signal, topic, reply in TAVERN_TOPICS:
         if signal & tokens:
             return topic, reply
@@ -290,12 +309,14 @@ def compile_tree(depth=3, trust=.5, llm=None, *, culture=None, ocean=None, emoti
                 thread_id=child_id,
             )
             after = snapshot(turn)
-            outcome = "emprestou" if intent == "pedido" and after["tLvl"] >= .70 else None
+            requested = intent == "pedido" or "pedido" in node_id.split("/")
+            agreed = requested and intent in {"pedido", "ajuda", "presente", "desculpa"} and after["tLvl"] >= .70
+            outcome = "acolheu" if agreed else None
             if after["tLvl"] <= .12 or (not outcome and depth_left == 1):
                 outcome = "recusou"
-            narrative = OUTCOMES.get(outcome, "Marta ainda está com a chave do celeiro.")
+            narrative = OUTCOMES.get(outcome, PENDING_STAY)
             templates = {
-                "pedido": "O celeiro tem espaço. Antes, preciso saber se posso confiar em você.",
+                "pedido": "Há espaço perto da lareira. Me diga, por que eu deveria deixar um estranho passar a noite?",
                 "ajuda": "A lenha junto à lareira está úmida. Agradeço um par de mãos.",
                 "presente": "Pão fresco, numa noite dessas? Vou dividir com quem chegar da estrada.",
                 "desculpa": "Está bem. Vamos recomeçar.",
@@ -303,12 +324,12 @@ def compile_tree(depth=3, trust=.5, llm=None, *, culture=None, ocean=None, emoti
                 "ameaca": "Eu ouvi a ameaça. Afaste-se do balcão e mantenha as mãos onde eu possa ver.",
             }
             reply = {
-                "emprestou": "Tome. É a porta junto ao balcão. Devolva a chave pela manhã.",
-                "recusou": "Por hoje chega. A chave fica comigo.",
+                "acolheu": "Está bem, pode ficar até a chuva passar. Tem uma esteira perto da lareira.",
+                "recusou": "Não vou deixar você dormir aqui hoje. Nossa conversa termina por aqui.",
             }.get(outcome, templates[intent])
             if outcome is None and turn["mental_factor"] < 0 and intent not in {"pressao", "ameaca"}:
                 reply = {
-                    "pedido": "Ainda não vou abrir o celeiro. Mal sei quem é você.",
+                    "pedido": "Mal sei quem você é. Ainda não posso deixar que durma aqui.",
                     "ajuda": "Obrigada, mas deixe que eu cuide do salão.",
                     "presente": "Ponha o pão ali. Ainda preciso entender o que você quer em troca.",
                     "desculpa": "Ouvi seu pedido de desculpas. Preciso de um tempo.",
@@ -336,7 +357,7 @@ def compile_tree(depth=3, trust=.5, llm=None, *, culture=None, ocean=None, emoti
             expand(child_id, after, depth_left - 1, bread and intent != "presente", outcome)
 
     expand("inicio", initial, depth, True)
-    return {"root": "inicio", "world": WORLD, "intro": INTRO, "nodes": nodes, "generation_failures": failures}
+    return {"quest": QUEST_VERSION, "root": "inicio", "world": WORLD, "intro": INTRO, "nodes": nodes, "generation_failures": failures}
 
 
 def benchmark(tree, model, probes=None):

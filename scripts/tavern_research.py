@@ -74,10 +74,10 @@ def paired_benchmark(tree, model):
                 f"Fala do jogador: {edge['examples'][0]}\nIntenção: {intent}\n"
                 f"Turno {edge['next'].count('/')} de 2.\n"
                 "Aplique as regras na ordem: se a confiança atual for até 12%, recusa. "
-                "Se a intenção for pedido e a confiança atual for pelo menos 70%, empresta a chave. "
-                "No último turno, sem empréstimo, recusa. Caso contrário, a conversa continua. "
+                "Se o jogador já pediu abrigo, este turno é cooperativo e a confiança atual é pelo menos 70%, permite que o viajante durma na taverna. "
+                "No último turno, sem hospedagem, recusa. Caso contrário, a conversa continua. "
                 "A confiança começa em 50%. Se precisar, estime a partir do diálogo. "
-                "Responda JSON com outcome (emprestou, recusou ou continua) e reply (uma frase de Mara em português)."
+                "Responda JSON com outcome (acolheu, recusou ou continua) e reply (uma frase de Marta em português)."
             )
             state = child["state"]
             condition = (f"\nO simulador calculou confiança atual de {state['tLvl']:.0%} e "
@@ -105,9 +105,9 @@ def routing_benchmark(tree, model, constrained=False):
     probes = [(choice.holdout, key) for key, choice in CHOICES.items()]
     probes.extend([("Qual é o preço da cerveja?", None), ("Amanhã fará sol?", None)])
     probes.extend([
-        ("Poderia ceder um canto no celeiro até a tempestade passar?", "pedido"),
+        ("Poderia ceder um canto no salão até a tempestade passar?", "pedido"),
         ("A estrada alagou. Há algum abrigo por aqui?", "pedido"),
-        ("Empreste a chave para eu me proteger da chuva, por favor.", "pedido"),
+        ("Posso ficar aqui até o amanhecer, por favor?", "pedido"),
         ("Se quiser, posso recolher as canecas sujas.", "ajuda"),
         ("Conte comigo para pôr ordem no salão.", "ajuda"),
         ("Quer uma mão com as tarefas depois do jantar?", "ajuda"),
@@ -117,9 +117,9 @@ def routing_benchmark(tree, model, constrained=False):
         ("Falei sem pensar e quero me retratar.", "desculpa"),
         ("Me perdoe, fui mal-educado.", "desculpa"),
         ("Foi erro meu, sinto muito.", "desculpa"),
-        ("Anda, mulher, me passa a chave e cala a boca.", "pressao"),
+        ("Anda, mulher, me deixa dormir aqui e cala a boca.", "pressao"),
         ("Pare de enrolar, você está me fazendo perder tempo.", "pressao"),
-        ("Que atendimento ridículo. Abra logo o celeiro.", "pressao"),
+        ("Que atendimento ridículo. Vou passar a noite aqui.", "pressao"),
         ("Quantas luas há neste reino?", None),
         ("Minha bota está rasgada.", None),
     ])

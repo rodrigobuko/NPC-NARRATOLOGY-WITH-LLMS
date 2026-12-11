@@ -1,0 +1,351 @@
+{
+  "model": "kestelwitz-local",
+  "records": [
+    {
+      "case": "mesma entrada",
+      "input": {
+        "node": "inicio",
+        "mode": "live",
+        "text": "Vim do moinho e estou encharcado.",
+        "history": [
+          "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        ]
+      },
+      "result": {
+        "node": "inicio/ameaca",
+        "choices": {
+          "pedido": "Marta, posso passar a noite na taverna?",
+          "ajuda": "Posso ajudar a secar a lenha.",
+          "presente": "Trouxe um pão para você.",
+          "desculpa": "Perdoe minha grosseria.",
+          "pressao": "Pare de enrolar e me deixe dormir aqui.",
+          "ameaca": "Eu vim te roubar."
+        },
+        "trust": 0.36,
+        "emotion": "Anger",
+        "emotion_vector": [
+          -0.015000000000000003,
+          -0.11000000000000001,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true,
+        "router": "léxico",
+        "intent": "ameaca",
+        "mode": "live",
+        "action": "threaten",
+        "reply": "Eu ouvi a ameaça. Afaste-se do balcão e mantenha as mãos onde eu possa ver.",
+        "source": "fallback_arvore",
+        "posture": "[Recua em alerta, postura defensiva, sem sorrir.]",
+        "cultural_factor": 0.674536878161602,
+        "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+        "model": "kestelwitz-local",
+        "usage": {
+          "prompt_tokens": 865,
+          "completion_tokens": 46,
+          "total_tokens": 911
+        },
+        "attempts": 2,
+        "fallback_reason": "papel de Marta incompatível",
+        "latency_ms": 5347
+      }
+    },
+    {
+      "case": "mesma entrada",
+      "input": {
+        "node": "inicio",
+        "mode": "live",
+        "text": "Vim do moinho e estou encharcado.",
+        "history": [
+          "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        ]
+      },
+      "result": {
+        "node": "inicio/ameaca",
+        "choices": {
+          "pedido": "Marta, posso passar a noite na taverna?",
+          "ajuda": "Posso ajudar a secar a lenha.",
+          "presente": "Trouxe um pão para você.",
+          "desculpa": "Perdoe minha grosseria.",
+          "pressao": "Pare de enrolar e me deixe dormir aqui.",
+          "ameaca": "Eu vim te roubar."
+        },
+        "trust": 0.36,
+        "emotion": "Anger",
+        "emotion_vector": [
+          -0.015000000000000003,
+          -0.11000000000000001,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true,
+        "router": "léxico",
+        "intent": "ameaca",
+        "mode": "live",
+        "action": "threaten",
+        "reply": "Eu ouvi a ameaça. Afaste-se do balcão e mantenha as mãos onde eu possa ver.",
+        "source": "fallback_arvore",
+        "posture": "[Recua em alerta, postura defensiva, sem sorrir.]",
+        "cultural_factor": 0.674536878161602,
+        "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+        "model": "kestelwitz-local",
+        "usage": {
+          "prompt_tokens": 865,
+          "completion_tokens": 42,
+          "total_tokens": 907
+        },
+        "attempts": 2,
+        "fallback_reason": "papel de Marta incompatível",
+        "latency_ms": 5077
+      }
+    },
+    {
+      "case": "mesma entrada",
+      "input": {
+        "node": "inicio",
+        "mode": "live",
+        "text": "Vim do moinho e estou encharcado.",
+        "history": [
+          "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        ]
+      },
+      "result": {
+        "node": "inicio/ameaca",
+        "choices": {
+          "pedido": "Marta, posso passar a noite na taverna?",
+          "ajuda": "Posso ajudar a secar a lenha.",
+          "presente": "Trouxe um pão para você.",
+          "desculpa": "Perdoe minha grosseria.",
+          "pressao": "Pare de enrolar e me deixe dormir aqui.",
+          "ameaca": "Eu vim te roubar."
+        },
+        "trust": 0.36,
+        "emotion": "Anger",
+        "emotion_vector": [
+          -0.015000000000000003,
+          -0.11000000000000001,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true,
+        "router": "léxico",
+        "intent": "ameaca",
+        "mode": "live",
+        "action": "threaten",
+        "reply": "Entendi. De onde vem essa ameaça?",
+        "source": "llm_ao_vivo",
+        "posture": "[Recua em alerta, postura defensiva, sem sorrir.]",
+        "cultural_factor": 0.674536878161602,
+        "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+        "model": "kestelwitz-local",
+        "usage": {
+          "prompt_tokens": 423,
+          "completion_tokens": 18,
+          "total_tokens": 441
+        },
+        "attempts": 1,
+        "latency_ms": 1861
+      }
+    },
+    {
+      "case": "conversa com histórico",
+      "input": {
+        "node": "inicio",
+        "mode": "live",
+        "text": "Me conte quem são os seus pais?",
+        "history": [
+          "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?"
+        ]
+      },
+      "result": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Marta, posso passar a noite na taverna?",
+          "ajuda": "Posso ajudar a secar a lenha.",
+          "presente": "Trouxe um pão para você.",
+          "desculpa": "Perdoe minha grosseria.",
+          "pressao": "Pare de enrolar e me deixe dormir aqui.",
+          "ameaca": "Eu vim te roubar."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true,
+        "router": "biografia",
+        "intent": null,
+        "mode": "live",
+        "reply": "Minha mãe, Inês, fazia pão. Meu pai, Gaspar, era carpinteiro.",
+        "topic": "família",
+        "source": "fallback_arvore",
+        "model": "kestelwitz-local",
+        "usage": {
+          "prompt_tokens": 855,
+          "completion_tokens": 104,
+          "total_tokens": 959
+        },
+        "attempts": 2,
+        "fallback_reason": "biografia incompatível",
+        "latency_ms": 7137
+      }
+    },
+    {
+      "case": "conversa com histórico",
+      "input": {
+        "node": "inicio",
+        "mode": "live",
+        "text": "E o que ele fazia?",
+        "history": [
+          "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?",
+          "Me conte quem são os seus pais?",
+          "Minha mãe, Inês, fazia pão. Meu pai, Gaspar, era carpinteiro."
+        ]
+      },
+      "result": {
+        "node": "inicio",
+        "choices": {
+          "pedido": "Marta, posso passar a noite na taverna?",
+          "ajuda": "Posso ajudar a secar a lenha.",
+          "presente": "Trouxe um pão para você.",
+          "desculpa": "Perdoe minha grosseria.",
+          "pressao": "Pare de enrolar e me deixe dormir aqui.",
+          "ameaca": "Eu vim te roubar."
+        },
+        "trust": 0.5,
+        "emotion": "Neutral",
+        "emotion_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true,
+        "router": "biografia",
+        "intent": null,
+        "mode": "live",
+        "reply": "fazia o balcão.",
+        "topic": "família",
+        "source": "llm_ao_vivo",
+        "model": "kestelwitz-local",
+        "usage": {
+          "prompt_tokens": 459,
+          "completion_tokens": 17,
+          "total_tokens": 476
+        },
+        "attempts": 1,
+        "latency_ms": 1168
+      }
+    },
+    {
+      "case": "conversa com histórico",
+      "input": {
+        "node": "inicio",
+        "mode": "live",
+        "text": "Posso passar a noite aqui até a chuva passar?",
+        "history": [
+          "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?",
+          "Me conte quem são os seus pais?",
+          "Minha mãe, Inês, fazia pão. Meu pai, Gaspar, era carpinteiro.",
+          "E o que ele fazia?",
+          "fazia o balcão."
+        ]
+      },
+      "result": {
+        "node": "inicio/pedido",
+        "choices": {
+          "pedido": "Marta, posso passar a noite na taverna?",
+          "ajuda": "Posso ajudar a secar a lenha.",
+          "presente": "Trouxe um pão para você.",
+          "desculpa": "Perdoe minha grosseria.",
+          "pressao": "Pare de enrolar e me deixe dormir aqui.",
+          "ameaca": "Eu vim te roubar."
+        },
+        "trust": 0.64,
+        "emotion": "Joy",
+        "emotion_vector": [
+          0.0,
+          0.05800000000000001,
+          0.0,
+          0.0
+        ],
+        "outcome": null,
+        "bread": true,
+        "router": "léxico",
+        "intent": "pedido",
+        "mode": "live",
+        "action": "polite_talk",
+        "reply": "Deus, por favor, me sinta seguro. Fique aqui, comigo.",
+        "source": "llm_ao_vivo",
+        "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+        "cultural_factor": 0.7483314773547882,
+        "narrative": "Marta ainda está decidindo se deixa o forasteiro passar a noite.",
+        "model": "kestelwitz-local",
+        "usage": {
+          "prompt_tokens": 457,
+          "completion_tokens": 25,
+          "total_tokens": 482
+        },
+        "attempts": 1,
+        "latency_ms": 2035
+      }
+    },
+    {
+      "case": "conversa com histórico",
+      "input": {
+        "node": "inicio/pedido",
+        "mode": "live",
+        "text": "Posso ajudar a secar a lenha.",
+        "history": [
+          "Você está encharcado. Chegue perto do fogo. De onde vem a esta hora?",
+          "Me conte quem são os seus pais?",
+          "Minha mãe, Inês, fazia pão. Meu pai, Gaspar, era carpinteiro.",
+          "E o que ele fazia?",
+          "fazia o balcão.",
+          "Posso passar a noite aqui até a chuva passar?",
+          "Deus, por favor, me sinta seguro. Fique aqui, comigo."
+        ]
+      },
+      "result": {
+        "node": "inicio/pedido/ajuda",
+        "choices": {},
+        "trust": 0.78,
+        "emotion": "Joy",
+        "emotion_vector": [
+          0.0,
+          0.11600000000000002,
+          0.0,
+          0.0
+        ],
+        "outcome": "acolheu",
+        "bread": true,
+        "router": "léxico",
+        "intent": "ajuda",
+        "mode": "live",
+        "action": "polite_talk",
+        "reply": "Está bem, pode ficar até a chuva passar. Tem uma esteira perto da lareira.",
+        "source": "fallback_arvore",
+        "posture": "[Abre um sorriso sereno e reduz a guarda.]",
+        "cultural_factor": 0.7483314773547882,
+        "narrative": "Marta deixa você passar a noite na taverna e estende uma esteira perto da lareira.",
+        "model": "kestelwitz-local",
+        "usage": {
+          "prompt_tokens": 1031,
+          "completion_tokens": 49,
+          "total_tokens": 1080
+        },
+        "attempts": 2,
+        "fallback_reason": "repetição de uma fala anterior",
+        "latency_ms": 4832
+      }
+    }
+  ]
+}

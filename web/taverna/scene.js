@@ -2,7 +2,7 @@ import * as THREE from "./vendor/three.module.min.js";
 
 const stage = document.querySelector("#stage");
 const maraMarker = document.querySelector("#marker");
-const doorMarker = document.querySelector("#door-marker");
+const restMarker = document.querySelector("#rest-marker");
 
 export function buildScene(onPosition) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -116,6 +116,10 @@ export function buildScene(onPosition) {
   fire.position.set(-3.8, 1.1, -1.39);
   scene.add(fire);
 
+  box(-3.22, .055, -2.86, .82, .065, 1.35, 0x88623e);
+  box(-3.22, .11, -3.32, .68, .09, .34, 0xdac3a2);
+  box(-3.22, .098, -2.73, .79, .06, .88, 0x686348);
+
   function furniture(x, z, w, d, h) {
     box(x, h, z, w, .145, d, timber);
     for (const dx of [-1, 1]) for (const dz of [-1, 1]) {
@@ -225,8 +229,8 @@ export function buildScene(onPosition) {
   const keys = new Set();
   const directions = { w: [0, -1], a: [-1, 0], s: [0, 1], d: [1, 0], arrowup: [0, -1], arrowleft: [-1, 0], arrowdown: [0, 1], arrowright: [1, 0] };
   const nearMarta = new THREE.Vector3(1.29, .024, -1.25);
-  const nearDoor = new THREE.Vector3(doorX, .024, -3.65);
-  let walking = false, unlocked = false, waypoints = [];
+  const nearRest = new THREE.Vector3(-3.22, .024, -2.86);
+  let walking = false, stayAllowed = false, waypoints = [];
   const distance = () => player.root.position.distanceTo(nearMarta);
   function blocked(x, z) { return solids.some(s => Math.abs(x - s.x) < s.w && Math.abs(z - s.z) < s.d); }
 
@@ -334,20 +338,19 @@ export function buildScene(onPosition) {
     player.body.position.y = move > .045 ? .038 * Math.abs(Math.sin(time * 13)) : 0;
     for (let i = 0; i < flames.length; i++) flames[i].scale.y = .75 + .29 * Math.sin(time * 6 + i * 2.5);
     fire.intensity = 13.5 + Math.sin(time * 7) + Math.sin(time * 11) * .65;
-    door.rotation.y = THREE.MathUtils.lerp(door.rotation.y, unlocked ? -.99 : 0, .10);
-    const anchor = unlocked ? nearDoor : nearMarta;
+    const anchor = stayAllowed ? nearRest : nearMarta;
     ring.position.x = anchor.x;
     ring.position.z = anchor.z;
     label(maraMarker, new THREE.Vector3(1.11, 1.97, -2.43));
-    label(doorMarker, new THREE.Vector3(doorX, 2.83, -4.21));
-    onPosition(distance() < .77, unlocked && player.root.position.distanceTo(nearDoor) < .54);
+    label(restMarker, new THREE.Vector3(-3.22, .75, -2.86));
+    onPosition(distance() < .77, stayAllowed && player.root.position.distanceTo(nearRest) < .54);
     renderer.render(scene, camera);
   });
 
   return {
     approach: () => go(nearMarta),
-    shelter: () => go(nearDoor),
-    unlock: (value) => { unlocked = value; doorMarker.hidden = !value; },
+    shelter: () => go(nearRest),
+    allowRest: (value) => { stayAllowed = value; restMarker.hidden = !value; },
     reset() {
       walking = false;
       waypoints = [];

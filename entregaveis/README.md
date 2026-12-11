@@ -33,3 +33,27 @@ pais?”, a confiança passou de 50% para 36% e permaneceu em 36% após a
 pergunta. O modo ao vivo recorreu à fala defensiva da árvore no primeiro
 turno. O Qwen local gerou a segunda fala com os dois nomes corretos.
 A captura em vídeo é uma execução separada do teste final em JSON.
+
+## Revisão da missão e do diálogo
+
+Em **Uma noite na Kestelwitz**, o objetivo é convencer Marta a deixar um
+forasteiro dormir no salão. A hospedagem pode ser concedida depois que
+ele pede para ficar e demonstra cooperação. A gravação `demo-pernoite.mp4`
+mostra o pedido, a oferta de ajuda e o descanso na taverna. As execuções e
+métricas acima pertencem à primeira versão da missão.
+
+- `arvore-pernoite.json` e `corpus-pernoite.jsonl` contêm os 202 nós da missão e os 720 registros anotados da nova história.
+- `conversas-pernoite.json` registra as respostas de um teste local com contexto e repetição controlada. O arquivo `conversas-pernoite-antes-ajuste.json` preserva a execução que revelou a classificação errada da chegada do moinho como ameaça.
+- `prompt-para-chatgpt.txt` diferencia os resultados medidos na revisão dos experimentos históricos.
+
+A resposta ao vivo usa o histórico recente e a fala atual. Se repetir uma
+fala anterior ou contradizer uma regra verificada, o jogo solicita outra
+formulação uma vez. O registro discrimina respostas ao vivo e da árvore,
+tentativas, uso de tokens informado pelo modelo e o motivo da substituição.
+
+No teste exploratório da versão de pernoite, os três envios idênticos
+geraram falas diferentes e mantiveram a confiança inicial. A fluência
+variou: uma resposta introduziu a despensa sem motivo, e uma fala no
+desfecho ignorou a hospedagem. Esses exemplos motivaram as últimas
+validações por frase e de concessão de hospedagem. Os registros preservam
+as saídas observadas antes dessas duas validações.

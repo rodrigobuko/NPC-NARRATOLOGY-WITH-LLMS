@@ -12,7 +12,7 @@ O projeto inclui uma bancada de pesquisa e uma missão jogável na **Taverna Kes
 ## Taverna Kestelwitz
 
 Kestelwitz combina os sobrenomes Kestelman e Bukowitz. A missão coloca o jogador
-diante de Marta, que guarda a chave de um celeiro usado como abrigo.
+diante de Marta. Como forasteiro, você precisa convencê-la a deixar você dormir no salão da taverna.
 
 No Linux ou no WSL, rode a partir da raiz do repositório:
 
@@ -26,12 +26,24 @@ O seletor **Modo de diálogo** reinicia a partida e permite repetir as mesmas es
 
 | Modo | De onde vem a fala de Marta | O que decide a missão |
 | --- | --- | --- |
-| Árvore pré-compilada | Resposta recuperada de uma aresta do corpus | A transição cultural e a regra da chave compiladas no ramo |
-| LLM ao vivo | Inferência por turno com a fala atual, histórico, estado e acontecimento decidido | A mesma transição e a mesma regra da chave, para isolar a escrita da fala |
+| Árvore pré-compilada | Resposta recuperada de uma aresta do corpus | A transição cultural e a regra da hospedagem compiladas no ramo |
+| LLM ao vivo | Inferência por turno com a fala atual, histórico, estado e acontecimento decidido | A mesma transição e a mesma regra da hospedagem, para isolar a escrita da fala |
 
-Aproxime-se de Marta e teste “Trouxe um pão para você.” seguido de “Pode me emprestar a chave do celeiro?”. A opção **Classificar com Ollama** controla apenas o roteamento de texto livre. Em **Dados da interação**, é possível ver a origem da resposta, o estado, a latência do modelo, os tokens quando informados e exportar a partida. Se a inferência falhar, a interface sinaliza o uso de uma fala da árvore.
+Aproxime-se de Marta e teste “Trouxe um pão para você.” seguido de “Marta, posso passar a noite na taverna?”. A opção **Classificar com Ollama** controla apenas o roteamento de texto livre. Em **Dados da interação**, é possível ver a origem da resposta, o estado, a latência do modelo, os tokens quando informados e exportar a partida. O modo ao vivo usa o histórico e refaz uma fala repetida ou rejeitada uma vez. Se a nova tentativa falhar, a interface sinaliza a resposta da árvore e registra o motivo. A concessão de hospedagem é decidida pelas regras do jogo. Se você já pediu para ficar, uma oferta de ajuda pode concluir a conversa sem repetir o pedido.
 
-Para liberar **LLM ao vivo**, deixe o Ollama rodando na mesma máquina, instale
+Para iniciar jogo e modelo local juntos com llama.cpp, rode:
+
+```bash
+bash scripts/run_kestelwitz.sh --live
+```
+
+O comando procura o executável em `.kestelwitz/llama/llama-server` e o GGUF
+em `.kestelwitz/model.gguf`. Também aceita caminhos explícitos nas variáveis
+`NPC_TAVERN_LLAMA_SERVER` e `NPC_TAVERN_MODEL_FILE`. O jogo abre depois
+que o modelo estiver pronto. Mantenha a janela do terminal aberta enquanto
+estiver jogando.
+
+Para usar **LLM ao vivo** com Ollama, deixe o Ollama rodando na mesma máquina, instale
 um modelo com `ollama pull <modelo>` e inicie o jogo com o nome desse modelo:
 
 ```bash
@@ -49,7 +61,7 @@ A Taverna Kestelwitz usa a biografia fixa de Marta para responder sobre família
 ### Compilar corpus e medir o roteamento
 
 ```bash
-# Árvore atual com até três turnos; a versão histórica tinha 123 nós
+# Árvore atual da hospedagem com até três ações de missão
 uv run python -m npc_graph.tavern
 
 # Árvores com três níveis iniciais de confiança, mantendo o mesmo perfil

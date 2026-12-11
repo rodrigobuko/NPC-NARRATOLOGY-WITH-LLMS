@@ -12,7 +12,7 @@ import httpx
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from .tavern import LORE_TOPICS, TREE_PATH, compile_tree, route, tavern_reply
+from .tavern import LORE_TOPICS, PENDING_STAY, QUEST_VERSION, TREE_PATH, compile_tree, route, tavern_reply, words
 
 
 class TavernTurn(BaseModel):
@@ -31,24 +31,27 @@ def live_dialogue(model, base_url, history, text, intent, target, edge, world):
         "outcome": target["outcome"] or "continua",
     }
     identity = (
-        "Você interpreta Marta em um RPG. O usuário interpreta o viajante. Responda apenas como Marta, "
-        "em português, com uma ou duas frases naturais. Reaja ao assunto atual. Só mencione a missão "
-        "quando a fala for sobre a missão. A confiança e a emoção afetam quanto Marta revela e como fala. "
-        "Se o viajante disser que veio roubar, Marta recebe a ameaça: ela não é a pessoa que veio roubar. "
-        "Respeite a biografia, a posse dos objetos e o acontecimento. JSON com a chave reply.\n"
+        "Fale como Marta, a dona reservada da taverna, em português coloquial. "
+        "Responda primeiro ao que o forasteiro acabou de dizer. Se ele retomar algo, use o histórico. "
+        "Varie a abertura e evite repetir cumprimentos, perguntas ou frases do histórico. "
+        "Uma ou duas frases naturais. Só fale de hospedagem se fizer parte da conversa. "
+        "A decisão abaixo é fixa. Não invente preço, moeda, parentes ou uma missão paralela. "
+        "Devolva apenas JSON com o campo reply.\n"
         f"Biografia e mundo: {world}\n"
         f"Estado de Marta: {json.dumps(snapshot, ensure_ascii=False)}. Assunto: {intent}.\n"
-        f"Acontecimento decidido: {edge['narrative']}"
+        f"Acontecimento: {edge['narrative']}"
     )
     if intent == "família":
-        identity += "\nConte sobre os pais como filha deles. Comece com «Minha mãe era Inês»."
+        identity += "\nVocê é filha de Inês e Gaspar. Responda sobre quem foi mencionado. Use somente lembranças que constam na biografia."
     elif intent == "ameaca":
-        identity += "\nResponda firmemente à pessoa que ameaçou você. Peça que recue ou diga que não permitirá a ameaça."
+        identity += "\nQuem fez a ameaça foi o viajante. Reaja com firmeza como a pessoa que recebeu a ameaça."
+    elif intent == "tempestade":
+        identity += "\nReaja à chuva ou à viagem que a pessoa relatou. Pode sugerir que ela se aqueça. Ninguém transfere comida, bebida ou dinheiro neste turno."
     schema = {
         "type": "object", "properties": {"reply": {"type": "string"}},
         "required": ["reply"], "additionalProperties": False,
     }
-    recent = history[-5:]
+    recent = history[-9:]
     if len(recent) % 2 == 0:
         recent = recent[1:]
     messages = [{"role": "system", "content": identity}]
@@ -56,52 +59,108 @@ def live_dialogue(model, base_url, history, text, intent, target, edge, world):
                     for index, line in enumerate(recent))
     messages.append({"role": "user", "content": text})
     started = perf_counter()
-    try:
+    def sample(messages):
+        sampling = {"temperature": 0.65, "top_p": 0.9}
         if base_url:
             response = httpx.post(
                 f"{base_url}/v1/chat/completions",
-                json={"model": model, "messages": messages, "temperature": 0.2, "max_tokens": 64,
+                json={"model": model, "messages": messages, **sampling, "max_tokens": 96,
+                      "frequency_penalty": 0.2,
                       "response_format": {"type": "json_schema", "json_schema": {
                           "name": "tavern_reply", "strict": True, "schema": schema}}},
-                timeout=55, trust_env=False,
+                timeout=28, trust_env=False,
             )
         else:
             response = httpx.post(
                 "http://127.0.0.1:11434/api/chat",
                 json={"model": model, "stream": False, "messages": messages, "format": schema,
-                      "options": {"temperature": 0.2, "num_predict": 64}},
-                timeout=55, trust_env=False,
+                      "options": {**sampling, "num_predict": 96, "repeat_penalty": 1.12}},
+                timeout=28, trust_env=False,
             )
         response.raise_for_status()
         payload = response.json()
         if base_url:
-            message = payload["choices"][0]["message"]["content"]
-            usage = payload.get("usage", {})
-        else:
-            message = payload["message"]["content"]
-            usage = {"prompt_tokens": payload.get("prompt_eval_count"),
-                     "completion_tokens": payload.get("eval_count")}
-        reply = json.loads(message)["reply"]
-        if not isinstance(reply, str) or not 0 < len(reply.strip()) <= 400:
-            raise ValueError("Resposta fora do esquema")
-        normalized = reply.casefold()
-        if intent == "família" and not (
-            ("minha mãe" in normalized or "meu pai" in normalized)
-            and re.search(r"(mãe[^.!?]{0,38}inês|inês[^.!?]{0,38}mãe)", normalized)
-            and re.search(r"(pai[^.!?]{0,38}gaspar|gaspar[^.!?]{0,38}pai)", normalized)
-            and not re.search(r"(mãe (?:é|era) gaspar|pai (?:é|era) (?:inês|marta))", normalized)
-        ):
-            raise ValueError("Resposta incompatível com a biografia")
-        if intent == "ameaca" and (
-            re.search(r"(estou aqui para roubar|eu vim (?:para )?roubar|não estou aqui para roubar)", normalized)
-            or not re.search(r"(recue|afaste|ameaç|permit|saia|pare|atreva|fique longe)", normalized)
-        ):
-            raise ValueError("Resposta incompatível com a postura defensiva de Marta")
-        return {"reply": reply.strip(), "source": "llm_ao_vivo", "model": model,
-                "usage": usage, "latency_ms": round((perf_counter() - started) * 1000)}
-    except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError):
-        return {"source": "fallback_arvore", "model": model,
-                "latency_ms": round((perf_counter() - started) * 1000)}
+            return payload["choices"][0]["message"]["content"], payload.get("usage", {})
+        return payload["message"]["content"], {
+            "prompt_tokens": payload.get("prompt_eval_count"),
+            "completion_tokens": payload.get("eval_count"),
+        }
+
+    previous = {" ".join(re.findall(r"\w+", line.casefold())) for line in recent[::2]}
+    previous_sentences = {
+        normalized for line in recent[::2] for part in re.split(r"[.!?]+", line.casefold())
+        if len((normalized := " ".join(re.findall(r"\w+", part))).split()) >= 4
+    }
+    requested = words(text)
+    usage = {}
+    problem = "modelo indisponível"
+    for attempt in range(2):
+        try:
+            raw, sample_usage = sample(messages)
+            for key in ("prompt_tokens", "completion_tokens", "total_tokens"):
+                if isinstance(sample_usage.get(key), int):
+                    usage[key] = usage.get(key, 0) + sample_usage[key]
+            reply = json.loads(raw)["reply"]
+            if not isinstance(reply, str) or not 0 < len(reply.strip()) <= 400:
+                raise ValueError("formato da fala")
+            normalized = reply.casefold()
+            parts = [" ".join(re.findall(r"\w+", part)) for part in re.split(r"[.!?]+", normalized)]
+            sentences = [part for part in parts if len(part.split()) >= 4]
+            if (" ".join(re.findall(r"\w+", normalized)) in previous or set(sentences) & previous_sentences
+                    or len(sentences) != len(set(sentences))):
+                raise ValueError("repetição de uma fala anterior")
+            if re.search(r"(não tenho acesso|sou um (?:modelo|assistente)|como uma? (?:ia|assistente)|meu objetivo é garantir)", normalized):
+                raise ValueError("fala fora do papel de Marta")
+            if re.search(r"\b(?:celeiro|chaves?|reais|euros|dólares)\b", normalized):
+                raise ValueError("detalhe incompatível com a taverna")
+            if intent == "bebida" and re.search(r"\b(?:custa|cobro|preço é)\b[^.!?]{0,36}\b(?:\d+|\w+ moedas)\b", normalized):
+                raise ValueError("preço sem referência na história")
+            if intent == "tempestade" and re.search(
+                r"(?:aqui está|tome|vou (?:dar|trazer))[^.!?]{0,30}(?:pão|cerveja|sopa|moedas)", normalized
+            ):
+                raise ValueError("a conversa sobre a viagem não entrega um objeto")
+            if intent == "família":
+                if requested & {"pais", "familia"}:
+                    expected = {"inês", "gaspar"}
+                elif requested & {"mae", "ines", "ela"}:
+                    expected = {"inês", "padeira", "forno"}
+                else:
+                    expected = {"gaspar", "carpinteiro", "balcão"}
+                matches = {word for word in expected if word in normalized}
+                required = 2 if requested & {"pais", "familia"} else 1
+                if len(matches) < required or re.search(
+                    r"(mãe (?:é|era) gaspar|pai (?:é|era) (?:inês|marta)|meu pai é marta)", normalized
+                ):
+                    raise ValueError("biografia incompatível")
+            if intent == "ameaca" and (
+                re.search(r"(estou aqui para roubar|eu vim (?:para )?roubar)", normalized)
+                or not re.search(r"(recue|afaste|ameaç|permit|saia|pare|atreva|fique longe)", normalized)
+            ):
+                raise ValueError("papel de Marta incompatível")
+            if target["outcome"] != "acolheu" and re.search(
+                r"\b(?:pode|deixo você|vou deixar você) (?:dormir|pernoitar|passar a noite|ficar (?:aqui|esta noite))\b", normalized
+            ):
+                raise ValueError("hospedagem ainda não concedida")
+            if intent == "pedido" and target["outcome"] is None and not re.search(
+                r"(?:\?|ainda|talvez|preciso|antes|confia|conheç|conhec|decidi|decidir)", normalized
+            ):
+                raise ValueError("a resposta deve continuar a negociação")
+            if target["outcome"] == "acolheu" and (
+                not re.search(r"\b(?:pode (?:ficar|dormir|passar a noite)|durma aqui|passe a noite|esteira|fique até)\b", normalized)
+                or re.search(r"\b(?:não pode|não deixo você|não vou deixar você) (?:ficar|dormir|pernoitar|passar a noite)\b", normalized)
+            ):
+                raise ValueError("a fala não comunica a hospedagem concedida")
+            return {"reply": reply.strip(), "source": "llm_ao_vivo", "model": model,
+                    "usage": usage, "attempts": attempt + 1,
+                    "latency_ms": round((perf_counter() - started) * 1000)}
+        except httpx.HTTPError:
+            break
+        except (KeyError, IndexError, TypeError, ValueError) as exc:
+            problem = str(exc) if type(exc) is ValueError else "formato da fala"
+            messages[0]["content"] = identity + "\nA resposta anterior foi rejeitada. Diga algo novo e fiel à situação."
+    return {"source": "fallback_arvore", "model": model, "usage": usage,
+            "attempts": attempt + 1, "fallback_reason": problem,
+            "latency_ms": round((perf_counter() - started) * 1000)}
 
 
 def mount_tavern(app: FastAPI, project_root: Path) -> None:
@@ -116,7 +175,8 @@ def mount_tavern(app: FastAPI, project_root: Path) -> None:
         nonlocal tree
         with lock:
             if tree is None:
-                tree = json.loads(path.read_text(encoding="utf-8")) if path.exists() else compile_tree()
+                cached = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+                tree = cached if cached.get("quest") == QUEST_VERSION else compile_tree()
         return tree
 
     def describe(node_id):
@@ -164,7 +224,7 @@ def mount_tavern(app: FastAPI, project_root: Path) -> None:
             if turn.mode == "live":
                 result.update(live_dialogue(
                     live_model, live_url, turn.history, turn.text, topic, current,
-                    {"narrative": "A conversa segue. Marta continua com a chave e nenhum objeto muda de mãos."},
+                    {"narrative": PENDING_STAY},
                     corpus()["world"],
                 ))
             return result

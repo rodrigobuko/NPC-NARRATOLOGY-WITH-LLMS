@@ -8,7 +8,7 @@ def test_tree_preserves_parent_history_and_reaches_both_endings():
     tree = compile_tree()
     nodes = tree["nodes"]
     outcomes = {node["outcome"] for node in nodes.values()}
-    assert outcomes == {None, "emprestou", "recusou"}
+    assert outcomes == {None, "acolheu", "recusou"}
     for node_id, node in nodes.items():
         for intent, edge in node["edges"].items():
             child = nodes[edge["next"]]["state"]
@@ -47,7 +47,7 @@ def test_tavern_api_routing_replays_without_a_live_dialogue_model(monkeypatch, t
     assert play(gift["node"], CHOICES["presente"].examples[0], "presente").status_code == 422
 
     request = play(gift["node"], gift["choices"]["pedido"], "pedido").json()
-    assert request["outcome"] == "emprestou"
+    assert request["outcome"] == "acolheu"
     assert request["source"] == "escrito"
     assert play(request["node"], "Obrigado!").status_code == 409
 
@@ -140,3 +140,55 @@ def test_live_mode_generates_only_the_reply(monkeypatch, tmp_path):
     invalid_live = client.post("/api/taverna", json={**family_payload, "mode": "live"}).json()
     assert invalid_live["source"] == "fallback_arvore"
     assert invalid_live["reply"] == family["reply"]
+
+
+def test_request_then_help_can_resolve_the_stay_without_repeating_the_request(monkeypatch, tmp_path):
+    monkeypatch.setenv("NPC_TAVERN_TREE", str(tmp_path / "missing.json"))
+    client = TestClient(create_app(use_llm=False))
+    start = client.get("/api/taverna").json()
+    first = client.post("/api/taverna", json={
+        "node": start["node"], "text": "Preciso passar a noite aqui até a chuva passar.",
+    }).json()
+    assert first["intent"] == "pedido" and first["outcome"] is None
+    second = client.post("/api/taverna", json={
+        "node": first["node"], "text": first["choices"]["ajuda"], "intent": "ajuda",
+    }).json()
+    assert second["outcome"] == "acolheu"
+    assert "na taverna" in second["narrative"]
+    greeting = client.post("/api/taverna", json={
+        "node": start["node"], "text": "Vim do moinho e estou encharcado.",
+    }).json()
+    assert greeting["node"] == start["node"]
+    assert greeting["trust"] == start["trust"]
+
+
+def test_live_retries_a_repeated_answer_and_keeps_the_state(monkeypatch, tmp_path):
+    import json
+
+    monkeypatch.setenv("NPC_TAVERN_TREE", str(tmp_path / "missing.json"))
+    monkeypatch.setenv("NPC_TAVERN_LIVE_MODEL", "modelo-teste")
+    monkeypatch.setenv("NPC_TAVERN_LIVE_URL", "http://127.0.0.1:8089")
+    replies = iter(["Boa noite, viajante.", "É a estrada que me preocupa com esta chuva."])
+    requests = []
+
+    def post(url, **kwargs):
+        from httpx import Request, Response
+
+        requests.append(kwargs["json"])
+        return Response(200, request=Request("POST", url), json={
+            "choices": [{"message": {"content": json.dumps({"reply": next(replies)})}}],
+            "usage": {"prompt_tokens": 50, "completion_tokens": 10},
+        })
+
+    monkeypatch.setattr("npc_graph.tavern_api.httpx.post", post)
+    client = TestClient(create_app(use_llm=False))
+    result = client.post("/api/taverna", json={
+        "node": "inicio", "mode": "live", "text": "Você está preocupada?",
+        "history": ["Boa noite, viajante."],
+    }).json()
+    assert result["source"] == "llm_ao_vivo"
+    assert result["reply"].startswith("É a estrada")
+    assert result["node"] == "inicio"
+    assert result["attempts"] == 2
+    assert result["usage"]["completion_tokens"] == 20
+    assert requests[0]["temperature"] > 0.2

@@ -35,7 +35,7 @@ function updateControls() {
   download.disabled = session.length <= 1;
 }
 
-function updatePosition(close, atDoor) {
+function updatePosition(close, atRest) {
   if (close !== near) {
     near = close;
     updateControls();
@@ -43,12 +43,12 @@ function updatePosition(close, atDoor) {
   if (!state?.outcome) {
     byId("scene-help").textContent = near ? "Marta está ouvindo." : "Clique no chão ou use WASD para andar.";
   }
-  if (state?.outcome === "emprestou" && atDoor && !sheltered) {
+  if (state?.outcome === "acolheu" && atRest && !sheltered) {
     sheltered = true;
     objective.textContent = "Você encontrou abrigo.";
     shelterButton.hidden = true;
     byId("scene-help").textContent = "Missão concluída";
-    addLine("Você entra no celeiro. Do lado de fora, a chuva continua.", "event");
+    addLine("Você se acomoda na esteira junto à lareira. Do lado de fora, a chuva continua.", "event");
     session.push({ event: "abrigo" });
   }
 }
@@ -104,7 +104,7 @@ async function start() {
     near = !scene;
     sheltered = false;
     scene?.reset();
-    scene?.unlock(false);
+    scene?.allowRest(false);
     objective.textContent = openingObjective;
     approach.hidden = !scene;
     shelterButton.hidden = true;
@@ -153,18 +153,19 @@ async function send(text, intent = null) {
       ...(state.intent ? [`Fator cultural · ${state.cultural_factor.toFixed(3)}`, `Postura · ${state.posture}`] : []),
       `Origem da fala · ${state.source}`,
       ...(state.model ? [`Modelo · ${state.model}`, `Latência da LLM · ${state.latency_ms} ms`,
-        `Tokens · ${state.usage?.prompt_tokens ?? "–"} entrada / ${state.usage?.completion_tokens ?? "–"} saída`] : []),
+        `Tokens · ${state.usage?.prompt_tokens ?? "–"} entrada / ${state.usage?.completion_tokens ?? "–"} saída`,
+        `Tentativas · ${state.attempts}`, ...(state.fallback_reason ? [`Motivo da substituição · ${state.fallback_reason}`] : [])] : []),
     ].join("\n");
     if (state.outcome) {
       addLine(state.narrative, "event");
       approach.hidden = true;
-      if (state.outcome === "emprestou") {
-        objective.textContent = "Abra a porta junto ao balcão.";
-        byId("scene-help").textContent = "Você está com a chave.";
+      if (state.outcome === "acolheu") {
+        objective.textContent = "Descanse na esteira perto da lareira.";
+        byId("scene-help").textContent = "Marta deixou você ficar até de manhã.";
         shelterButton.hidden = false;
-        scene?.unlock(true);
+        scene?.allowRest(true);
       } else {
-        objective.textContent = "Marta ficou com a chave.";
+        objective.textContent = "Marta recusou a hospedagem.";
         byId("scene-help").textContent = "Reinicie para tentar outra abordagem.";
       }
     }

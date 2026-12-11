@@ -27,7 +27,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, 390px)
 h1, h2 { font-family: Georgia, serif; font-weight: 500; }
 h1 { font-size: clamp(2rem, 4vw, 4rem); margin: 8px 0; line-height: .98; }
 .quest p, #scene-help { color: var(--muted); font-size: .88rem; margin: 12px 0; }
-#marker, #door-marker { position: absolute; transform: translate(-50%, -100%); pointer-events: none; color: #f8dba9; background: #20151bec; border: 1px solid #74553c; padding: 5px 9px; font-size: .75rem; white-space: nowrap; }
+#marker, #rest-marker { position: absolute; transform: translate(-50%, -100%); pointer-events: none; color: #f8dba9; background: #20151bec; border: 1px solid #74553c; padding: 5px 9px; font-size: .75rem; white-space: nowrap; }
 .scene-bottom { position: absolute; bottom: 0; width: 100%; padding: 18px clamp(20px, 3vw, 44px); background: linear-gradient(transparent, #1b1018e8); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .scene-actions { display: flex; gap: 7px; flex-wrap: wrap; }
 button { padding: 8px 12px; border: 1px solid var(--edge); border-radius: 5px; background: #39241f; color: var(--paper); }
